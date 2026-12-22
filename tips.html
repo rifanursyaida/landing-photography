@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="bawaan" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="shell-type" content="web_standard">
+<meta name="color-scheme" content="light dark">
+<title>Tips & Trik Fotografi — Photography</title>
+<script>
+/* TEMA (dipakai bersama semua halaman): kunci muff-palette & muff-mode */
+(function(){var d=document.documentElement,p,m;try{p=localStorage.getItem('muff-palette');m=localStorage.getItem('muff-mode')}catch(e){}
+if(['bawaan','referensi','monokrom','hutan'].indexOf(p)<0)p='bawaan';if(['light','dark'].indexOf(m)<0)m='system';
+d.setAttribute('data-palette',p);d.setAttribute('data-theme',m==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m)})();
+</script>
+<style>
+:root,:root[data-palette=bawaan][data-theme=light]{--bg:#fff;--a:#fff;--b:#f8f1ff;--fg:#1f143d;--f2:#3b4a42;--ln:rgba(107,123,113,.3);--ac:#00b894;--at:#006c4b;--ha:#00e5a3;--hon:#1f143d;--hb:rgba(31,20,61,.8);--hr:31,20,61;--cb:#1f143d;--fb:#1f143d;--th:#f3eaff}
+:root[data-palette=bawaan][data-theme=dark]{--bg:#120a24;--a:#150c2a;--b:#1a1033;--fg:#f3ecff;--f2:#cbc0e4;--ln:rgba(255,255,255,.16);--ac:#00e5a3;--at:#00e2a0;--ha:#00e5a3;--hon:#1f143d;--hb:rgba(31,20,61,.8);--hr:31,20,61;--cb:#2b1b54;--fb:#0f0820;--th:#221542}
+:root[data-palette=referensi][data-theme=light]{--bg:#f0e9e1;--a:#f0e9e1;--b:#f6f5f3;--fg:#120e0b;--f2:#4a433b;--ln:rgba(18,14,11,.18);--ac:#8e7758;--at:#6f5a3d;--ha:#c3a97f;--hon:#120e0b;--hb:rgba(18,14,11,.88);--hr:18,14,11;--cb:#120e0b;--fb:#120e0b;--th:#e4dbd0}
+:root[data-palette=referensi][data-theme=dark]{--bg:#14110e;--a:#14110e;--b:#1a1612;--fg:#f0e9e1;--f2:#bfb6aa;--ln:rgba(240,233,225,.18);--ac:#8e7758;--at:#c3a97f;--ha:#c3a97f;--hon:#120e0b;--hb:rgba(18,14,11,.88);--hr:18,14,11;--cb:#1f1a15;--fb:#0c0a08;--th:#221c17}
+:root[data-palette=monokrom][data-theme=light]{--bg:#fafafa;--a:#fff;--b:#f0f0f0;--fg:#111;--f2:#444;--ln:rgba(0,0,0,.2);--ac:#111;--at:#111;--ha:#e6e6e6;--hon:#111;--hb:rgba(17,17,17,.88);--hr:17,17,17;--cb:#111;--fb:#111;--th:#e8e8e8}
+:root[data-palette=monokrom][data-theme=dark]{--bg:#0d0d0d;--a:#0d0d0d;--b:#151515;--fg:#f2f2f2;--f2:#b5b5b5;--ln:rgba(255,255,255,.2);--ac:#f2f2f2;--at:#f2f2f2;--ha:#e6e6e6;--hon:#111;--hb:rgba(17,17,17,.88);--hr:17,17,17;--cb:#1c1c1c;--fb:#080808;--th:#1c1c1c}
+:root[data-palette=hutan][data-theme=light]{--bg:#f3f6f0;--a:#f3f6f0;--b:#e8eee3;--fg:#14261b;--f2:#3d4f43;--ln:rgba(20,38,27,.2);--ac:#4f7a5a;--at:#2f5a3c;--ha:#9fd3a9;--hon:#0f2417;--hb:rgba(15,36,23,.88);--hr:15,36,23;--cb:#14301f;--fb:#0f2417;--th:#dce6d6}
+:root[data-palette=hutan][data-theme=dark]{--bg:#0d1a12;--a:#0d1a12;--b:#12241a;--fg:#e6f0e4;--f2:#aebfb2;--ln:rgba(230,240,228,.18);--ac:#7fb48b;--at:#9fd3a9;--ha:#9fd3a9;--hon:#0f2417;--hb:rgba(15,36,23,.88);--hr:15,36,23;--cb:#17301f;--fb:#08120c;--th:#17301f}
+:root{--h:60px}
+@media(min-width:640px){:root{--h:68px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.65 "Times New Roman",Times,serif;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 16px}
+:focus-visible{outline:2px solid var(--at);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible,.foot :focus-visible,.call :focus-visible{outline-color:var(--ha)}
+h2{font-size:clamp(30px,5vw,50px);line-height:1.1;font-weight:400;letter-spacing:-.01em;margin:0 0 24px}
+h3{font-size:22px;line-height:1.25;margin:0 0 10px}
+/* HEADER */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--hb);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .35s ease}
+html.off .top{transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+.tin{max-width:1280px;margin:0 auto;height:var(--h);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:768px){.tin{padding:0 64px}}
+.logo{font-size:21px;font-weight:700;letter-spacing:.03em;color:#fff;text-decoration:none}
+.nav{display:none;gap:clamp(16px,4vw,48px);font-size:13px}
+@media(min-width:640px){.nav{display:flex}}
+@media(min-width:768px){.nav{font-size:15px}}
+.nav a{color:rgba(255,255,255,.8);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+.nav a:hover{color:#fff}
+.mw{position:relative}
+.mbtn{width:38px;height:38px;border-radius:50%;background:rgba(243,234,255,.1);border:1px solid rgba(255,255,255,.3);color:var(--ha);display:flex;align-items:center;justify-content:center;padding:0}
+.mbtn:hover{border-color:var(--ha)}
+.drawer{position:absolute;right:0;top:calc(100% + 12px);width:288px;max-width:calc(100vw - 32px);background:var(--cb);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.drawer:not([hidden]){display:flex;flex-direction:column;gap:2px}
+.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ha)}
+.dh button{background:none;border:0;color:rgba(255,255,255,.7);padding:2px;display:flex}
+.drawer a,.dset{display:block;padding:9px 14px;border-radius:10px;font-size:14px;color:rgba(255,255,255,.85);text-decoration:none;text-align:left;background:none;border:0;width:100%}
+.drawer a:hover{color:var(--ha);background:rgba(255,255,255,.08)}
+.drawer a[aria-current=page]{color:var(--ha);font-weight:700}
+.mo{display:block}.mo+.mo{margin-top:0}
+@media(min-width:640px){.mo,.msep{display:none!important}}
+.msep{height:1px;background:rgba(255,255,255,.12);margin:6px 0}
+.dset{margin-top:8px;text-align:center;background:var(--ha);color:var(--hon);font-weight:700}
+/* HERO (tanpa animasi) */
+.hero{position:relative;overflow:hidden;background:rgb(var(--hr));color:#fff;min-height:540px;display:flex;align-items:center}
+@media(min-width:768px){.hero{min-height:600px}}
+.hero>div{position:absolute;top:0;left:0;right:0;bottom:0}
+.hbg{background:center/cover no-repeat;opacity:.45}
+.hg1{background:linear-gradient(to right,rgba(var(--hr),.95),rgba(var(--hr),.8),rgba(var(--hr),.45))}
+.hg2{background:linear-gradient(to top,rgb(var(--hr)),transparent,rgba(var(--hr),.3))}
+.hero .hin{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:128px 20px 64px}
+@media(min-width:768px){.hero .hin{padding:160px 64px 80px}}
+.hero .in{max-width:48rem}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(var(--hr),.8);border:1px solid var(--ha);color:var(--ha);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:36px;line-height:42px;letter-spacing:-.02em;margin:0 0 20px}
+.hero .t2{font-size:20px;line-height:28px;font-weight:700;color:var(--ha)}
+.hero .t3{font-size:18px;line-height:1.7;color:#e2e8f0;max-width:42rem;margin-bottom:28px}
+@media(min-width:768px){.hero h1{font-size:56px;line-height:64px}}
+.hb{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
+.b1{background:var(--ha);color:var(--hon)}
+.b2{border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:400}.b2:hover{border-color:var(--ha);color:var(--ha)}
+/* SECTION GAYA REFERENSI */
+.s{background:var(--a);border-top:1px solid var(--ln)}.s.b{background:var(--b)}
+.wrap{position:relative;max-width:1200px;margin:0 auto;padding:56px 20px 56px 38px}
+.wrap:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--ac)}
+@media(min-width:768px){.wrap{padding:80px 48px 80px 80px}.wrap:before{left:34px}}
+.wrap.sm{padding-top:56px;padding-bottom:20px}.wrap.mid{padding-top:40px}
+@media(min-width:768px){.wrap.sm{padding-top:80px}}
+.no{margin:0 0 28px;font-size:15px;color:var(--f2)}
+.lead{max-width:46rem;font-size:19px}
+.lead p,.rows p{margin-bottom:12px}
+.rows{margin-top:36px;border-top:1px solid var(--ac);border-bottom:1px solid var(--ac)}
+.row{display:grid;gap:8px;padding:22px 0}.row+.row{border-top:1px solid var(--ln)}
+@media(min-width:768px){.row{grid-template-columns:minmax(150px,28%) 1fr;gap:32px}}
+.row h3,.row h4{margin:0;font-size:21px;line-height:1.3}
+.note{font-size:16px;color:var(--f2)}
+.cols{margin-top:32px;border-top:1px solid var(--ac)}
+.col{padding:24px 0;border-bottom:1px solid var(--ln)}.col p{font-size:16px}
+.fk{color:var(--at);font-weight:700;margin:0}
+@media(min-width:768px){.cols{display:grid;grid-template-columns:repeat(3,1fr)}.col{padding:28px 28px 8px 0;border-bottom:0}.col+.col{border-left:1px solid var(--ln);padding-left:28px}}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hrow .no{margin:0}
+.bdg{font-size:15px;color:var(--at)}
+/* BAR KATEGORI (tipis, menempel) */
+.bar{position:sticky;top:var(--h);z-index:40;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:top .35s ease;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.off .bar{top:0}
+.bar:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:var(--b)}
+.tabs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:1200px;margin:0 auto;padding:0 12px}
+.tab{flex:0 1 auto;min-width:0;max-width:100%;background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;font-size:12px;line-height:1.25;text-align:center;color:var(--f2);white-space:normal}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{color:var(--at);border-bottom-color:var(--ac);font-weight:700}
+@media(min-width:640px){.tab{font-size:16px;padding:11px 8px}}
+.call{background:var(--cb);color:#f1f5f9;padding:28px 22px;margin-bottom:24px}
+.call h3{font-size:clamp(22px,3vw,30px);font-weight:400;color:var(--ha);margin:0 0 12px}
+.call strong{color:var(--ha)}
+.call p{margin-bottom:12px}
+.ex{margin-top:18px;border-top:1px solid rgba(255,255,255,.2)}.ex p{margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+.df{display:grid;gap:6px;margin-top:16px;font-size:16px}.df p{margin:0}
+@media(min-width:768px){.call{padding:36px}.ex{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.df{grid-template-columns:1fr 1fr;gap:32px}}
+#out{transition:opacity .5s ease;opacity:1}#out.o{opacity:0}#out.nt{transition:none}
+.chd{display:grid;gap:24px;padding-top:24px}.chd .no{margin-bottom:12px}
+@media(min-width:768px){.chd{grid-template-columns:1fr 1fr;gap:48px}}
+.sub{font-size:19px;color:var(--f2)}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ac);align-self:start}
+.toc a{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-size:18px}
+.toc a:hover{color:var(--at)}.toc span{color:var(--f2);min-width:2ch}
+.art{margin-top:48px;padding-top:40px;border-top:1px solid var(--ac);scroll-margin-top:130px}
+.art h3{font-size:clamp(26px,4vw,40px);font-weight:400;margin-bottom:16px}
+.def{max-width:46rem;font-size:19px}
+figure{margin:24px 0 0}
+.ph{background:#000;aspect-ratio:3/2;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}
+.gal{display:grid;grid-template-columns:1fr;gap:2px;background:#000;padding:2px}
+@media(min-width:640px){.gal{grid-template-columns:repeat(3,1fr)}}
+figcaption{margin-top:8px;font-size:15px;font-style:italic;color:var(--f2)}
+/* KESIMPULAN + BERJEJER */
+.ctr{text-align:center}.ctr h2.big{font-size:clamp(32px,6vw,64px);max-width:16em;margin:0 auto 24px}
+.ctr .no{text-align:left}.ctr .lead{margin:0 auto 28px;color:var(--f2)}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:14px 32px;text-decoration:none;font-weight:700}
+.more{margin-top:72px;padding-top:28px;border-top:1px solid var(--ac);text-align:left}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:768px){.cards{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:14px;background:var(--th);border:1px solid var(--ln);text-align:center;text-decoration:none;font-size:clamp(18px,2.4vw,26px);line-height:1.2}
+.card:hover{border-color:var(--ac);color:var(--at)}
+/* FOOTER (tanpa animasi) */
+.foot{background:var(--fb);color:#fff;padding:56px 0 20px;border-top:1px solid rgba(255,255,255,.1)}
+.fin{max-width:1280px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.fin{padding:0 64px}}
+.fg{display:grid;gap:32px;padding-bottom:56px}
+@media(min-width:768px){.fg{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.fg{grid-template-columns:2fr 1fr 1fr 1fr}}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:24px;font-weight:700;letter-spacing:.02em}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.foot p.fp{font-size:15px;color:rgba(232,221,255,.8);max-width:24rem}
+.ver{display:flex;gap:6px;align-items:center;color:var(--ha);font-size:12px;font-weight:700;text-transform:uppercase}
+.foot h4{margin:0 0 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ha)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:rgba(232,221,255,.8)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ha)}
+.foot li.ic{display:flex;gap:8px}.foot li.ic svg{flex:none;margin-top:3px;color:var(--ha)}
+.fb2{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(232,221,255,.7);text-align:center}
+.fb2 div{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+@media(min-width:640px){.fb2{flex-direction:row;text-align:left}}
+/* PENGATURAN */
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
+.ov:not([hidden]){display:flex}
+.pn{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--ac);padding:22px}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ph2 h2{font-size:26px;margin:0}
+.ph2 button{background:none;border:0;padding:4px;display:flex}
+fieldset{border:0;border-top:1px solid var(--ln);margin:0;padding:14px 0 6px}
+legend{padding:0 8px 0 0;font-weight:700}
+.op{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.op input{accent-color:var(--at);width:18px;height:18px;margin:0}
+.sw{display:inline-flex;border:1px solid var(--ln)}.sw i{width:18px;height:18px}
+.hint{font-size:14px;color:var(--f2);margin:8px 0 0}:root{--stk:var(--h)}html.off{--stk:0px}
+.fd{transition:opacity .5s ease;opacity:1}.fd.o{opacity:0}.fd.nt{transition:none}
+.hero{min-height:520px}@media(min-width:768px){.hero{min-height:680px}}
+.hero .hbg{opacity:1}
+.hero .hg1{background:linear-gradient(90deg,rgba(var(--hr),.10) 0%,rgba(var(--hr),.16) 38%,rgba(var(--hr),.30) 68%,rgba(var(--hr),.56) 100%)}
+.hero .kick{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ha)}
+.hero .t3{margin:20px 0 0;max-width:42rem;font-size:18px;color:rgba(255,255,255,.8)}
+.tabs{max-width:none;margin:0 auto;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:12px 14px;font-size:15px;white-space:nowrap}
+.btn2{display:inline-block;border:1px solid var(--fg);color:var(--fg);padding:13px 31px;text-decoration:none;font-weight:700}
+.intro{display:grid;gap:0;margin-top:8px}
+.intro .call{margin:24px 0 0}.intro .rows{margin-top:16px}
+.row p{margin:0}.pr{margin:0 0 14px;max-width:none;width:100%;font-size:18px}.call a,.def a{font-weight:700}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:28px}
+@media(min-width:1100px){.tgrid{grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}}
+#out{width:100%;max-width:none}.art{width:100%;max-width:none}.art>.pr,.art .def,.art .lead,.art .rows{max-width:none;width:100%}
+.rel{order:-1}@media(min-width:1100px){.rel{order:2;position:sticky;top:calc(var(--stk) + 70px);transition:top .35s ease}}
+.rel{display:none}.tgrid.has-tip .rel{display:none}
+.relbox{border:1px solid var(--ac);background:var(--bg);padding:16px}
+.relbox .lab{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--f2)}
+.relbox ul{list-style:none;margin:0;padding:0}.relbox li+li{border-top:1px solid var(--ln)}
+.relbox a{display:block;padding:10px 0;font-size:15px;line-height:1.4;color:var(--at);text-decoration:none}.relbox a:hover{color:var(--fg)}
+.alabel{margin:0 0 6px;font-size:14px;color:var(--f2)}
+.art{scroll-margin-top:140px}.tgrid .art:first-child,.tgrid #out>.art{margin-top:0;padding-top:0;border-top:0}
+.stp{list-style:none;margin:20px 0 0;padding:0;display:grid;border-top:1px solid var(--ac)}
+.st2{padding:18px 0;border-bottom:1px solid var(--ln)}.st2 h3{margin:0 0 6px;font-size:20px}.st2 p{margin:0;font-size:16px;color:var(--f2)}
+@media(min-width:768px){.stp{grid-template-columns:repeat(3,1fr)}.st2{border-bottom:0;padding:18px 20px}.st2+.st2{border-left:1px solid var(--ln)}.st2:first-child{padding-left:0}}
+.tw{overflow-x:auto;border:1px solid var(--ln);margin-top:20px}
+table{border-collapse:collapse;width:100%}th{background:var(--cb);color:var(--ha);text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--ln);vertical-align:top}td:first-child{font-weight:700}
+.ex3{display:grid;gap:28px;align-items:start}@media(min-width:900px){.ex3{grid-template-columns:5fr 7fr;gap:56px}}
+.ex3>img{display:block;width:100%;height:auto;object-fit:contain;border:0}.ex3 .no{margin-bottom:12px}.ex3 .call{margin:24px 0 0}
+</style></head>
+<body>
+<header class="top" id="hdr">
+ <div class="tin">
+  <a class="logo" href="index.html">Muff</a>
+  <nav class="nav" aria-label="Halaman utama">
+   <a data-nav-page="index.html" href="index.html">Dashboard</a>
+   <a data-nav-page="galeri.html" href="galeri.html">Galeri</a>
+   <a data-nav-page="tentang saya.html" href="tentang saya.html">Tentang saya</a>
+  </nav>
+  <div class="mw">
+   <button id="mb" class="mbtn" type="button" aria-label="Menu Navigasi" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <div id="drawer" class="drawer" hidden>
+    <div class="dh"><span>Navigasi</span><button id="dc" type="button" aria-label="Tutup Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a class="mo" href="index.html">Dashboard</a><a class="mo" href="galeri.html">Galeri</a><a class="mo" href="tentang saya.html">Tentang saya</a><div class="msep"></div>
+    <a data-nav-page="triangle exposure.html" href="triangle exposure.html">Tentang Segitiga Eksposur</a>
+    <a data-nav-page="komposisi.html" href="komposisi.html">Komposisi &amp; Sudut</a>
+    <a data-nav-page="genre foto.html" href="genre foto.html">Genre Foto</a>
+    <a data-nav-page="post production.html" href="post production.html">Pasca Produksi</a>
+    <a data-nav-page="tips.html" href="tips.html">Tips &amp; Trik Fotografi</a>
+    <button id="open-set" class="dset" type="button">Pengaturan</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="hbg" style="background-image:url('assets/49.webp')"></div><div class="hg1"></div>
+ <div class="hin"><div class="in">
+  <p class="kick">membuat foto lwbih dari sekedar bagus</p>
+  <h1>Tips & Trik Fotografi</h1>
+  <p class="t3">Butuh bantuan kalian woi buat ngisi ini materi anjim lah.</p>
+ </div></div>
+</section>
+
+<section id="pengantar" class="s"><div class="wrap">
+ <p class="no">01. Pengantar dasar</p><h2>Apa Itu Fotografi yang Baik?</h2>
+ <div class="intro">
+    <div><p class="lead"><strong>Fotografi yang baik</strong> bukan sekadar menghasilkan gambar yang tajam atau terang. Foto yang kuat menyampaikan cerita, menangkap momen, dan mengarahkan perhatian melalui pilihan komposisi serta cahaya.</p></div>
+    <div><h3>Empat Dasar Fotografi</h3><div class="rows"><div class="row"><h3>A. Momen & Gerakan</h3><div><p>tangkap kejadian pada waktu yang tepat.</p></div></div><div class="row"><h3>B. Komposisi & Perspektif</h3><div><p>susun elemen dan pilih sudut pandang.</p></div></div><div class="row"><h3>C. Cerita & Subjek</h3><div><p>buat pesan foto mudah dipahami.</p></div></div><div class="row"><h3>D. Teknik Kamera</h3><div><p>kendalikan fokus, cahaya, dan pengaturan kamera.</p></div></div></div></div>
+    <div class="call"><p style="margin:0"><strong>Ingat:</strong> sebelum memotret, tentukan apa yang ingin disampaikan. Gunakan teknik sebagai alat untuk memperjelas cerita, bukan sekadar membuat foto terlihat lebih menarik.</p></div>
+ </div>
+</div></section>
+
+<section id="daftar-materi" class="s b">
+ <div class="wrap sm"><div class="hrow"><p class="no">02. Daftar Isi Materi</p><span id="badge" class="bdg">10 Materi</span></div></div>
+ <nav class="bar" aria-label="Judul materi tips dan trik"><div class="tabs" id="tTabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="false" data-k="panduan">01 · Panduan dokumenter</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="konsep">02 · Konsep dasar</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="teknik">03 · Teknik fotografi</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="gerakan">04 · Gerakan & momen</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="komposisi">05 · Komposisi visual</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="storytelling">06 · Storytelling dokumenter</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="perspektif">07 · Perspektif & sudut</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="praktis">08 · Trik praktis</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="kamera">09 · Pengoperasian kamera</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="prioritas">10 · Prioritas latihan</button></div></nav>
+ <div class="wrap mid"><div class="tgrid">
+  <aside class="rel"><div class="relbox"><p class="lab">Pertanyaan terkait</p><ul><li><a href="#daftar-materi" data-k="storytelling">Apa saja foto penting dalam dokumentasi?</a></li><li><a href="#daftar-materi" data-k="gerakan">Bagaimana menangkap momen bergerak?</a></li><li><a href="#daftar-materi" data-k="kamera">Pengaturan kamera apa yang membantu?</a></li></ul></div></aside>
+  <div id="out" class="fd" aria-live="polite"></div>
+ </div></div>
+</section>
+
+<section id="contoh" class="s"><div class="wrap">
+ <p class="no">03. Contoh penerapan</p>
+ <div class="ex3">
+    <img src="assets/7.webp" alt="Contoh dokumentasi kegiatan" loading="lazy" decoding="async">
+  <div><h2>Rangkaian foto kegiatan pengajian atau acara pesantren</h2><p class="lead">Mulai dengan <strong>establishing shot</strong> untuk memperlihatkan keseluruhan kegiatan. Ambil <strong>medium shot</strong> pembicara dan aktivitasnya, <strong>candid shot</strong> respons peserta, lalu <strong>detail shot</strong> unsur kegiatan. Tambahkan sudut rendah atau layering, dan bersiaplah untuk menangkap decisive moment.</p><div class="call"><p style="margin:0"><strong>Prinsip utama:</strong> dokumentasi yang baik tidak harus selalu dramatis atau artistik. Kuasai teknik pengambilan gambar, komposisi visual, dan storytelling dokumenter—tiga hal yang saling melengkapi, tetapi memiliki tujuan berbeda.</p></div></div>
+ </div>
+</div></section>
+
+<section class="s b"><div class="wrap ctr">
+ <h2 class="big">Mulai Karya Visual Anda Bersama Muff</h2>
+ <p class="lead">Jelajahi materi lain dan temukan cara baru untuk menyusun cerita melalui gambar.</p>
+ <a class="btn" href="https://www.instagram.com/kimi_no_jawa/">atau siapa tahu ingin lihat IG ku</a>
+ <div class="more">
+  <p class="no">Kategori Materi</p>
+  <div class="cards">
+   <a class="card" href="triangle exposure.html">Segitiga Eksposur</a>
+   <a class="card" href="komposisi.html">Komposisi &amp; Sudut</a>
+   <a class="card" href="genre foto.html">Genre Fotografi</a>
+   <a class="card" href="post production.html">Pasca Produksi</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<template id="materi-lama"><section id="dasar"> <p>Pertanyaan 1</p> <h2>Apa hal pertama yang perlu diperhatikan saat mengambil foto?</h2> <div> <p><strong>Tentukan subjek dan cerita.</strong> Sebelum menekan tombol rana, putuskan satu hal yang ingin paling dilihat oleh penonton. Semua elemen lain sebaiknya mendukung subjek, bukan bersaing dengannya.</p> <ol> <li>Amati pencahayaan dan arah cahaya.</li> <li>Bersihkan latar belakang dari gangguan visual.</li> <li>Pastikan subjek berada cukup jelas di dalam bingkai.</li> <li>Ambil beberapa variasi sebelum berpindah lokasi.</li> </ol> </div> </section> <section id="komposisi"> <p>Pertanyaan 2</p> <h2>Bagaimana membuat komposisi foto terasa seimbang?</h2> <div> <div> <p>Gunakan <strong>rule of thirds</strong> sebagai titik awal, bukan aturan mutlak. Letakkan mata, wajah, atau bagian paling menarik dekat garis sepertiga dan berikan ruang pada arah pandang subjek.</p> <p>Untuk suasana yang statis, simetri dapat membuat foto terasa kuat. Untuk suasana dinamis, gunakan ruang negatif atau garis diagonal.</p> </div> <div></div> </div> </section> <section id="cahaya"> <p>Pertanyaan 3</p> <h2>Cahaya terbaik untuk potret dan foto umum apa?</h2> <div> <p>Cahaya lembut pada pagi atau sore hari biasanya mudah dikelola. Hindari matahari pukul siang yang menghasilkan bayangan tajam pada mata dan hidung.</p> <div> <div><strong>Golden hour</strong><br/><span>Hangat, lembut, dan mudah memperindah kulit.</span></div> <div><strong>Cahaya jendela</strong><br/><span>Ideal untuk potret indoor secara natural.</span></div> <div><strong>Backlight</strong><br/><span>Ciptakan rim light atau siluet.</span></div> </div> </div> </section> <section id="potret"> <p>Pertanyaan 4</p> <h2>Bagaimana membuat orang tampak natural di depan kamera?</h2> <div> <p>Berikan aktivitas kecil, arahkan gerakan, lalu biarkan ekspresi berkembang. Alih-alih meminta mereka “senyum”, ajak objek melihat detail sekitar, berjalan pelan, atau berbicara dengan teman.</p> <ul> <li><strong>Pose:</strong> salah satu kaki sedikit maju.</li> <li><strong>Ekspresi:</strong> buat objek tertawa atau berbicara.</li> <li><strong>Tangan:</strong> pegang, lipat, atau gerakkan secara ringan.</li> <li><strong>Mata:</strong> arahkan ke arah yang memberi emosi.</li> </ul> </div> </section> <section id="latar"> <p>Pertanyaan 5</p> <h2>Apa yang perlu diperhatikan saat memilih latar belakang?</h2> <p>Latar harus memberi konteks tanpa mengambil perhatian dari subjek. Hindari pohon atau tiang yang tampak menempel di atas kepala. Cari warna kontras, pola sederhana, dan ruang kosong untuk teks atau mata.</p> </section> <section id="buram"> <p>Pertanyaan 6</p> <h2>Bagaimana membuat latar belakang lebih blur?</h2> <div> <p>Jadikan subjek dekat dengan kamera dan latar jauh dari subjek. Gunakan aperture yang terbuka—misalnya f/2.8, f/4, atau f/5.6—serta lensa dengan jarak fokus lebih panjang.</p> <table> <thead><tr><th>Situasi</th><th>Pengaturan awal</th></tr></thead> <tbody><tr><td>Potret outdoor</td><td>f/2.8–f/4, ISO terendah</td></tr><tr><td>Foto keluarga</td><td>f/5.6–f/8 agar lebih tajam</td></tr><tr><td>Indoor redup</td><td>Naikkan ISO, jaga shutter stabil</td></tr></tbody> </table> </div> </section> <section id="keluarga"> <p>Pertanyaan 7</p> <h2>Bagaimana mengambil foto bersama agar seluruh wajah tajam?</h2> <p>Gunakan aperture lebih kecil, posisikan semua orang pada jarak yang kurang lebih sama dari kamera, dan gunakan satu titik fokus melalui setiap wajah. Ambil minimal dua atau tiga jepretan—terutama jika ada anak-anak atau saat kondisi pencahayaan rendah.</p> </section> <section id="latihan"> <p>Latihan singkat</p> <h2>Ambil satu subjek, buat sepuluh versi</h2> <p>Cari satu subjek sederhana. Ambil foto dari sudut rendah, tinggi, dekat, jauh, horizontal, vertikal, dengan latar terang, latar gelap, dan cahaya samping. Setelah selesai, bandingkan dan pilih tiga foto paling kuat.</p> </section></template>
+
+<footer class="foot"><div class="fin">
+ <div class="fg">
+  <div>
+   <div class="brand"><img alt="Logo" src="assets/foto_pemilik.jpg"><span>Muafi AS (Muff)</span></div>
+   <p class="fp">Farhan kamu kerja di mana, kok bisa tanggal merah kerja, Farhan? sini cerita sama aku... Farhan emang tolol Farhan, orang kayak kamu mah emang gak boleh libur goblok!, emang meninggal aja ya Farhan ya!. orang kayak kamu mah emang kerja sampe mati han! bodoamat anjing!, emang perlu kamu gak usah libur gitu! mending libur hidup, goblok!.</p>
+   <div class="ver"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2 3.1-.3 1 3 2.7 1.6-1 3 1 3-2.7 1.6-1 3-3.1-.3L12 22l-2.4-2-3.1.3-1-3L2.8 15.7l1-3-1-3 2.7-1.6 1-3 3.1.3L12 2zm-1.2 13l5-5-1.4-1.4-3.6 3.6-1.6-1.6L8.8 11.9l3 3.1z"/></svg><span>Terakreditasi UKM</span></div>
+  </div>
+  <div><h4>Kategori Materi</h4><ul><li><a href="triangle exposure.html">Segitiga Eksposur</a></li><li><a href="komposisi.html">Komposisi &amp; Sudut</a></li><li><a href="genre foto.html">Genre Fotografi</a></li><li><a href="post production.html">Pasca Produksi</a></li><li><a href="tips.html">Tips &amp; Trik Fotografi</a></li></ul></div>
+  <div><h4>Pengalaman Tambahan</h4><ul><li><a href="komposisi.html">Videografi</a></li><li><a href="post production.html#workflow">Desain Grafis &amp; UI/UX</a></li><li><a href="post production.html#workflow">Tim Multimedia</a></li><li><a href="post production.html#workflow">App &amp; WEB Development</a></li></ul></div>
+  <div><h4>Informasi Kontak</h4><ul>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Jl. KH. Abdul Mu'in, Desa Galis Dajah, Kec. Konang, Kab. Bangkalan</span></li>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5z"/></svg><span>caenghdeh@gmail.com</span></li>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1l-2.2 2.4z"/></svg><span>+62 812 4971 9499</span></li>
+  </ul></div>
+ </div>
+ <div class="fb2"><span>© 2024 Muafi AS (Muff). Seluruh hak cipta dilindungi undang-undang.</span><div><a href="#">Privasi &amp; Ketentuan</a><a href="#">Standar Mutu Karya</a><a href="#">Peta Situs</a></div></div>
+</div></footer>
+<div id="set" class="ov" hidden>
+ <div class="pn" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="ph2"><h2 id="st">Pengaturan</h2><button id="sc" type="button" aria-label="Tutup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <fieldset><legend>Mode Tampilan</legend>
+   <label class="op"><input type="radio" name="mode" value="light">Terang</label>
+   <label class="op"><input type="radio" name="mode" value="dark">Gelap</label>
+   <label class="op"><input type="radio" name="mode" value="system">Ikuti perangkat</label>
+  </fieldset>
+  <fieldset><legend>Palet Warna</legend>
+   <label class="op"><input type="radio" name="pal" value="bawaan"><span class="sw"><i style="background:#1f143d"></i><i style="background:#00e5a3"></i><i style="background:#f8f1ff"></i></span>Bawaan</label>
+   <label class="op"><input type="radio" name="pal" value="referensi"><span class="sw"><i style="background:#120e0b"></i><i style="background:#8e7758"></i><i style="background:#f0e9e1"></i></span>Referensi</label>
+   <label class="op"><input type="radio" name="pal" value="monokrom"><span class="sw"><i style="background:#111"></i><i style="background:#888"></i><i style="background:#fafafa"></i></span>Monokrom</label>
+   <label class="op"><input type="radio" name="pal" value="hutan"><span class="sw"><i style="background:#0f2417"></i><i style="background:#4f7a5a"></i><i style="background:#f3f6f0"></i></span>Hutan</label>
+   <p class="hint">Pilihan disimpan dan dipakai di semua halaman.</p>
+  </fieldset>
+ </div>
+</div>
+
+
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+/* ===== Menu & halaman aktif ===== */
+const drawer=$('drawer'),mb=$('mb');
+function drawerToggle(open){drawer.hidden=!open;mb.setAttribute('aria-expanded',String(open))}
+mb.onclick=()=>drawerToggle(drawer.hidden);$('dc').onclick=()=>drawerToggle(false);
+document.querySelectorAll('[data-nav-page="tips.html"]').forEach(a=>{a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();drawerToggle(false)})});
+document.addEventListener('click',e=>{if(!drawer.hidden&&!e.target.closest('.mw'))drawerToggle(false)});
+
+/* ===== Pengaturan: mode & palet (tersimpan, berlaku di semua halaman) ===== */
+const PALS=['bawaan','referensi','monokrom','hutan'],mq=matchMedia('(prefers-color-scheme:dark)');
+function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function applyTheme(){let p=stored('muff-palette'),m=stored('muff-mode');if(PALS.indexOf(p)<0)p='bawaan';if(m!=='light'&&m!=='dark')m='system';
+ root.setAttribute('data-palette',p);root.setAttribute('data-theme',m==='system'?(mq.matches?'dark':'light'):m);
+ document.querySelectorAll('input[name=pal]').forEach(i=>i.checked=i.value===p);document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===m)}
+document.querySelectorAll('input[name=pal],input[name=mode]').forEach(i=>i.addEventListener('change',()=>{try{localStorage.setItem(i.name==='pal'?'muff-palette':'muff-mode',i.value)}catch(e){}applyTheme()}));
+if(mq.addEventListener)mq.addEventListener('change',applyTheme);else if(mq.addListener)mq.addListener(applyTheme);
+addEventListener('storage',applyTheme);applyTheme();
+const setBox=$('set');
+function setOpen(o){setBox.hidden=!o;if(o){drawerToggle(false);$('sc').focus()}else arm()}
+$('open-set').onclick=()=>setOpen(true);$('sc').onclick=()=>setOpen(false);
+setBox.addEventListener('click',e=>{if(e.target===setBox)setOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!setBox.hidden)setOpen(false);else if(!drawer.hidden)drawerToggle(false)}});
+
+/* ===== Header utama hilang setelah 3 detik tanpa scroll ===== */
+const hdr=$('hdr');let ht;
+function arm(){clearTimeout(ht);ht=setTimeout(hide,3000)}
+function hide(){if(!drawer.hidden||!setBox.hidden||hdr.contains(document.activeElement))return arm();root.classList.add('off')}
+function show(){if(root.classList.contains('off'))root.classList.remove('off');arm()}
+addEventListener('scroll',show,{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.clientY<=6&&root.classList.contains('off'))show()},{passive:true});
+hdr.addEventListener('focusin',show);arm();
+
+
+/* ===== Materi: judul = tab header tipis, fade 0,5 dtk ===== */
+const TIPS={"panduan": {"html": "<article id=\"panduan\" class=\"art\"><p class=\"alabel\">Panduan dokumenter<\/p><h3>Foto dokumentasi yang baik menjelaskan apa yang sedang terjadi<\/h3><figure><div class=\"ph\"><img src=\"assets/14.webp\" alt=\"Suasana fotografi dokumenter\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><p class=\"pr\">Teknik-teknik ini berguna untuk dokumentasi kegiatan, acara organisasi, aktivitas masyarakat, kegiatan pesantren, human interest, dan foto jurnalistik. Sebagian besar dapat dipelajari tanpa kamera mahal atau editing tingkat lanjut. Perhatikan kapan mengambil gambar, dari mana sudut terbaik, apa yang perlu ditonjolkan, dan momen mana yang tidak boleh terlewatkan.<\/p><\/article>"}, "konsep": {"html": "<article id=\"konsep\" class=\"art\"><p class=\"alabel\">Konsep dasar<\/p><h3>Fotografi yang baik dimulai dari niat dan pengamatan<\/h3><p class=\"pr\">Sebelum mengatur kamera, tentukan subjek utama, pesan yang ingin disampaikan, dan suasana yang ingin ditampilkan. Tips dan trik fotografi membantu Anda menyusun cahaya, komposisi, fokus, dan timing agar pesan tersebut dapat terbaca dengan jelas.<\/p><ol class=\"stp\"><li class=\"st2\"><h3>1. Lihat<\/h3><p>Amati suasana, arah cahaya, dan aksi yang sedang berlangsung.<\/p><\/li><li class=\"st2\"><h3>2. Putuskan<\/h3><p>Pilih sudut, pengaturan kamera, dan elemen yang perlu ditonjolkan.<\/p><\/li><li class=\"st2\"><h3>3. Tangkap<\/h3><p>Ambil gambar pada momen tepat dan pastikan cerita tetap terlihat.<\/p><\/li><\/ol><\/article>"}, "teknik": {"html": "<article id=\"teknik\" class=\"art\"><p class=\"alabel\">Materi khusus · Teknik fotografi<\/p><h3>Kendalikan eksposur, fokus, dan kualitas cahaya<\/h3><figure><div class=\"ph\"><img src=\"assets/27.webp\" alt=\"Teknik mengatur kamera saat memotret\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"rows\"><div class=\"row\"><h4>Segitiga eksposur<\/h4><div><p>aperture mengatur bukaan dan kedalaman bidang, shutter mengatur durasi gerak, sedangkan ISO mengatur sensitivitas dan tingkat noise. Ubah satu nilai sambil mengimbangi dua lainnya.<\/p><\/div><\/div><div class=\"row\"><h4>Mode pemotretan<\/h4><div><p>gunakan Aperture Priority untuk mengontrol kedalaman bidang, Shutter Priority untuk gerak, dan Manual ketika pencahayaan konsisten.<\/p><\/div><\/div><div class=\"row\"><h4>Metering dan histogram<\/h4><div><p>periksa histogram serta peringatan highlight agar area terang tidak kehilangan detail; kompensasi eksposur sesuai kondisi.<\/p><\/div><\/div><div class=\"row\"><h4>White balance<\/h4><div><p>pilih Auto atau preset sesuai sumber cahaya, lalu gunakan RAW bila ingin keleluasaan koreksi warna saat pascaproduksi.<\/p><\/div><\/div><div class=\"row\"><h4>Teknik fokus<\/h4><div><p>pilih AF-S untuk subjek diam dan AF-C/Continuous AF untuk subjek bergerak. Letakkan titik fokus pada mata saat membuat potret.<\/p><\/div><\/div><div class=\"row\"><h4>Arah cahaya<\/h4><div><p>cahaya depan menampilkan warna merata, cahaya samping menonjolkan tekstur, dan backlight dapat membentuk rim light atau siluet.<\/p><\/div><\/div><\/div><\/article>"}, "gerakan": {"html": "<article id=\"gerakan\" class=\"art\"><p class=\"alabel\">01 · Gerakan & momen<\/p><h3>Pilih apakah gerakan ingin dibekukan atau ditampilkan<\/h3><figure><div class=\"ph\"><img src=\"assets/39.webp\" alt=\"Gerakan subjek dalam fotografi\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"rows\"><div class=\"row\"><h4>Motion blur<\/h4><div><p>shutter lambat sekitar 1/15–1/30 detik memberi jejak pada keramaian atau orang berjalan. Stabilkan kamera.<\/p><\/div><\/div><div class=\"row\"><h4>Rear-curtain sync<\/h4><div><p>flash menyala di akhir eksposur, menghasilkan subjek yang relatif beku dengan jejak gerakan di belakang.<\/p><\/div><\/div><div class=\"row\"><h4>Freeze motion<\/h4><div><p>shutter cepat sekitar 1/500–1/2000 detik membantu membekukan lari, olahraga, gerakan tangan, atau percikan air. Coba continuous AF dan burst.<\/p><\/div><\/div><div class=\"row\"><h4>Zoom burst<\/h4><div><p>ubah focal length saat shutter terbuka, misalnya 1/4–1 detik, untuk efek dinamis pada lampu atau panggung.<\/p><\/div><\/div><div class=\"row\"><h4>Panning<\/h4><div><p>ikuti gerak subjek dengan kamera dan shutter lebih lambat agar subjek tampak lebih tegas di latar yang berjejak.<\/p><\/div><\/div><div class=\"row\"><h4>Decisive moment<\/h4><div><p>amati pola kegiatan dan siapkan framing sebelum gestur, ekspresi, dan interaksi penting terjadi.<\/p><\/div><\/div><\/div><\/article>"}, "komposisi": {"html": "<article id=\"komposisi\" class=\"art\"><p class=\"alabel\">02 · Komposisi visual<\/p><h3>Gunakan elemen sekitar untuk mengarahkan perhatian<\/h3><figure><div class=\"ph\"><img src=\"assets/11.webp\" alt=\"Penerapan komposisi dalam fotografi\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"rows\"><div class=\"row\"><h4>Rule of thirds<\/h4><div><p>tempatkan subjek dekat garis atau titik perpotongan grid kamera.<\/p><\/div><\/div><div class=\"row\"><h4>Leading lines<\/h4><div><p>manfaatkan jalan, lorong, pagar, atau barisan orang untuk menuntun mata ke subjek.<\/p><\/div><\/div><div class=\"row\"><h4>Frame within a frame<\/h4><div><p>gunakan pintu, jendela, sela pepohonan, atau kerumunan sebagai bingkai alami.<\/p><\/div><\/div><div class=\"row\"><h4>Foreground–midground–background<\/h4><div><p>susun lapisan depan, subjek, dan lingkungan untuk menambah kedalaman.<\/p><\/div><\/div><div class=\"row\"><h4>Negative space<\/h4><div><p>sisakan ruang kosong untuk memberi kesan tenang, skala, atau kesendirian.<\/p><\/div><\/div><div class=\"row\"><h4>Fill the frame<\/h4><div><p>mendekat untuk menonjolkan ekspresi, aktivitas tangan, atau detail yang relevan.<\/p><\/div><\/div><\/div><\/article>"}, "storytelling": {"html": "<article id=\"storytelling\" class=\"art\"><p class=\"alabel\">03 · Storytelling dokumenter<\/p><h3>Ceritakan kegiatan lewat variasi gambar<\/h3><figure><div class=\"ph\"><img src=\"assets/32.webp\" alt=\"Momen kegiatan untuk cerita dokumenter\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><p class=\"pr\"><strong>Establishing shot<\/strong> memperkenalkan lokasi, suasana, dan skala kegiatan. <strong>Medium shot<\/strong> memperlihatkan pelaku dan aktivitasnya; <strong>detail shot<\/strong> menangkap unsur kecil seperti tangan menulis, mikrofon, buku, atau perlengkapan.<\/p><p class=\"pr\"><strong>Candid photography<\/strong> menangkap interaksi dan ekspresi spontan. <strong>Over the shoulder (OTS)<\/strong> memperlihatkan aktivitas dari sudut pandang seseorang. Antisipasi <strong>decisive moment<\/strong> seperti jabat tangan, tepuk tangan, atau respons peserta.<\/p><p class=\"pr\">Dokumentasi kegiatan sebaiknya memuat konteks, aksi, reaksi, dan detail—bukan hanya orang berpose atau duduk.<\/p><\/article>"}, "perspektif": {"html": "<article id=\"perspektif\" class=\"art\"><p class=\"alabel\">04 · Perspektif & sudut<\/p><h3>Ubah posisi kamera untuk memberi konteks berbeda<\/h3><figure><div class=\"ph\"><img src=\"assets/46.webp\" alt=\"Perspektif pengambilan gambar\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"rows\"><div class=\"row\"><h4>Low angle<\/h4><div><p>dari bawah untuk kesan kuat atau megah, misalnya pembicara dan aktivitas panggung.<\/p><\/div><\/div><div class=\"row\"><h4>High angle<\/h4><div><p>dari atas untuk memperlihatkan pola, kerumunan, dan hubungan antarsubjek.<\/p><\/div><\/div><div class=\"row\"><h4>Dutch angle<\/h4><div><p>memiringkan bidang kamera memberi kesan dinamis atau dramatis; gunakan secukupnya, terutama dalam dokumentasi formal.<\/p><\/div><\/div><div class=\"row\"><h4>OTS<\/h4><div><p>ambil dari belakang bahu untuk menunjukkan apa yang sedang dibaca, dilihat, atau dikerjakan.<\/p><\/div><\/div><\/div><\/article>"}, "praktis": {"html": "<article id=\"praktis\" class=\"art\"><p class=\"alabel\">05 · Trik praktis<\/p><h3>Tambahkan variasi visual tanpa perlengkapan khusus<\/h3><figure><div class=\"ph\"><img src=\"assets/19.webp\" alt=\"Eksperimen visual dalam fotografi\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"rows\"><div class=\"row\"><h4>Silhouette<\/h4><div><p>ukur exposure pada latar terang agar subjek menjadi gelap dan tegas.<\/p><\/div><\/div><div class=\"row\"><h4>Reflection<\/h4><div><p>cari pantulan pada air, kaca, cermin, atau permukaan reflektif yang melengkapi objek.<\/p><\/div><\/div><div class=\"row\"><h4>Shooting through<\/h4><div><p>potret melalui dedaunan, pagar, jendela, atau kerumunan untuk membuat lapisan; aperture lebar dapat memburamkan objek depan.<\/p><\/div><\/div><div class=\"row\"><h4>Shadow play<\/h4><div><p>manfaatkan bayangan jendela, pepohonan, atau manusia sebagai elemen komposisi.<\/p><\/div><\/div><\/div><\/article>"}, "kamera": {"html": "<article id=\"kamera\" class=\"art\"><p class=\"alabel\">06 · Pengoperasian kamera<\/p><h3>Siapkan kamera agar siap menghadapi momen cepat<\/h3><figure><div class=\"ph\"><img src=\"assets/24.webp\" alt=\"Pengoperasian kamera untuk menangkap momen\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"tw\"><table><thead><tr><th>Teknik<\/th><th>Fungsi<\/th><\/tr><\/thead><tbody><tr><td>Burst mode<\/td><td>Mengambil rangkaian foto untuk membantu memilih ekspresi dan momen terbaik.<\/td><\/tr><tr><td>AF tracking / Continuous AF<\/td><td>Mengikuti fokus subjek yang bergerak.<\/td><\/tr><tr><td>Back button focus<\/td><td>Memisahkan autofocus dari tombol rana untuk kontrol fokus yang lebih fleksibel.<\/td><\/tr><tr><td>Focus &amp; recompose<\/td><td>Fokuskan subjek, lalu atur ulang komposisi.<\/td><\/tr><tr><td>Exposure compensation &amp; Auto ISO<\/td><td>Koreksi kecerahan dengan cepat dan bantu menyesuaikan ISO saat cahaya berubah.<\/td><\/tr><tr><td>Pre-focusing<\/td><td>Siapkan fokus pada area tempat momen diperkirakan terjadi.<\/td><\/tr><tr><td>Flash bounce<\/td><td>Pantulkan flash ke plafon atau dinding agar cahaya lebih lembut.<\/td><\/tr><\/tbody><\/table><\/div><\/article>"}, "prioritas": {"html": "<article id=\"prioritas\" class=\"art\"><p class=\"alabel\">07 · Prioritas latihan<\/p><h3>Mulai dari teknik yang paling berguna di lapangan<\/h3><figure><div class=\"ph\"><img src=\"assets/42.webp\" alt=\"Latihan teknik fotografi di lapangan\" loading=\"lazy\" decoding=\"async\"><\/div><\/figure><div class=\"rows\"><div class=\"row\"><h4>01 · Candid photography<\/h4><div><p>Ekspresi dan interaksi spontan.<\/p><\/div><\/div><div class=\"row\"><h4>02 · Panning & freeze motion<\/h4><div><p>Mengendalikan cara gerakan ditampilkan.<\/p><\/div><\/div><div class=\"row\"><h4>03 · Leading lines & layering<\/h4><div><p>Membangun komposisi dan kedalaman.<\/p><\/div><\/div><div class=\"row\"><h4>04 · Establishing, medium & detail<\/h4><div><p>Membuat cerita visual lebih lengkap.<\/p><\/div><\/div><div class=\"row\"><h4>05 · Decisive moment<\/h4><div><p>Mengantisipasi momen penting.<\/p><\/div><\/div><div class=\"row\"><h4>06 · Reflection, silhouette & shooting through<\/h4><div><p>Menambah variasi visual.<\/p><\/div><\/div><div class=\"row\"><h4>07 · Burst mode & AF tracking<\/h4><div><p>Meningkatkan peluang memperoleh foto yang tepat.<\/p><\/div><\/div><\/div><\/article>"}};
+const FD={};
+function adj(el){const t=el.getBoundingClientRect().top;if(t<100||t>innerHeight*.75)scrollTo({top:t+scrollY-130,behavior:'instant'})}
+function swap(el,fn){const first=!el.firstChild;clearTimeout(FD[el.id]);el.classList.add('o');if(first)el.classList.add('nt');
+ FD[el.id]=setTimeout(()=>{fn();adj(el);void el.offsetWidth;el.classList.remove('nt');requestAnimationFrame(()=>el.classList.remove('o'))},first?0:500)}
+const out=$('out'),tTabs=[].slice.call(document.querySelectorAll('#tTabs .tab'));let cur=null;
+function selectTip(k){if(!TIPS[k]||k===cur)return;cur=k;
+ tTabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',String(on));if(on){const bx=t.parentNode;bx.scrollLeft=t.offsetLeft-(bx.clientWidth-t.offsetWidth)/2}});
+ swap(out,()=>{out.innerHTML=TIPS[k].html})}
+tTabs.forEach((t,i)=>{t.onclick=()=>selectTip(t.dataset.k);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tTabs[(i+d+tTabs.length)%tTabs.length];n.focus();selectTip(n.dataset.k)}}});
+document.querySelectorAll('.relbox a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.k;if(k===cur){adj(out);return}selectTip(k)}));
+</script>
+</body>
+</html>

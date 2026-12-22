@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="bawaan" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="shell-type" content="web_standard">
+<meta name="color-scheme" content="light dark">
+<title>Teknik Komposisi & Angle</title>
+<script>
+/* TEMA (dipakai bersama semua halaman): kunci muff-palette & muff-mode */
+(function(){var d=document.documentElement,p,m;try{p=localStorage.getItem('muff-palette');m=localStorage.getItem('muff-mode')}catch(e){}
+if(['bawaan','referensi','monokrom','hutan'].indexOf(p)<0)p='bawaan';if(['light','dark'].indexOf(m)<0)m='system';
+d.setAttribute('data-palette',p);d.setAttribute('data-theme',m==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m)})();
+</script>
+<style>
+:root,:root[data-palette=bawaan][data-theme=light]{--bg:#fff;--a:#fff;--b:#f8f1ff;--fg:#1f143d;--f2:#3b4a42;--ln:rgba(107,123,113,.3);--ac:#00b894;--at:#006c4b;--ha:#00e5a3;--hon:#1f143d;--hb:rgba(31,20,61,.8);--hr:31,20,61;--cb:#1f143d;--fb:#1f143d;--th:#f3eaff}
+:root[data-palette=bawaan][data-theme=dark]{--bg:#120a24;--a:#150c2a;--b:#1a1033;--fg:#f3ecff;--f2:#cbc0e4;--ln:rgba(255,255,255,.16);--ac:#00e5a3;--at:#00e2a0;--ha:#00e5a3;--hon:#1f143d;--hb:rgba(31,20,61,.8);--hr:31,20,61;--cb:#2b1b54;--fb:#0f0820;--th:#221542}
+:root[data-palette=referensi][data-theme=light]{--bg:#f0e9e1;--a:#f0e9e1;--b:#f6f5f3;--fg:#120e0b;--f2:#4a433b;--ln:rgba(18,14,11,.18);--ac:#8e7758;--at:#6f5a3d;--ha:#c3a97f;--hon:#120e0b;--hb:rgba(18,14,11,.88);--hr:18,14,11;--cb:#120e0b;--fb:#120e0b;--th:#e4dbd0}
+:root[data-palette=referensi][data-theme=dark]{--bg:#14110e;--a:#14110e;--b:#1a1612;--fg:#f0e9e1;--f2:#bfb6aa;--ln:rgba(240,233,225,.18);--ac:#8e7758;--at:#c3a97f;--ha:#c3a97f;--hon:#120e0b;--hb:rgba(18,14,11,.88);--hr:18,14,11;--cb:#1f1a15;--fb:#0c0a08;--th:#221c17}
+:root[data-palette=monokrom][data-theme=light]{--bg:#fafafa;--a:#fff;--b:#f0f0f0;--fg:#111;--f2:#444;--ln:rgba(0,0,0,.2);--ac:#111;--at:#111;--ha:#e6e6e6;--hon:#111;--hb:rgba(17,17,17,.88);--hr:17,17,17;--cb:#111;--fb:#111;--th:#e8e8e8}
+:root[data-palette=monokrom][data-theme=dark]{--bg:#0d0d0d;--a:#0d0d0d;--b:#151515;--fg:#f2f2f2;--f2:#b5b5b5;--ln:rgba(255,255,255,.2);--ac:#f2f2f2;--at:#f2f2f2;--ha:#e6e6e6;--hon:#111;--hb:rgba(17,17,17,.88);--hr:17,17,17;--cb:#1c1c1c;--fb:#080808;--th:#1c1c1c}
+:root[data-palette=hutan][data-theme=light]{--bg:#f3f6f0;--a:#f3f6f0;--b:#e8eee3;--fg:#14261b;--f2:#3d4f43;--ln:rgba(20,38,27,.2);--ac:#4f7a5a;--at:#2f5a3c;--ha:#9fd3a9;--hon:#0f2417;--hb:rgba(15,36,23,.88);--hr:15,36,23;--cb:#14301f;--fb:#0f2417;--th:#dce6d6}
+:root[data-palette=hutan][data-theme=dark]{--bg:#0d1a12;--a:#0d1a12;--b:#12241a;--fg:#e6f0e4;--f2:#aebfb2;--ln:rgba(230,240,228,.18);--ac:#7fb48b;--at:#9fd3a9;--ha:#9fd3a9;--hon:#0f2417;--hb:rgba(15,36,23,.88);--hr:15,36,23;--cb:#17301f;--fb:#08120c;--th:#17301f}
+:root{--h:60px}
+@media(min-width:640px){:root{--h:68px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.65 "Times New Roman",Times,serif;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 16px}
+:focus-visible{outline:2px solid var(--at);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible,.foot :focus-visible,.call :focus-visible{outline-color:var(--ha)}
+h2{font-size:clamp(30px,5vw,50px);line-height:1.1;font-weight:400;letter-spacing:-.01em;margin:0 0 24px}
+h3{font-size:22px;line-height:1.25;margin:0 0 10px}
+/* HEADER */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--hb);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .35s ease}
+html.off .top{transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+.tin{max-width:1280px;margin:0 auto;height:var(--h);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:768px){.tin{padding:0 64px}}
+.logo{font-size:21px;font-weight:700;letter-spacing:.03em;color:#fff;text-decoration:none}
+.nav{display:none;gap:clamp(16px,4vw,48px);font-size:13px}
+@media(min-width:640px){.nav{display:flex}}
+@media(min-width:768px){.nav{font-size:15px}}
+.nav a{color:rgba(255,255,255,.8);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+.nav a:hover{color:#fff}
+.mw{position:relative}
+.mbtn{width:38px;height:38px;border-radius:50%;background:rgba(243,234,255,.1);border:1px solid rgba(255,255,255,.3);color:var(--ha);display:flex;align-items:center;justify-content:center;padding:0}
+.mbtn:hover{border-color:var(--ha)}
+.drawer{position:absolute;right:0;top:calc(100% + 12px);width:288px;max-width:calc(100vw - 32px);background:var(--cb);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.drawer:not([hidden]){display:flex;flex-direction:column;gap:2px}
+.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ha)}
+.dh button{background:none;border:0;color:rgba(255,255,255,.7);padding:2px;display:flex}
+.drawer a,.dset{display:block;padding:9px 14px;border-radius:10px;font-size:14px;color:rgba(255,255,255,.85);text-decoration:none;text-align:left;background:none;border:0;width:100%}
+.drawer a:hover{color:var(--ha);background:rgba(255,255,255,.08)}
+.drawer a[aria-current=page]{color:var(--ha);font-weight:700}
+.mo{display:block}.mo+.mo{margin-top:0}
+@media(min-width:640px){.mo,.msep{display:none!important}}
+.msep{height:1px;background:rgba(255,255,255,.12);margin:6px 0}
+.dset{margin-top:8px;text-align:center;background:var(--ha);color:var(--hon);font-weight:700}
+/* HERO (tanpa animasi) */
+.hero{position:relative;overflow:hidden;background:rgb(var(--hr));color:#fff;min-height:540px;display:flex;align-items:center}
+@media(min-width:768px){.hero{min-height:600px}}
+.hero>div{position:absolute;top:0;left:0;right:0;bottom:0}
+.hbg{background:center/cover no-repeat;opacity:.45}
+.hg1{background:linear-gradient(to right,rgba(var(--hr),.95),rgba(var(--hr),.8),rgba(var(--hr),.45))}
+.hg2{background:linear-gradient(to top,rgb(var(--hr)),transparent,rgba(var(--hr),.3))}
+.hero .hin{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:128px 20px 64px}
+@media(min-width:768px){.hero .hin{padding:160px 64px 80px}}
+.hero .in{max-width:48rem}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(var(--hr),.8);border:1px solid var(--ha);color:var(--ha);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:36px;line-height:42px;letter-spacing:-.02em;margin:0 0 20px}
+.hero .t2{font-size:20px;line-height:28px;font-weight:700;color:var(--ha)}
+.hero .t3{font-size:18px;line-height:1.7;color:#e2e8f0;max-width:42rem;margin-bottom:28px}
+@media(min-width:768px){.hero h1{font-size:56px;line-height:64px}}
+.hb{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
+.b1{background:var(--ha);color:var(--hon)}
+.b2{border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:400}.b2:hover{border-color:var(--ha);color:var(--ha)}
+/* SECTION GAYA REFERENSI */
+.s{background:var(--a);border-top:1px solid var(--ln)}.s.b{background:var(--b)}
+.wrap{position:relative;max-width:1200px;margin:0 auto;padding:56px 20px 56px 38px}
+.wrap:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--ac)}
+@media(min-width:768px){.wrap{padding:80px 48px 80px 80px}.wrap:before{left:34px}}
+.wrap.sm{padding-top:56px;padding-bottom:20px}.wrap.mid{padding-top:40px}
+@media(min-width:768px){.wrap.sm{padding-top:80px}}
+.no{margin:0 0 28px;font-size:15px;color:var(--f2)}
+.lead{max-width:46rem;font-size:19px}
+.lead p,.rows p{margin-bottom:12px}
+.rows{margin-top:36px;border-top:1px solid var(--ac);border-bottom:1px solid var(--ac)}
+.row{display:grid;gap:8px;padding:22px 0}.row+.row{border-top:1px solid var(--ln)}
+@media(min-width:768px){.row{grid-template-columns:minmax(150px,28%) 1fr;gap:32px}}
+.row h3,.row h4{margin:0;font-size:21px;line-height:1.3}
+.note{font-size:16px;color:var(--f2)}
+.cols{margin-top:32px;border-top:1px solid var(--ac)}
+.col{padding:24px 0;border-bottom:1px solid var(--ln)}.col p{font-size:16px}
+.fk{color:var(--at);font-weight:700;margin:0}
+@media(min-width:768px){.cols{display:grid;grid-template-columns:repeat(3,1fr)}.col{padding:28px 28px 8px 0;border-bottom:0}.col+.col{border-left:1px solid var(--ln);padding-left:28px}}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hrow .no{margin:0}
+.bdg{font-size:15px;color:var(--at)}
+/* BAR KATEGORI (tipis, menempel) */
+.bar{position:sticky;top:var(--h);z-index:40;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:top .35s ease;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.off .bar{top:0}
+.bar:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:var(--b);opacity:1}
+.tabs{position:relative;display:flex;max-width:1200px;margin:0 auto}
+.tab{flex:1 1 0;min-width:0;background:none;border:0;border-bottom:2px solid transparent;padding:8px 4px;font-size:12px;line-height:1.25;text-align:center;color:var(--f2)}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{color:var(--at);border-bottom-color:var(--ac);font-weight:700}
+@media(min-width:640px){.tab{font-size:16px;padding:11px 8px}}
+.call{background:var(--cb);color:#f1f5f9;padding:28px 22px;margin-bottom:24px}
+.call h3{font-size:clamp(22px,3vw,30px);font-weight:400;color:var(--ha);margin:0 0 12px}
+.call strong{color:var(--ha)}
+.call p{margin-bottom:12px}
+.ex{margin-top:18px;border-top:1px solid rgba(255,255,255,.2)}.ex p{margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+.df{display:grid;gap:6px;margin-top:16px;font-size:16px}.df p{margin:0}
+@media(min-width:768px){.call{padding:36px}.ex{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.df{grid-template-columns:1fr 1fr;gap:32px}}
+#out{transition:opacity .5s ease;opacity:1}#out.o{opacity:0}#out.nt{transition:none}
+.chd{display:grid;gap:24px;padding-top:24px}.chd .no{margin-bottom:12px}
+@media(min-width:768px){.chd{grid-template-columns:1fr 1fr;gap:48px}}
+.sub{font-size:19px;color:var(--f2)}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ac);align-self:start}
+.toc a{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-size:18px}
+.toc a:hover{color:var(--at)}.toc span{color:var(--f2);min-width:2ch}
+.art{margin-top:48px;padding-top:40px;border-top:1px solid var(--ac);scroll-margin-top:130px}
+.art h3{font-size:clamp(26px,4vw,40px);font-weight:400;margin-bottom:16px}
+.def{max-width:46rem;font-size:19px}
+figure{margin:24px 0 0}
+.ph{background:#000;aspect-ratio:4/3;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}
+.gal{display:grid;grid-template-columns:1fr;gap:2px;background:#000;padding:2px}
+@media(min-width:640px){.gal{grid-template-columns:repeat(3,1fr)}}
+figcaption{margin-top:8px;font-size:15px;font-style:italic;color:var(--f2)}
+/* KESIMPULAN + BERJEJER */
+.ctr{text-align:center}.ctr h2.big{font-size:clamp(32px,6vw,64px);max-width:16em;margin:0 auto 24px}
+.ctr .no{text-align:left}.ctr .lead{margin:0 auto 28px;color:var(--f2)}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:14px 32px;text-decoration:none;font-weight:700}
+.more{margin-top:72px;padding-top:28px;border-top:1px solid var(--ac);text-align:left}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:768px){.cards{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:14px;background:var(--th);border:1px solid var(--ln);text-align:center;text-decoration:none;font-size:clamp(18px,2.4vw,26px);line-height:1.2}
+.card:hover{border-color:var(--ac);color:var(--at)}
+/* FOOTER (tanpa animasi) */
+.foot{background:var(--fb);color:#fff;padding:56px 0 20px;border-top:1px solid rgba(255,255,255,.1)}
+.fin{max-width:1280px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.fin{padding:0 64px}}
+.fg{display:grid;gap:32px;padding-bottom:56px}
+@media(min-width:768px){.fg{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.fg{grid-template-columns:2fr 1fr 1fr 1fr}}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:24px;font-weight:700;letter-spacing:.02em}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.foot p.fp{font-size:15px;color:rgba(232,221,255,.8);max-width:24rem}
+.ver{display:flex;gap:6px;align-items:center;color:var(--ha);font-size:12px;font-weight:700;text-transform:uppercase}
+.foot h4{margin:0 0 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ha)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:rgba(232,221,255,.8)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ha)}
+.foot li.ic{display:flex;gap:8px}.foot li.ic svg{flex:none;margin-top:3px;color:var(--ha)}
+.fb2{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(232,221,255,.7);text-align:center}
+.fb2 div{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+@media(min-width:640px){.fb2{flex-direction:row;text-align:left}}
+/* PENGATURAN */
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
+.ov:not([hidden]){display:flex}
+.pn{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--ac);padding:22px}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ph2 h2{font-size:26px;margin:0}
+.ph2 button{background:none;border:0;padding:4px;display:flex}
+fieldset{border:0;border-top:1px solid var(--ln);margin:0;padding:14px 0 6px}
+legend{padding:0 8px 0 0;font-weight:700}
+.op{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.op input{accent-color:var(--at);width:18px;height:18px;margin:0}
+.sw{display:inline-flex;border:1px solid var(--ln)}.sw i{width:18px;height:18px}
+.hint{font-size:14px;color:var(--f2);margin:8px 0 0}.absolute{position:absolute}
+.accent-\[\#00e5a3\]{accent-color:var(--ha)}
+.aspect-\[3\/2\]{aspect-ratio:3/2}
+.bg-afo-purple-dark{background:var(--cb)}
+.bg-afo-purple-dark\/80{background:rgba(var(--hr),.8)}
+.bg-afo-purple-dark\/90{background:rgba(var(--hr),.9)}
+.bg-afo-purple-dark\/95{background:rgba(var(--hr),.95)}
+.bg-afo-teal{background:var(--ha)}
+.bg-error{background:#ba1a1a}
+.bg-slate-900{background:#000}
+.bg-surface-card-subtle{background:var(--th)}
+.bg-surface-container-low{background:var(--th)}
+.bg-surface-container-lowest{background:var(--bg)}
+.block{display:block}
+.border{border:1px solid var(--ln)}
+.border-afo-teal\/30{border-color:var(--ac)}
+.border-afo-teal\/50{border-color:var(--ac)}
+.border-b{border-bottom:1px solid var(--ln)}
+.border-error\/50{border-color:#f87171}
+.border-l-2{border-left:2px solid var(--ln)}
+.border-outline-variant\/30{border-color:var(--ln)}
+.border-outline-variant\/40{border-color:var(--ln)}
+.border-primary{border-color:var(--ac)}
+.border-t{border-top:1px solid var(--ln)}
+.border-transparent{border-color:transparent}
+.bottom-2{bottom:.5rem}
+.bottom-3{bottom:.75rem}
+.col-span-2{grid-column:span 2/span 2}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.focus\:ring-2:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.focus\:ring-afo-teal:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.font-bold{font-weight:700}
+.gap-1{gap:.25rem}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.gap-4{gap:1rem}
+.gap-space-md{gap:1.5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,1fr)}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.group:hover .group-hover\:opacity-95{opacity:.95}
+.h-auto{height:auto}
+.h-full{height:100%}
+.hover\:border-afo-teal:hover{border-color:var(--ac)}
+.hover\:underline:hover{text-decoration:underline}
+.inline-flex{display:inline-flex}
+.inset-0{top:0;left:0;right:0;bottom:0}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.leading-relaxed{line-height:1.625}
+.left-2{left:.5rem}
+.left-3{left:.75rem}
+.left-4{left:1rem}
+.list-disc{list-style:disc}
+.max-w-\[720px\]{max-width:720px}
+@media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:768px){.md\:p-space-lg{padding:2rem}}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mt-space-sm{margin-top:1rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.object-contain{object-fit:contain}
+.object-cover{object-fit:cover}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.p-space-md{padding:1.5rem}
+.pb-1{padding-bottom:.25rem}
+.pb-space-md{padding-bottom:1.5rem}
+.pl-5{padding-left:1.25rem}
+.pt-2{padding-top:.5rem}
+.pt-3{padding-top:.75rem}
+.pt-space-sm{padding-top:1rem}
+.px-2{padding-left:.5rem;padding-right:.5rem}
+.px-2\.5{padding-left:.625rem;padding-right:.625rem}
+.px-3{padding-left:.75rem;padding-right:.75rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}
+.py-1{padding-top:.25rem;padding-bottom:.25rem}
+.py-2{padding-top:.5rem;padding-bottom:.5rem}
+.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}
+.relative{position:relative}
+.right-2{right:.5rem}
+.right-4{right:1rem}
+.rounded-full{border-radius:999px}
+@media(min-width:640px){.sm\:gap-3{gap:.75rem}}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:640px){.sm\:text-sm{font-size:14px}}
+.space-y-1>*+*{margin-top:.25rem}
+.space-y-2>*+*{margin-top:.5rem}
+.space-y-3>*+*{margin-top:.75rem}
+.space-y-space-lg>*+*{margin-top:2rem}
+.space-y-space-md>*+*{margin-top:1.5rem}
+.space-y-space-xs>*+*{margin-top:.5rem}
+.text-\[11px\]{font-size:11px}
+.text-\[18px\]{font-size:18px}
+.text-afo-purple-dark{color:var(--fg)}
+.text-afo-teal{color:var(--ha)}
+.text-body-md{font-size:17px}
+.text-body-sm{font-size:15px;line-height:1.6}
+.text-headline-lg-mobile{font-size:28px}
+.text-headline-md{font-size:24px}
+.text-headline-sm{font-size:20px}
+.text-label-caps{font-size:12px}
+.text-label-lg{font-size:15px}
+.text-left{text-align:left}
+.text-on-surface-variant{color:var(--f2)}
+.text-outline{color:var(--f2)}
+.text-primary{color:var(--at)}
+.text-sm{font-size:14px}
+.text-white{color:#fff}
+.top-2{top:.5rem}
+.top-3{top:.75rem}
+.tracking-wider{letter-spacing:.05em}
+.uppercase{text-transform:uppercase}
+.w-\[calc\(50\%-0\.375rem\)\]{width:calc(50% - .375rem)}
+.w-full{width:100%}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,1fr)}}@media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,1fr)}}
+.fd{transition:opacity .5s ease;opacity:1}.fd.o{opacity:0}.fd.nt{transition:none}
+.tabs{overflow-x:auto;scrollbar-width:none;max-width:none;margin:0;justify-content:center}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:12px 14px;font-size:15px;white-space:nowrap}
+.btn2{display:inline-block;border:1px solid var(--fg);color:var(--fg);background:none;padding:13px 31px;text-decoration:none;font-weight:700}
+button.btn{border:0}
+.row ul{margin:0;padding-left:20px}.row p{margin:0}.def a,.row a,.call a,.sw3 a{color:var(--at);font-weight:700}.call a{color:var(--ha)}
+.stp{list-style:none;margin:32px 0 0;padding:0;display:grid;border-top:1px solid var(--ac)}
+.st2{padding:20px 0;border-bottom:1px solid var(--ln)}.st2 h3{margin:4px 0 6px;font-size:20px}.st2 p{margin:0;font-size:16px;color:var(--f2)}.sn{font-size:14px;font-weight:700;color:var(--at)}
+@media(min-width:640px){.stp{grid-template-columns:repeat(2,1fr)}.st2{padding-right:20px}.st2:nth-child(even){border-left:1px solid var(--ln);padding-left:20px}}
+@media(min-width:1024px){.stp{grid-template-columns:repeat(4,1fr)}.st2{border-left:1px solid var(--ln);padding:20px}.st2:nth-child(4n+1){border-left:0;padding-left:0}}
+.sw3{display:grid;gap:28px;align-items:center}@media(min-width:900px){.sw3{grid-template-columns:5fr 7fr;gap:56px}}
+.sw3 img{display:block;width:100%;height:auto;border:1px solid var(--ln)}.sw3 .no{margin-bottom:12px}
+.intro{display:block;margin-top:8px}.intro .lead{max-width:none}.intro .rows{margin-top:16px}.intro .call{margin:24px 0 0}
+@media(min-width:768px){.intro .row{grid-template-columns:minmax(220px,32%) 1fr}}
+.materials-intro{width:100%;max-width:56rem;margin-left:auto;margin-right:auto;text-align:center;background:var(--b);color:var(--fg);overflow-wrap:anywhere}.materials-intro h3{color:var(--fg);font-size:clamp(22px,4vw,30px);line-height:1.25}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+table{border-collapse:collapse;width:100%}th,td{vertical-align:top}th{font-weight:700}
+.row .tw,.art figure .overflow-x-auto{border-radius:0}
+#image-preview-modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.92)}
+#image-preview-modal.open{display:flex}
+#image-preview-modal figure{width:100%;max-width:64rem;max-height:100%;margin:0;display:flex;flex-direction:column;align-items:center;gap:1rem}
+#image-preview-modal img{display:block;width:auto;height:auto;max-width:min(100%,64rem);max-height:65vh;object-fit:contain;background:#0f0f10}
+#preview-caption{width:100%;max-width:64rem;color:#fff;text-align:left;line-height:1.5;font-style:normal}
+#image-preview-modal button{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:0;color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+#image-preview-modal button:hover{background:rgba(255,255,255,.3)}
+#image-preview-modal button:nth-of-type(1){top:16px;right:16px}#image-preview-modal button:nth-of-type(2){left:10px}#image-preview-modal button:nth-of-type(3){right:10px}
+</style></head>
+<body>
+<header class="top" id="hdr">
+ <div class="tin">
+  <a class="logo" href="index.html">Muff</a>
+  <nav class="nav" aria-label="Halaman utama">
+   <a data-nav-page="index.html" href="index.html">Dashboard</a>
+   <a data-nav-page="galeri.html" href="galeri.html">Galeri</a>
+   <a data-nav-page="tentang saya.html" href="tentang saya.html">Tentang saya</a>
+  </nav>
+  <div class="mw">
+   <button id="mb" class="mbtn" type="button" aria-label="Menu Navigasi" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <div id="drawer" class="drawer" hidden>
+    <div class="dh"><span>Navigasi</span><button id="dc" type="button" aria-label="Tutup Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a class="mo" href="index.html">Dashboard</a><a class="mo" href="galeri.html">Galeri</a><a class="mo" href="tentang saya.html">Tentang saya</a><div class="msep"></div>
+    <a data-nav-page="triangle exposure.html" href="triangle exposure.html">Tentang Segitiga Eksposur</a>
+    <a data-nav-page="komposisi.html" href="komposisi.html">Komposisi &amp; Sudut</a>
+    <a data-nav-page="genre foto.html" href="genre foto.html">Genre Foto</a>
+    <a data-nav-page="post production.html" href="post production.html">Pasca Produksi</a>
+    <a data-nav-page="tips.html" href="tips.html">Tips &amp; Trik Fotografi</a>
+    <button id="open-set" class="dset" type="button">Pengaturan</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="hbg" style="background-image:url('Screenshot_20261214_085536_ZArchiver.webp')"></div><div class="hg1"></div><div class="hg2"></div>
+ <div class="hin"><div class="in">
+  <div class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Panduan Pascaproduksi</span></div>
+  <h1>Pasca Produksi</h1>
+  <p class="t2">Dari memilih foto terbaik hingga menyimpannya dengan aman.</p>
+  <p class="t3">Pascaproduksi bukan sekadar editing, tapi juga seleksi, penyusunan narasi/cerita, kurasi, sampai pengarsipan hasil fotografi.</p>
+  <div class="hb">
+   <a class="b1" href="#daftar-isi"><span>Pilih Kategori Materi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+   <a class="b2" href="#definisi"><span>Mulai Belajar</span></a>
+  </div>
+ </div></div>
+</section>
+
+<section id="definisi" class="s"><div class="wrap">
+ <p class="no">01. Pengantar Dasar</p><h2>Apa Itu Pascaproduksi?</h2>
+ <div class="intro">
+  <p class="lead"><strong>Pascaproduksi (post-production)</strong> adalah seluruh proses pengelolaan, penyempurnaan, penyusunan, hingga pendistribusian hasil fotografi setelah pemotretan selesai. Editing hanyalah salah satu bagiannya.</p>
+  <div><h3>Empat Kategori Materi</h3><div class="rows"><div class="row"><h3>A. Selection & File Management</h3><div><p>Seleksi, kurasi, pengelolaan file.</p></div></div><div class="row"><h3>B. Image Development & Editing</h3><div><p>Pengembangan dan penyempurnaan visual.</p></div></div><div class="row"><h3>C. Visual Sequencing & Storytelling</h3><div><p>Rangkaian foto yang bercerita.</p></div></div><div class="row"><h3>D. Finishing, Export & Archiving</h3><div><p>Siap pakai, siap cetak, siap simpan.</p></div></div></div></div>
+  <div class="call"><p style="margin:0"><strong>Ingat:</strong> foto yang baik tidak harus paling tajam, paling bersih, atau paling terang. Foto yang baik menyampaikan cerita dan maksud fotografernya. Tujuan pascaproduksi adalah menyempurnakan foto sesuai tujuan penciptaannya, bukan sekadar membuatnya tampak lebih menarik.</p></div>
+ </div>
+</div></section>
+
+<section id="workflow" class="s b"><div class="wrap">
+ <p class="no">02. Alur Kerja</p><h2>Workflow Pascaproduksi</h2>
+ <ol class="stp"><li class="st2"><span class="sn">01</span><h3>Import & Backup</h3><p>Memindahkan dan mengamankan file</p></li><li class="st2"><span class="sn">02</span><h3>Culling & Selection</h3><p>Menyeleksi foto terbaik</p></li><li class="st2"><span class="sn">03</span><h3>RAW Processing & Editing</h3><p>Mengembangkan dan menyempurnakan</p></li><li class="st2"><span class="sn">04</span><h3>Retouching & Color Grading</h3><p>Memperbaiki detail dan karakter visual</p></li><li class="st2"><span class="sn">05</span><h3>Sequencing</h3><p>Menyusun urutan dan cerita</p></li><li class="st2"><span class="sn">06</span><h3>Export & Delivery</h3><p>Menyiapkan hasil sesuai kebutuhan</p></li><li class="st2"><span class="sn">07</span><h3>Archiving</h3><p>Menyimpan dan mengamankan hasil</p></li><li class="st2"><span class="sn">08</span><h3>Penulisan Judul & Caption</h3><p>Memberi identitas dan konteks foto</p></li></ol>
+ <p class="note" style="margin-top:24px"><strong>Catatan:</strong> alur ini bisa berbeda tergantung pada jenis fotografi. Foto jurnalistik dan dokumenter berfokus menjaga keaslian dan membatasi manipulasi, sedangkan foto komersial dan produk menuntut retouching/sentuhan akhir yang presisi, sedangkan fine art memberi kebebasan interpretasi yang lebih luas.</p>
+</div></section>
+
+<section class="s"><div class="wrap"><div class="sw3">
+ <img src="assets/lightcraft.webp" alt="Tampilan LightCraft" loading="lazy" decoding="async">
+ <div><p class="no">03. Keterangan Tambahan</p><h2>Rekomendasi Software untuk Pemula</h2><div class="lead"><p>Untuk pemula yang belajar editing di komputer/PC, ArtCraft sangat direkomendasikan untuk belajar editing sederhana, mulai dari RAW Processing hingga color grading. Unduh launcher ekosistem ArtCraft melalui <a href="https://getartcraft.com/apps" rel="noopener noreferrer" target="_blank">halaman unduhan ArtCraft</a> sebagai jalur untuk mengunduh dan menginstal LightCraft.</p><p>Jika mengedit di smartphone, Lightroom versi gratis ataupun Snapseed sudah sangat cukup untuk belajar.</p></div></div>
+</div></div></section>
+
+<section id="daftar-isi" class="s b">
+ <div class="wrap sm"><div class="hrow"><p class="no">04. Daftar Isi Materi</p></div></div>
+ <nav class="bar" aria-label="Kategori materi"><div class="tabs" id="cTabs" role="tablist" aria-label="Kategori"><button type="button" class="tab" role="tab" aria-selected="false" data-category="a">01. Seleksi & Manajemen File</button><button type="button" class="tab" role="tab" aria-selected="false" data-category="b">02. Pengembangan Gambar</button><button type="button" class="tab" role="tab" aria-selected="false" data-category="c">03. Pengurutan Visual</button><button type="button" class="tab" role="tab" aria-selected="false" data-category="d">04. Finishing & Pengarsipan</button><button type="button" class="tab" role="tab" aria-selected="false" data-category="e">05. Judul & Caption Foto</button></div></nav>
+ <div class="wrap mid">
+  <div class="call materials-intro"><h3>Pilih Kategori, Lalu Pelajari Sub Materinya</h3><p style="margin:0">Hanya satu kategori yang tampil dalam satu waktu. Pindah kategori lewat daftar isi, atau lewat tombol Sebelumnya dan Berikutnya di akhir materi.</p></div>
+  <div id="genre-articles-container" class="fd" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="kesimpulan" class="s"><div class="wrap ctr">
+ <p class="no">05. Kesimpulan</p>
+ <h2 class="big">Pascaproduksi Melayani Tujuan Foto</h2>
+ <p class="lead">Gunakan pascaproduksi untuk menguatkan cerita dan maksud Anda, bukan untuk menyempurnakan tanpa tujuan. Mulailah dari alur yang sederhana, lalu kembangkan sesuai jenis karya Anda.</p>
+ <a class="btn" href="#daftar-isi">Jelajahi Materi Lainnya</a>
+ <div class="more">
+  <p class="no">Kategori Materi</p>
+  <div class="cards">
+   <a class="card" href="triangle exposure.html">Segitiga Eksposur</a>
+   <a class="card" href="komposisi.html">Komposisi &amp; Sudut</a>
+   <a class="card" href="genre foto.html">Genre Fotografi</a>
+   <a class="card" href="tips.html">Tips &amp; Trik Fotografi</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<div id="image-preview-modal" role="dialog" aria-modal="true" aria-label="Preview gambar" onclick="if(event.target===this)closeImagePreview()">
+ <button type="button" onclick="closeImagePreview()" aria-label="Tutup preview">×</button>
+ <button type="button" onclick="stepImagePreview(-1)" aria-label="Gambar sebelumnya">‹</button>
+ <button type="button" onclick="stepImagePreview(1)" aria-label="Gambar berikutnya">›</button>
+ <figure><img id="preview-image" src="" alt="Preview gambar"><figcaption id="preview-caption"></figcaption></figure>
+</div>
+
+<footer class="foot"><div class="fin">
+ <div class="fg">
+  <div>
+   <div class="brand"><img alt="Logo" src="assets/foto_pemilik.jpg"><span>Muafi AS (Muff)</span></div>
+   <p class="fp">Farhan kamu kerja di mana, kok bisa tanggal merah kerja, Farhan? sini cerita sama aku... Farhan emang tolol Farhan, orang kayak kamu mah emang gak boleh libur goblok!, emang meninggal aja ya Farhan ya!. orang kayak kamu mah emang kerja sampe mati han! bodoamat anjing!, emang perlu kamu gak usah libur gitu! mending libur hidup, goblok!.</p>
+   <div class="ver"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2 3.1-.3 1 3 2.7 1.6-1 3 1 3-2.7 1.6-1 3-3.1-.3L12 22l-2.4-2-3.1.3-1-3L2.8 15.7l1-3-1-3 2.7-1.6 1-3 3.1.3L12 2zm-1.2 13l5-5-1.4-1.4-3.6 3.6-1.6-1.6L8.8 11.9l3 3.1z"/></svg><span>Terakreditasi UKM</span></div>
+  </div>
+  <div><h4>Kategori Materi</h4><ul><li><a href="triangle exposure.html">Segitiga Eksposur</a></li><li><a href="komposisi.html">Komposisi &amp; Sudut</a></li><li><a href="genre foto.html">Genre Fotografi</a></li><li><a href="post production.html">Pasca Produksi</a></li><li><a href="tips.html">Tips &amp; Trik Fotografi</a></li></ul></div>
+  <div><h4>Pengalaman Tambahan</h4><ul><li><a href="komposisi.html">Videografi</a></li><li><a href="post production.html#workflow">Desain Grafis &amp; UI/UX</a></li><li><a href="post production.html#workflow">Tim Multimedia</a></li><li><a href="post production.html#workflow">App &amp; WEB Development</a></li></ul></div>
+  <div><h4>Informasi Kontak</h4><ul>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Jl. KH. Abdul Mu'in, Desa Galis Dajah, Kec. Konang, Kab. Bangkalan</span></li>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5z"/></svg><span>caenghdeh@gmail.com</span></li>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1l-2.2 2.4z"/></svg><span>+62 812 4971 9499</span></li>
+  </ul></div>
+ </div>
+ <div class="fb2"><span>© 2024 Muafi AS (Muff). Seluruh hak cipta dilindungi undang-undang.</span><div><a href="#">Privasi &amp; Ketentuan</a><a href="#">Standar Mutu Karya</a><a href="#">Peta Situs</a></div></div>
+</div></footer>
+<div id="set" class="ov" hidden>
+ <div class="pn" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="ph2"><h2 id="st">Pengaturan</h2><button id="sc" type="button" aria-label="Tutup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <fieldset><legend>Mode Tampilan</legend>
+   <label class="op"><input type="radio" name="mode" value="light">Terang</label>
+   <label class="op"><input type="radio" name="mode" value="dark">Gelap</label>
+   <label class="op"><input type="radio" name="mode" value="system">Ikuti perangkat</label>
+  </fieldset>
+  <fieldset><legend>Palet Warna</legend>
+   <label class="op"><input type="radio" name="pal" value="bawaan"><span class="sw"><i style="background:#1f143d"></i><i style="background:#00e5a3"></i><i style="background:#f8f1ff"></i></span>Bawaan</label>
+   <label class="op"><input type="radio" name="pal" value="referensi"><span class="sw"><i style="background:#120e0b"></i><i style="background:#8e7758"></i><i style="background:#f0e9e1"></i></span>Referensi</label>
+   <label class="op"><input type="radio" name="pal" value="monokrom"><span class="sw"><i style="background:#111"></i><i style="background:#888"></i><i style="background:#fafafa"></i></span>Monokrom</label>
+   <label class="op"><input type="radio" name="pal" value="hutan"><span class="sw"><i style="background:#0f2417"></i><i style="background:#4f7a5a"></i><i style="background:#f3f6f0"></i></span>Hutan</label>
+   <p class="hint">Pilihan disimpan dan dipakai di semua halaman.</p>
+  </fieldset>
+ </div>
+</div>
+
+
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+/* ===== Menu & halaman aktif ===== */
+const drawer=$('drawer'),mb=$('mb');
+function drawerToggle(open){drawer.hidden=!open;mb.setAttribute('aria-expanded',String(open))}
+mb.onclick=()=>drawerToggle(drawer.hidden);$('dc').onclick=()=>drawerToggle(false);
+document.querySelectorAll('[data-nav-page="post production.html"]').forEach(a=>{a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();drawerToggle(false)})});
+document.addEventListener('click',e=>{if(!drawer.hidden&&!e.target.closest('.mw'))drawerToggle(false)});
+
+/* ===== Pengaturan: mode & palet (tersimpan, berlaku di semua halaman) ===== */
+const PALS=['bawaan','referensi','monokrom','hutan'],mq=matchMedia('(prefers-color-scheme:dark)');
+function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function applyTheme(){let p=stored('muff-palette'),m=stored('muff-mode');if(PALS.indexOf(p)<0)p='bawaan';if(m!=='light'&&m!=='dark')m='system';
+ root.setAttribute('data-palette',p);root.setAttribute('data-theme',m==='system'?(mq.matches?'dark':'light'):m);
+ document.querySelectorAll('input[name=pal]').forEach(i=>i.checked=i.value===p);document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===m)}
+document.querySelectorAll('input[name=pal],input[name=mode]').forEach(i=>i.addEventListener('change',()=>{try{localStorage.setItem(i.name==='pal'?'muff-palette':'muff-mode',i.value)}catch(e){}applyTheme()}));
+if(mq.addEventListener)mq.addEventListener('change',applyTheme);else if(mq.addListener)mq.addListener(applyTheme);
+addEventListener('storage',applyTheme);applyTheme();
+const setBox=$('set');
+function setOpen(o){setBox.hidden=!o;if(o){drawerToggle(false);$('sc').focus()}else arm()}
+$('open-set').onclick=()=>setOpen(true);$('sc').onclick=()=>setOpen(false);
+setBox.addEventListener('click',e=>{if(e.target===setBox)setOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!setBox.hidden)setOpen(false);else if(!drawer.hidden)drawerToggle(false)}});
+
+/* ===== Header utama hilang setelah 3 detik tanpa scroll ===== */
+const hdr=$('hdr');let ht;
+function arm(){clearTimeout(ht);ht=setTimeout(hide,3000)}
+function hide(){if(!drawer.hidden||!setBox.hidden||hdr.contains(document.activeElement))return arm();root.classList.add('off')}
+function show(){if(root.classList.contains('off'))root.classList.remove('off');arm()}
+addEventListener('scroll',show,{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.clientY<=6&&root.classList.contains('off'))show()},{passive:true});
+hdr.addEventListener('focusin',show);arm();
+
+
+/* ===== Data & visual materi (skrip asli) ===== */
+let previewIndex=0;
+function paintImagePreview(srcOverride,captionOverride){
+  const items=[...document.querySelectorAll('[data-full]')];
+  const item=items[previewIndex];
+  const img=document.getElementById('preview-image');
+  if(!img)return;
+  const src=srcOverride || (item && item.dataset.full);
+  if(!src)return;
+  img.removeAttribute('src');
+  void img.offsetWidth;
+  img.src=src;
+  img.alt=captionOverride || (item && item.dataset.caption) || 'Preview gambar';
+  document.getElementById('preview-caption').textContent=captionOverride || (item && item.dataset.caption) || '';
+}
+function openImagePreview(src,caption){
+  const modal=document.getElementById('image-preview-modal');
+  if(!modal)return;
+  const items=[...document.querySelectorAll('[data-full]')];
+  const found=items.findIndex(item=>item.dataset.full===src);
+  previewIndex=found>=0?found:0;
+  paintImagePreview(src,caption);
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function stepImagePreview(direction){
+  const count=document.querySelectorAll('[data-full]').length;
+  if(!count)return;
+  previewIndex=(previewIndex+direction+count)%count;
+  const item=document.querySelectorAll('[data-full]')[previewIndex];
+  paintImagePreview(item&&item.dataset.full,item&&item.dataset.caption);
+}
+function closeImagePreview(){
+  const modal=document.getElementById('image-preview-modal');
+  if(!modal)return;
+  modal.classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeImagePreview();if(document.getElementById('image-preview-modal').classList.contains('open')&&e.key==='ArrowRight')stepImagePreview(1);if(document.getElementById('image-preview-modal').classList.contains('open')&&e.key==='ArrowLeft')stepImagePreview(-1);});
+const IMG=['https://lh3.googleusercontent.com/aida/AEtjO1XZZt_umH6IAKKRSPqQZ_3Ixt9SEHijkBxR6YlkrCtE4XakmLIzxCwiYEEMA3iVvwAeAY_EWzBLVUMw-afgQ44ghZDpJJcxTzhgaah4iMbN6cohqfSdRQTm-iBXjyfmjy9n4jcDRBFFCqJJMlSN_Rqxrex3b4pD1QB15UlCQ90nXD6Djlh3FXSJ_yZJBI214_tQrz7rnYEtHIpdDsJfc2Fyr8S9GJtKv9QxxpuJf2lVeepgtNKjgFSC06fh\\', 'https://lh3.googleusercontent.com/aida-public/AB6AXuA7T-Mt8hSzFPzf-tvBrOEyH0oICvZWOuMgQZaQCVW5eq3c7tntx8Yt3ht3kpbah1UF3AqHrx-jooVa2JNp0KEHpSnG9pXUpbyT7iIRB8ns0ImzFb713uQmEGSEAEHhEGVBILCY0wiU2h9QMM8wJ5NAmEEukW6_rLwxeH2kUDnC0OUeFn0pKnQ84EbeMZX4gL8Buifauzyex5x4uU6hob5f0xxyawI2BnffJjoU26uQlr5Se_-rU3a-MA\\', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDKy3lYimnTirkeLQ__rOAxO3x4m2DN7slCqz1JPM2LPR-ljCQ89pNdtg1cjpbPNDfM6wVKYI5kqwXI_wNU8d8_TxTJWJPH3plTkHFQSNFFcl-84WteGO8pEdQO2z1_XXNnh3RFpksbVMrijUM9aMAK4vHv8_FrZrshMzaQCqaL5Mfm3tRBXb-kHWWYOfcgm0oo58Qvk4Kq_mcnMfBfoQf99OkiB1U6-fQkQZOc7zJ8PnKblTELyfDboQ\\', 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvxfwMmgNZr2c4MNAaZPzsIYx1me6CkKADbw3TcJhKcNDoWxefIpC9GVErN52hmvaIftLqouv1Yd1y3lLgQcZT7vXT4eFwdQjc608eTnqWk7ysWPEOddA7OG7LSXO56PJsIBE86eqHqXp61bnvEyr1Jf-OOzVOP_kY9utVW2XDVvsAOxWqLLeQc7hwGil9V5Scmsbo797j89uCNVpgZp42s_gxE4wBqxXc4O3pGhS5ekFlAMhP86Fi-w\\', 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJvUFGAJij6m6jMdZVjpIGY3Uyf5fL6Exnhky3HO318_a9gpv4yubEaxIHZq3r7OUj2jXwwgwu2Q2Mhde--1SZrfx7T0OZE6MUMVjGz2JUs8WE-RyNLeCEJJO11JpyfZ7DrcxomUaEcidDfdahvUj4q_KNQn6yeH-x6HlabnzwReGrxF8Kv00mL538ufhghNaU-nqECK31xEDwIWEevOTXArZFMApTIaeb-YXKTGEmFGd7MeB3ti0olg\\', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDRD_ZuFpip4IXZqPTu8e0Rn2JJgduqhReV9SWZfQeABut7DEe1WbZqXdIqQze9-rmNcM8Va8OSJX5mO8JQPOJ7diLZ_RTXhzyqZsyAAypvoNWZ83fbdUN5VYSLlUPGs6cmZGANMkcYLYvsUghIhCvdauXnHsR_stqRT9yrVXJZ28Fem3e5iFBmPkWWPYlshupPNdaYVXMZSLOREUbwH-JOi0wViFPVaYmYgvh-1bK0JPU4PhJKd99A8suensEf6VPvusYCPOEkUHZ3o7E\\'];
+const fr=(i,f,x='')=>`<img src="${IMG[i]}" alt="Contoh foto" loading="lazy" class="w-full h-full object-cover ${x}" style="filter:${f}">`;
+const box=(c,x='aspect-[16/10]')=>`<div class="relative w-full ${x} rounded-xl overflow-hidden bg-slate-900 border border-outline-variant/30">${c}</div>`;
+const tbl=(h,r)=>`<div class="overflow-x-auto rounded-xl border border-outline-variant/30"><table class="w-full text-left font-body-sm text-body-sm"><thead class="bg-afo-purple-dark text-afo-teal"><tr>${h.map(x=>`<th class="px-3 py-2">${x}</th>`).join('')}</tr></thead><tbody>${r.map(a=>`<tr class="border-t border-outline-variant/30">${a.map((x,i)=>`<td class="px-3 py-2 ${i?'text-on-surface-variant':'font-bold text-afo-purple-dark'}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const chip=(t,ok)=>`<span class="absolute top-2 left-2 text-[11px] font-bold rounded-full px-2 py-0.5 ${ok?'bg-afo-teal text-afo-purple-dark':'bg-error text-white'}">${t}</span>`;
+const V={
+ba:(i,b,a)=>{const id='ba'+Math.random().toString(36).slice(2,7);return box(`<div class="absolute inset-0">${fr(i,b)}</div><div id="${id}" class="absolute inset-0" style="clip-path:inset(0 50% 0 0)">${fr(i,a)}</div><span class="absolute top-2 right-2 bg-afo-purple-dark/80 text-white text-[11px] font-bold rounded-full px-2 py-0.5">SEBELUM</span><span class="absolute top-2 left-2 bg-afo-teal text-afo-purple-dark text-[11px] font-bold rounded-full px-2 py-0.5">SESUDAH</span><input type="range" min="0" max="100" value="50" aria-label="Geser perbandingan" oninput="document.getElementById('${id}').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'" class="absolute bottom-3 left-4 right-4 accent-[#00e5a3]">`)},
+cull:()=>`<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><figure><div class="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-900 border border-error/50"><img src="assets/gagalzoom.webp" alt="Contoh foto yang tidak layak" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-error text-white text-sm font-bold rounded-full px-3 py-1">tidak layak</span></div></figure><figure><div class="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-900 border border-afo-teal/50"><img src="assets/4.webp" alt="Contoh foto yang layak" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-afo-teal text-afo-purple-dark text-sm font-bold rounded-full px-3 py-1">layak</span></div></figure></div>`,
+management:()=>`<figure class="w-full rounded-xl overflow-hidden bg-surface-card-subtle border border-outline-variant/30"><img src="assets/sortirbackuparsiprename.webp" alt="Contoh pengelompokan, penamaan, backup, dan pengarsipan file" loading="lazy" class="w-full h-auto block"></figure>`,
+grade:()=>`<div class="grid grid-cols-2 gap-2 sm:gap-3 max-w-[720px] mx-auto">${[['beforeedit.webp','Belum diedit','Before'],['afteredit.webp','Sudah diedit','After']].map(([src,caption,label])=>{const full=`assets/${encodeURIComponent(src)}`;return `<button type="button" onclick="openImagePreview(this.dataset.full,'${caption}')" data-full="${full}" data-caption="${caption}" class="group text-left rounded-xl overflow-hidden bg-slate-900 border border-outline-variant/30 hover:border-afo-teal transition-colors focus:outline-none focus:ring-2 focus:ring-afo-teal" aria-label="Lihat preview ${caption}"><img src="${full}" alt="Contoh foto ${caption}" loading="lazy" class="w-full h-auto block group-hover:opacity-95"><span class="block bg-afo-purple-dark/95 text-white text-[11px] sm:text-sm font-bold px-2.5 py-2">${label} — ${caption}</span></button>`}).join('')}</div>`,
+seq:()=>`<div class="grid grid-cols-2 gap-2 sm:gap-3 max-w-[720px] mx-auto">${[['esai1.webp','Pembuka'],['esai2.webp','Transisi'],['esai5.webp','Isi'],['esai7.webp','Klimaks'],['esai8.webp','Penutup']].map(([src,caption],n)=>{const full=`assets/${encodeURIComponent(src)}`;return `<button type="button" onclick="openImagePreview(this.dataset.full,'${caption}')" data-full="${full}" data-caption="${caption}" class="group text-left rounded-xl overflow-hidden bg-slate-900 border border-outline-variant/30 hover:border-afo-teal transition-colors focus:outline-none focus:ring-2 focus:ring-afo-teal ${n===4?'col-span-2 w-[calc(50%-0.375rem)] mx-auto':''}" aria-label="Lihat preview ${caption}"><div class="relative w-full aspect-[3/2] bg-slate-900"><img src="${full}" alt="Contoh foto ${caption}" loading="lazy" class="absolute inset-0 w-full h-full object-contain"><span class="absolute bottom-2 left-2 bg-afo-purple-dark/90 text-white text-[11px] sm:text-sm font-bold rounded-full px-2.5 py-1">${n+1}. ${caption}</span></div></button>`}).join('')}</div>`,
+tbl:tbl};
+const D={
+a:{label:'Seleksi & Manajemen File',sub:'Seleksi, kurasi, dan pengelolaan file fotografi.',items:[
+{t:'Impor & Backup',d:'Memindahkan foto dari kartu memori ke komputer, lalu langsung membuat salinan cadangan sebelum kartu diformat.',f:'Mencegah kehilangan hasil pemotretan akibat kerusakan atau kesalahan perangkat.',e:'Satu salinan di komputer dan satu di hard disk eksternal sebelum kartu memori dikosongkan.'},
+{t:'Penyortiran & Seleksi',d:'Memilih foto terbaik berdasarkan fokus, komposisi, ekspresi, pencahayaan, dan momen. Culling berarti menyisihkan foto yang tidak layak.',f:'Menyisakan foto yang paling kuat dan menghemat waktu editing.',e:'Dari 300 foto acara, dipilih sekitar 40 foto yang tajam, ekspresif, dan relevan.',v:()=>V.cull()},
+{t:'Pengelompokan, Penamaan, & Metadata',d:'Menyusun foto per proyek, tanggal, atau tema, memberi nama file yang rapi, serta mengisi metadata (keterangan tersembunyi di dalam file) seperti kata kunci dan hak cipta.',f:'Memudahkan pencarian dan menegaskan kepemilikan karya.',e:'2026-08_Pernikahan-Rina_001.jpg, dengan nama fotografer tercantum di kolom copyright.',v:()=>V.management()},
+{t:'Pengamanan File Asli',d:'File RAW asli tidak ditimpa. Hasil edit disimpan sebagai file terpisah, dan penyimpanan dikelola dengan terencana.',f:'Menjaga data mentah agar bisa diolah ulang kapan saja.',e:'Aturan 3-2-1: tiga salinan, dua jenis media, satu salinan di lokasi berbeda.'}]},
+b:{label:'Pengembangan Gambar & Editing',sub:'Pengembangan dan penyempurnaan visual foto. Keempat prosesnya berbeda tujuan.',items:[
+{t:'Empat Proses yang Sering Tertukar',d:'Koreksi teknis, retouching, manipulasi, dan color grading sering disebut "editing", padahal tujuannya berbeda.',f:'Membantu menentukan seberapa jauh foto boleh diubah sesuai jenis karyanya.',e:'Foto jurnalistik umumnya hanya koreksi teknis; foto iklan bisa memakai keempatnya.',v:()=>V.tbl(['Proses','Tujuan','Contoh'],[['Koreksi teknis','Memperbaiki kekurangan teknis','Exposure, white balance'],['Retouching','Merapikan detail subjek','Jerawat, dodge & burn'],['Manipulasi','Mengubah isi gambar','Hapus objek, ganti latar'],['Color grading','Membangun karakter warna','Nuansa hangat atau sinematik']])},
+{t:'RAW Processing & Koreksi Teknis',d:'RAW adalah file mentah dari kamera. Pengolahannya meliputi white balance (keseimbangan warna), exposure, highlight, shadow, contrast, dan koreksi lensa.',f:'Mengembalikan tampilan yang akurat dan detail yang tersembunyi di area terang dan gelap.',e:'Foto yang sedikit gelap dan pucat diberi exposure dan kontras yang wajar.'},
+{t:'Pemberian "Sentuhan"',d:'Merapikan detail pada subjek, misalnya skin retouching dan dodge and burn (menggelapkan atau mencerahkan area tertentu secara selektif).',f:'Menyempurnakan detail tanpa mengubah identitas subjek.',e:'Menghilangkan noda sementara pada kulit dengan tetap mempertahankan tekstur alami.'},
+{t:'Penyuntingan & Manipulasi Visual',d:'<strong>Penyuntingan visual fotografi</strong> adalah proses mengolah, menyeleksi, dan menyempurnakan gambar agar sesuai dengan tujuan, cerita, dan estetika. Penyuntingan dapat dimulai saat pemotretan melalui komposisi, pencahayaan, atau in-camera editing, lalu dilanjutkan melalui RAW processing, koreksi warna, cropping, retouching, dan pengaturan kualitas. Tujuannya adalah meningkatkan atau menata visual tanpa mengubah kenyataan utama. Istilah lain yang terkait antara lain editing foto, digital image editing, image enhancement, retouching, dan pascaproduksi. <strong>Manipulasi visual</strong> berbeda karena mengubah isi atau realitas gambar melalui penghapusan, penambahan, penggantian latar, penggabungan foto (compositing), atau pembuatan elemen yang tidak ada pada bingkai asli.',f:'Membedakan penyempurnaan visual dari perubahan realitas, sekaligus menentukan batas penggunaan yang aman dan etis.',e:'Penyuntingan: mengoreksi exposure, white balance, kontras, cropping, serta merapikan debu atau noda. Manipulasi: menghapus orang, menambah langit, memindahkan objek, atau menggabungkan beberapa foto menjadi satu adegan.',v:()=>`<div class="space-y-space-md"><div class="overflow-x-auto rounded-xl border border-outline-variant/30"><table class="w-full text-left font-body-sm text-body-sm"><thead class="bg-afo-purple-dark text-afo-teal"><tr><th class="px-3 py-2">Aspek</th><th class="px-3 py-2">Penyuntingan Visual</th><th class="px-3 py-2">Manipulasi Visual</th></tr></thead><tbody><tr class="border-t border-outline-variant/30"><td class="px-3 py-2 font-bold text-afo-purple-dark">Fokus</td><td class="px-3 py-2 text-on-surface-variant">Memilih dan menyempurnakan materi visual</td><td class="px-3 py-2 text-on-surface-variant">Mengubah isi atau realitas gambar</td></tr><tr class="border-t border-outline-variant/30"><td class="px-3 py-2 font-bold text-afo-purple-dark">Contoh</td><td class="px-3 py-2 text-on-surface-variant">Exposure, warna, kontras, cropping, retouching ringan</td><td class="px-3 py-2 text-on-surface-variant">Hapus/tambah objek, ganti latar, compositing, AI generatif</td></tr><tr class="border-t border-outline-variant/30"><td class="px-3 py-2 font-bold text-afo-purple-dark">Hubungan dengan realita</td><td class="px-3 py-2 text-on-surface-variant">Umumnya memperjelas visual yang direkam</td><td class="px-3 py-2 text-on-surface-variant">Dapat menciptakan visual yang tidak direkam</td></tr><tr class="border-t border-outline-variant/30"><td class="px-3 py-2 font-bold text-afo-purple-dark">Kebutuhan etiket</td><td class="px-3 py-2 text-on-surface-variant">Tetap hindari perubahan yang menyesatkan</td><td class="px-3 py-2 text-on-surface-variant">Perlu pembatasan, transparansi, dan izin jika signifikan</td></tr></tbody></table></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="rounded-xl bg-surface-card-subtle p-space-md border border-outline-variant/30"><h4 class="font-label-lg text-label-lg text-afo-purple-dark font-bold">Batas berdasarkan genre</h4><ul class="mt-2 space-y-1 text-body-sm text-on-surface-variant list-disc pl-5"><li><strong>Jurnalistik/dokumenter:</strong> koreksi teknis dan cropping wajar; larang tambah, hapus, atau pindah objek.</li><li><strong>Alam/satwa liar:</strong> larang mengubah subjek atau menyatukan pemandangan tidak asli; stacking/HDR boleh bila tetap jujur.</li><li><strong>Komersial/produk:</strong> manipulasi lebih bebas, tetapi tidak boleh menyesatkan klaim bentuk atau fungsi produk.</li><li><strong>Fine art/konseptual:</strong> ruang kreatif luas, sepanjang tidak melanggar hak cipta dan aturan penggunaan.</li></ul></div><div class="rounded-xl bg-surface-container-low p-space-md border border-afo-teal/30"><h4 class="font-label-lg text-label-lg text-primary font-bold">Prinsip etika dan hukum</h4><ul class="mt-2 space-y-1 text-body-sm text-on-surface-variant list-disc pl-5"><li>Jangan menyajikan manipulasi signifikan sebagai bukti fakta atau dokumentasi kejadian nyata.</li><li>Gunakan aset foto milik pihak lain hanya dengan izin atau lisensi resmi.</li><li>Nyatakan penggunaan AI generatif jika diwajibkan lomba, media, atau klien.</li><li>Hindari perubahan wajah/tubuh yang merugikan privasi atau reputasi orang lain.</li></ul></div></div><div class="rounded-xl border border-afo-teal/30 bg-surface-card-subtle p-space-md text-body-sm text-on-surface-variant"><strong>Sumber penyuntingan:</strong> <a class="text-primary hover:underline" href="https://mooc.iainpare.ac.id/slides/slide/pertemuan-1-pengenalan-teknik-editing-2856" target="_blank" rel="noopener noreferrer">MooC IAIN Pare</a>, <a class="text-primary hover:underline" href="https://kumparan.com/ragam-info/mengenal-proses-penyuntingan-gambar-foto-digital-sebelum-ditayangkan-21chEHHs5vn" target="_blank" rel="noopener noreferrer">Kumparan</a>. <strong>Sumber batas manipulasi:</strong> <a class="text-primary hover:underline" href="https://www.umy.ac.id/manipulasi-foto-hal-tabu-dalam-fotografi-jurnalistik/" target="_blank" rel="noopener noreferrer">UMY</a>, <a class="text-primary hover:underline" href="https://binus.ac.id/bandung/2025/08/pemanfaatan-fotografi-manipulatif-dalam-desain-poster-sosial/" target="_blank" rel="noopener noreferrer">BINUS Bandung</a>.</div></div>`},
+{t:'Color Grading',d:'Mengatur hue (jenis warna), saturation (kekuatan warna), luminance (terang warna), dan tone warna agar memiliki karakter dan konsisten antarfoto.',f:'Membangun suasana dan keseragaman visual dalam satu rangkaian karya.',e:'Satu seri foto kuliner diberi nuansa hangat yang sama agar terlihat sebagai satu proyek. Klik salah satu gambar untuk melihat preview.',v:()=>V.grade()}]},
+c:{label:'Visual Sequencing & Storytelling',sub:'Menyusun foto menjadi rangkaian visual yang berkesinambungan dan bermakna.',items:[
+{t:'Pembagian Foto Utama & Pendukung',d:'Foto utama (hero) mewakili cerita secara keseluruhan, sedangkan foto pendukung melengkapi konteks dan detail.',f:'Menjaga fokus pesan agar tidak terpecah oleh terlalu banyak foto yang kuat.',e:'Satu potret pekerja pasar sebagai hero, didukung foto tangan, dagangan, dan suasana sekitar.'},
+{t:'Alur: Pembuka sampai Penutup',d:'Urutan foto disusun menurut alur cerita: pembuka, transisi, klimaks, dan penutup, sesuai konsep karya.',f:'Memandu penonton dari pengantar menuju puncak cerita hingga kesimpulan.',e:'Seri perjalanan: foto suasana pagi, perjalanan, momen puncak, lalu foto sunyi sebagai penutup.'},
+{t:'Kesinambungan Visual',d:'Foto dalam satu rangkaian dijaga selaras dalam warna, kontras, sudut pandang, dan ritme.',f:'Membuat rangkaian terasa utuh, bukan kumpulan foto acak.',e:'Selang-seling foto jauh, sedang, dan dekat, dengan warna yang konsisten.',v:()=>V.seq()},
+{t:'Penerapan: Foto Esai, Editorial, Dokumentasi',d:'Foto Esai menekankan narasi mendalam, editorial menyesuaikan tata letak dan tema media, sedangkan dokumentasi menekankan kelengkapan dan urutan peristiwa.',f:'Menyesuaikan susunan foto dengan tujuan publikasinya.',e:'Dokumentasi seminar disusun kronologis; photo essay disusun menurut alur emosi.'}]},
+d:{label:'Finishing, Ekspor & Pengarsipan',sub:'Memastikan hasil siap digunakan, dipublikasikan, dicetak, dan disimpan.',items:[
+{t:'Manajemen',d:'Mengelola konsistensi warna lewat color space (rentang warna, misalnya sRGB), profil ICC, dan kalibrasi monitor.',f:'Warna di layar Anda tampil sama atau mendekati di perangkat dan hasil cetak lain.',e:'Memakai sRGB untuk web, dan memastikan monitor dikalibrasi sebelum grading.'},
+{t:'Quality Control',d:'Pemeriksaan akhir terhadap ketajaman, noise, warna, komposisi, dan konsistensi antarfoto.',f:'Menangkap kesalahan kecil sebelum foto sampai ke klien atau publik.',e:'Memperbesar foto hingga 100% untuk memeriksa fokus, lalu melihat seluruh seri berdampingan.'},
+{t:'Ekspor & Aspek Rasio',d:'Mengekspor foto ke format, dimensi, resolusi, dan kompresi sesuai kebutuhan. Aspek rasio menyesuaikan bentuk bingkai tiap media.',f:'Menjamin kualitas tetap baik dengan ukuran file yang sesuai.',e:'Perbandingan pengaturan umum di bawah ini.',v:()=>V.tbl(['Kebutuhan','Format','Catatan'],[['Media sosial','JPEG, sRGB','Sisi panjang ±2048 px; rasio 4:5 atau 1:1'],['Website','JPEG, sRGB','Kompresi sedang agar ringan'],['Cetak','TIFF atau JPEG kualitas tinggi','Resolusi 300 ppi'],['Transparan','PNG','Untuk grafis dan logo']])},
+{t:'Pemeriksaan Tampilan Digital (Soft Proofing)',d:'Mensimulasikan tampilan hasil cetak di layar menggunakan profil kertas dan printer.',f:'Mengantisipasi perubahan warna dan kontras sebelum benar-benar dicetak.',e:'Mengaktifkan soft proofing, lalu menyesuaikan foto yang warnanya tampak lebih redup di kertas.'},
+{t:'Pengiriman, Dokumentasi & Pengarsipan',d:'Mengirim hasil akhir, mendokumentasikan proyek, dan mengarsipkan file RAW serta file pendukung lain, lengkap dengan cadangannya.',f:'Memudahkan penggunaan ulang dan menjaga karya dalam jangka panjang.',e:'Folder proyek berisi RAW, hasil akhir, dan catatan, lalu dicadangkan ke dua lokasi.'}]},
+e:{label:'Judul & Caption',sub:'Memberi identitas, konteks, dan informasi yang akurat pada foto.',items:[
+{t:'Definisi Judul & Caption Foto',d:'Judul mengarahkan perhatian pembaca kepada pokok cerita, sedangkan caption menjelaskan konteks foto secara ringkas, faktual, dan mudah dipahami. Caption yang baik memuat unsur penting siapa, apa, di mana, dan kapan, disusun dengan nama serta aktivitas subjek yang jelas tanpa mengada-ngada atau menebak maksud orang dalam gambar.',f:'Memberi identitas pada foto, melengkapi informasi visual, serta mencegah salah tafsir dan penyebaran informasi yang keliru.',e:' Caption foto tidak selalu diwajibkan atau dibutuhkan, melainkan hanya diperlukan ketika foto itu memerlukan keterangan atau konteks tambahan untuk memahami isi dan/atau tujuan dari foto yang diambil. Umumnya keterangan, terutama caption foto diperlukan untuk keperluan jurnalistik atau dokumenter seperti dokumentasi, laporan, arsip dokumen, dan sebagainya, juga umum digunakan untuk keperluan pameran karya maupun portofolio, tapi juga bisa digunakan sekedar untuk bercerita alias <em>storytelling</em>, Keterangan tidak diperlukan pada kondisi tertentu, seperti foto dekoratif pada desain semisal web atau browsur, foto profil, katalog produk, dokumentasi pribadi/kasual, ataupun infografis, apalagi meme',v:()=>`<div class="rounded-xl border border-afo-teal/30 bg-surface-card-subtle p-space-md"><div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"><button type="button" onclick="openImagePreview(this.dataset.full,'Siluet Penari')" data-full="assets/39.webp" data-caption="Siluet Penari" class="group w-full text-left rounded-xl overflow-hidden bg-slate-900 border border-outline-variant/30 hover:border-afo-teal transition-colors focus:outline-none focus:ring-2 focus:ring-afo-teal" aria-label="Lihat gambar Siluet Penari"><img src="assets/39.webp" alt="Siluet Penari" loading="lazy" class="w-full h-auto block object-contain group-hover:opacity-95"></button><div class="space-y-3"><div><span class="font-label-caps text-label-caps uppercase text-primary font-bold">Judul</span><p class="font-headline-sm text-headline-sm text-afo-purple-dark font-bold mt-1">Siluet Penari</p></div><div class="border-t border-outline-variant/30 pt-3"><span class="font-label-caps text-label-caps uppercase text-primary font-bold">Caption</span><p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Seorang penari perempuan melakukan gerakan mengibas kain Sampur untuk memperagakan tari Kawentar di pelataran candi Panataran. Blitar, 1 November, 2025</p></div><div class="border-t border-outline-variant/30 pt-3"><span class="font-label-caps text-label-caps uppercase text-primary font-bold">Cara Singkat Membuat Judul & Caption</span><p class="font-body-sm text-body-sm text-on-surface-variant mt-1"><strong>Judul</strong> dibuat ringkas dan menarik dari inti visual atau aktivitas dalam foto. <strong>Caption</strong> ditulis faktual dengan unsur <strong>5W1H</strong>: what (apa yang terjadi), who (siapa subjek), where (lokasi), when (waktu), why (alasan atau konteks bila relevan), dan how (cara atau kondisi peristiwa). Hindari menebak maksud subjek dan periksa nama, lokasi, serta tanggal sebelum dipublikasikan.</p></div><a href="https://taufanwijaya.wordpress.com/2016/07/10/penulisan-caption-foto-bagian-1/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-primary font-bold text-body-sm hover:underline">Baca sumber materi<span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div></div></div>`}]}};
+
+/* ===== Kategori materi: header tipis + fade 0,5 dtk ===== */
+const ORDER=['a','b','c','d','e'];
+const FD={};
+function adj(el){const t=el.getBoundingClientRect().top;if(t<100||t>innerHeight*.75)scrollTo({top:t+scrollY-130,behavior:'instant'})}
+function swap(el,fn){const first=!el.firstChild;clearTimeout(FD[el.id]);el.classList.add('o');if(first)el.classList.add('nt');
+ FD[el.id]=setTimeout(()=>{fn();adj(el);void el.offsetWidth;el.classList.remove('nt');requestAnimationFrame(()=>el.classList.remove('o'))},first?0:500)}
+const gOut=$('genre-articles-container'),cTabs=[].slice.call(document.querySelectorAll('#cTabs .tab'));let cCur=null;
+function artHTML(k,x,n){return `<article id="${k}-${n}" class="art"><h3>${k==='e'?'':(n+1)+'. '}${x.t}</h3><p class="def">${x.d}</p>${x.v?`<figure>${x.v()}</figure>`:''}<div class="rows"><div class="row"><h4>Fungsi</h4><div><p>${x.f}</p></div></div><div class="row"><h4>Tambahan</h4><div><p>${x.e}</p></div></div></div></article>`}
+function catHTML(k){const d=D[k],i=ORDER.indexOf(k);
+ const nb=(c,l,r)=>c?`<button type="button" class="${r?'btn':'btn2'}" data-go="${c}">${r?l+' →':'← '+l}</button>`:'<span></span>';
+ return `<div class="chd"><div><p class="no">Kategori Aktif</p><h2>${d.label}</h2><p class="sub">${d.sub}</p></div><ol class="toc" aria-label="${d.label}">${d.items.map((x,n)=>`<li><a href="#${k}-${n}"><span>${k==='e'?'':String(n+1).padStart(2,'0')}</span>${x.t}</a></li>`).join('')}</ol></div>${d.items.map((x,n)=>artHTML(k,x,n)).join('')}<div class="pnav">${nb(ORDER[i-1],'Sebelumnya',0)}${nb(ORDER[i+1],'Berikutnya',1)}</div>`}
+function selectCategory(k){const d=D[k];if(!d||k===cCur)return;cCur=k;
+ cTabs.forEach(t=>{const on=t.dataset.category===k;t.setAttribute('aria-selected',String(on));if(on){const bx=t.parentNode;bx.scrollLeft=t.offsetLeft-(bx.clientWidth-t.offsetWidth)/2}});
+ swap(gOut,()=>{gOut.innerHTML=catHTML(k)})}
+cTabs.forEach((t,i)=>{t.onclick=()=>selectCategory(t.dataset.category);t.onkeydown=e=>{const dd=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dd){const n=cTabs[(i+dd+cTabs.length)%cTabs.length];n.focus();selectCategory(n.dataset.category)}}});
+gOut.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)selectCategory(b.dataset.go)});
+</script>
+</body>
+</html>

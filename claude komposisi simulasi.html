@@ -1,0 +1,1082 @@
+<!-- =====================================================================
+     SIMULATOR KOMPOSISI, PERSPEKTIF & DEPTH OF FIELD  (komponen pengganti)
+     Tiga bagian: [1] CSS  [2] HTML (section studio-praktik)  [3] JavaScript
+     ===================================================================== -->
+
+<!-- ===== [1/3] CSS: gantikan blok style id "sp-style" yang lama ===== -->
+<style id="ds-style">
+/* ini menggunakan CSS (bahasa program) */
+/* ===== Simulator Komposisi, Perspektif & DoF — semua selector diawali #studio-praktik .ds-* ===== */
+#studio-praktik .ds-layout{display:block}
+#studio-praktik .ds-left{display:contents}
+#studio-praktik .ds-view{position:sticky;top:3.4rem;z-index:20;background:#0c0820;border:1px solid rgba(186,203,191,.45);border-radius:1rem;box-shadow:0 8px 24px rgba(31,20,61,.22)}
+#studio-praktik.ds-unpin .ds-view{position:relative;top:auto}
+#studio-praktik .ds-box{height:clamp(190px,34vh,330px);display:flex;align-items:center;justify-content:center;padding:8px}
+#studio-praktik .ds-frame{position:relative;overflow:hidden;background:#000;box-shadow:0 10px 34px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.16);cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#studio-praktik .ds-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#studio-praktik .ds-ov{pointer-events:none}
+#studio-praktik .ds-ov *{vector-effect:non-scaling-stroke}
+#studio-praktik .ds-hud{position:absolute;font:600 10.5px/1.25 'Space Grotesk',sans-serif;color:#fff;background:rgba(20,12,40,.66);padding:3px 8px;border-radius:6px;pointer-events:none;letter-spacing:.02em;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#studio-praktik .ds-hud.tl{top:8px;left:8px}#studio-praktik .ds-hud.tr{top:8px;right:8px}#studio-praktik .ds-hud.bl{bottom:8px;left:8px}#studio-praktik .ds-hud.br{bottom:8px;right:8px}
+#studio-praktik .ds-hud b{color:#00e5a3;font-weight:700}
+#studio-praktik .ds-hint{font-size:11px;line-height:1.4;color:#6b7b71;margin:.5rem 0 0}
+#studio-praktik .ds-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+#studio-praktik .ds-stat{border:1px solid rgba(186,203,191,.7);border-radius:.75rem;background:#fff;padding:.45rem .5rem;text-align:center;min-width:0}
+#studio-praktik .ds-stat span{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#6b7b71}
+#studio-praktik .ds-stat b{display:block;font-size:.95rem;line-height:1.3;color:#1f143d;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#studio-praktik .ds-chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(186,203,191,.8);background:#f8f1ff;color:#3b4a42;padding:.4rem .8rem;border-radius:9999px;font-size:.75rem;font-weight:700;line-height:1.1;cursor:pointer;transition:border-color .15s,background .15s,color .15s;font-family:inherit}
+#studio-praktik .ds-chip:hover{border-color:#00e5a3}
+#studio-praktik .ds-chip.is-on{background:#1f143d;color:#00e5a3;border-color:#00e5a3}
+#studio-praktik .ds-chip.lg{padding:.6rem 1rem;font-size:.85rem;flex:none}
+#studio-praktik .ds-chip .material-symbols-outlined{font-size:18px}
+#studio-praktik .ds-dot{width:.6rem;height:.6rem;border-radius:9999px;display:inline-block;flex:none;box-shadow:0 0 0 1px rgba(31,20,61,.25)}
+#studio-praktik .ds-row{display:flex;flex-wrap:wrap;gap:.4rem}
+#studio-praktik .ds-grp{border:1px solid rgba(186,203,191,.65);border-radius:1rem;background:#fff;overflow:hidden}
+#studio-praktik .ds-grp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.8rem 1rem;cursor:pointer;font-weight:700;color:#1f143d;font-size:.92rem}
+#studio-praktik .ds-grp>summary::-webkit-details-marker{display:none}
+#studio-praktik .ds-grp>summary .l{display:flex;align-items:center;gap:.55rem}
+#studio-praktik .ds-grp>summary .material-symbols-outlined{font-size:20px;color:#006c4b}
+#studio-praktik .ds-grp[open]>summary{background:#f8f1ff;border-bottom:1px solid rgba(186,203,191,.6)}
+#studio-praktik .ds-grp>summary .ds-chev{transition:transform .2s}
+#studio-praktik .ds-grp[open]>summary .ds-chev{transform:rotate(180deg)}
+#studio-praktik .ds-body{padding:.9rem 1rem 1rem;display:grid;gap:.85rem}
+#studio-praktik .ds-lab{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.78rem;font-weight:700;color:#1f143d;margin-bottom:.15rem}
+#studio-praktik .ds-lab b{font-variant-numeric:tabular-nums;color:#006c4b;font-weight:700;text-align:right}
+#studio-praktik .ds-range{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;--p:50%;cursor:pointer}
+#studio-praktik .ds-range::-webkit-slider-runnable-track{height:6px;border-radius:9999px;background:linear-gradient(to right,#00b894 var(--p),#e8ddff var(--p))}
+#studio-praktik .ds-range::-moz-range-track{height:6px;border-radius:9999px;background:#e8ddff}
+#studio-praktik .ds-range::-moz-range-progress{height:6px;border-radius:9999px;background:#00b894}
+#studio-praktik .ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#1f143d;border:3px solid #00e5a3;box-shadow:0 1px 4px rgba(31,20,61,.35)}
+#studio-praktik .ds-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#1f143d;border:3px solid #00e5a3}
+#studio-praktik .ds-range:focus-visible,#studio-praktik .ds-chip:focus-visible,#studio-praktik .ds-grp>summary:focus-visible,#studio-praktik .ds-sel:focus-visible,#studio-praktik .ds-num:focus-visible{outline:2px solid #00b894;outline-offset:2px}
+#studio-praktik .ds-ticks{display:flex;justify-content:space-between;font-size:10px;color:#6b7b71;margin-top:-2px}
+#studio-praktik .ds-sel,#studio-praktik .ds-num{width:100%;border:1px solid rgba(186,203,191,.9);border-radius:.75rem;background:#f8f1ff;padding:.5rem .7rem;font-size:.85rem;color:#1f143d;font-family:inherit}
+#studio-praktik .ds-num{width:6.2rem;padding:.35rem .5rem;text-align:right}
+#studio-praktik .ds-inl{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;color:#1f143d}
+#studio-praktik .ds-fieldlab{display:block;font-size:.78rem;font-weight:700;color:#1f143d;margin-bottom:.25rem}
+#studio-praktik .ds-check{display:flex;gap:.55rem;align-items:flex-start;font-size:.8rem;color:#3b4a42;line-height:1.35;cursor:pointer}
+#studio-praktik .ds-check input{margin-top:.15rem;accent-color:#00b894}
+#studio-praktik .ds-note{background:#f8f1ff;border:1px solid rgba(186,203,191,.6);border-radius:.75rem;padding:.65rem .85rem;font-size:.8rem;line-height:1.5;color:#3b4a42}
+#studio-praktik .ds-note b{color:#1f143d}
+#studio-praktik .ds-note .t{display:block;color:#006c4b;font-weight:700;margin-bottom:.15rem}
+#studio-praktik .ds-note p{margin:.2rem 0 0}
+#studio-praktik .ds-sub{font-size:11px;color:#6b7b71;line-height:1.4}
+#studio-praktik .ds-denah{border:1px solid rgba(186,203,191,.65);border-radius:.75rem;background:#fff;padding:.5rem .6rem}
+#studio-praktik .ds-denah svg{display:block;width:100%;height:auto}
+#studio-praktik .ds-denah text{font-family:'Space Grotesk',sans-serif}
+@media(min-width:1024px){
+  #studio-praktik .ds-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem;align-items:start}
+  #studio-praktik .ds-left{display:block;position:sticky;top:4.25rem}
+  #studio-praktik .ds-view{position:relative;top:auto}
+  #studio-praktik .ds-box{height:clamp(300px,54vh,580px)}
+}
+@media(max-width:420px){#studio-praktik .ds-stat b{font-size:.8rem}#studio-praktik .ds-hud{font-size:9.5px}}
+</style>
+
+<!-- ===== [2/3] HTML: gantikan seluruh section id "studio-praktik" yang lama ===== -->
+<!-- ini menggunakan HTML (bahasa program) -->
+<section id="studio-praktik" class="w-full bg-surface-container-lowest py-space-xl border-t border-outline-variant/30 scroll-mt-20">
+  <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin space-y-space-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+      <div class="space-y-space-xs max-w-3xl">
+        <span class="inline-block font-label-caps text-label-caps text-primary uppercase tracking-wider font-bold">Simulasi Interaktif · Studio Optik</span>
+        <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-afo-purple-dark font-bold tracking-tight">SIMULATOR KOMPOSISI, PERSPEKTIF &amp; DEPTH OF FIELD</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Atur focal length, aperture, jarak kamera, posisi, dan titik fokus, lalu lihat langsung bagaimana bingkai, perspektif, ketajaman, dan komposisi berubah. Semua elemen scene adalah grafis vektor, sehingga tetap tajam dari 9 mm sampai 2000 mm.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-space-xs">
+        <button id="ds-pin" type="button" class="lg:hidden inline-flex items-center gap-1.5 font-label-lg text-label-lg text-afo-purple-dark border border-afo-teal bg-afo-teal/15 hover:bg-afo-teal/30 px-4 py-2.5 rounded-full font-bold" aria-pressed="true"><span class="material-symbols-outlined text-[18px]">push_pin</span><span>Preview menempel</span></button>
+        <button id="ds-reset" type="button" class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-white bg-afo-purple-dark hover:bg-primary px-4 py-2.5 rounded-full"><span class="material-symbols-outlined text-[18px]">restart_alt</span>Reset</button>
+      </div>
+    </div>
+
+    <nav id="ds-scen" class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Pilih skenario fotografi"></nav>
+
+    <div class="ds-layout">
+      <div class="ds-left">
+        <div class="ds-view">
+          <div class="ds-box" id="ds-box">
+            <div class="ds-frame" id="ds-frame" style="width:300px;height:200px">
+              <svg id="ds-svg" class="ds-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none" role="img" aria-label="Pratinjau hasil simulasi foto"></svg>
+              <svg id="ds-ov" class="ds-svg ds-ov" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="ds-hud tl" id="ds-hud-tl"></div><div class="ds-hud tr" id="ds-hud-tr"></div>
+              <div class="ds-hud bl" id="ds-hud-bl"></div><div class="ds-hud br" id="ds-hud-br"></div>
+            </div>
+          </div>
+        </div>
+        <p class="ds-hint">Klik atau ketuk bagian gambar untuk memindahkan titik fokus ke objek, tanah, atau langit di titik itu.</p>
+        <div id="ds-stats" class="ds-stats" aria-live="polite"></div>
+      </div>
+      <div class="ds-controls space-y-space-sm" id="ds-controls"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+      <div class="rounded-2xl bg-afo-purple-dark text-white p-space-md space-y-2 border border-afo-teal/30"><span class="font-label-caps text-label-caps uppercase text-afo-teal font-bold">Prinsip belajar</span><p class="text-body-sm text-slate-200">Perspektif ditentukan oleh posisi kamera, bukan oleh focal length. Focal length menentukan seberapa luas bagian scene yang dipotong ke dalam bingkai, aperture menentukan seberapa tipis bidang tajam, dan titik fokus menentukan di mana bidang tajam itu diletakkan. Coba ubah satu parameter dalam satu waktu, lalu bandingkan.</p></div>
+      <div class="rounded-2xl bg-surface-container-low border border-outline-variant/40 p-space-md space-y-2"><span class="font-label-caps text-label-caps uppercase text-primary font-bold">Batasan simulasi</span><p class="text-body-sm text-on-surface-variant">Simulator memakai grafis vektor 2D berlapis dengan kedalaman nyata, bukan model 3D atau rendering optik penuh. Blur dihitung dari rumus lingkaran kebingungan (circle of confusion) dan sedikit dilebihkan agar mudah terlihat. Hasilnya alat bantu belajar, bukan replika kamera sungguhan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== [3/3] JAVASCRIPT: gantikan ketiga blok script simulasi yang lama ===== -->
+<script id="ds-script">
+// ini menggunakan JavaScript (bahasa program)
+(function () {
+'use strict';
+/* ==========================================================================
+   MODUL 1 · UTILITAS, KONSTANTA & STATE
+   ========================================================================== */
+const root = document.getElementById('studio-praktik'); if (!root) return;
+const $ = (s, r) => (r || root).querySelector(s), $$ = (s, r) => Array.from((r || root).querySelectorAll(s));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), RAD = Math.PI / 180, INF = Infinity;
+const fx = (n, d) => (+n).toFixed(d == null ? 1 : d).replace('.', ',');
+function rngf(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const h2r = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const mixc = (a, b, t) => { const A = h2r(a), B = h2r(b); return '#' + A.map((v, i) => ('0' + Math.round(v + (B[i] - v) * t).toString(16)).slice(-2)).join(''); };
+const shade = (c, k) => k < 0 ? mixc(c, '#000000', -k) : mixc(c, '#ffffff', k);
+function fmtDist(m) {
+  if (!isFinite(m) || m >= 9e4) return '∞';
+  if (m < 0.1) return fx(m * 100, 1) + ' cm';
+  if (m < 1) return Math.round(m * 100) + ' cm';
+  if (m < 10) return fx(m, 2) + ' m';
+  if (m < 100) return fx(m, 1) + ' m';
+  if (m < 1000) return Math.round(m) + ' m';
+  return fx(m / 1000, 1) + ' km';
+}
+
+/* Pilihan tetap (metrik saja, tanpa merek/model) */
+const RATIOS = [['1:1', 1], ['4:3', 4 / 3], ['3:2', 3 / 2], ['16:9', 16 / 9], ['21:9', 21 / 9]];
+/* lebar sisi panjang sensor (mm); semua diasumsikan berformat asli 3:2 lalu dipotong sesuai rasio */
+const SENSORS = [['Medium format (≈44 mm)', 43.8], ['Full frame (36 mm)', 36], ['APS-C (≈23,5 mm)', 23.5], ['Micro 4/3 (≈17,3 mm)', 17.3], ['Smartphone (≈9,8 mm)', 9.8]];
+const FSTOPS = [1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22];
+const F_MIN = 9, F_MAX = 2000;
+const LENS_CLASS = [[20, 'Ultra-wide'], [35, 'Wide'], [70, 'Standar'], [135, 'Tele pendek'], [300, 'Telefoto'], [1e9, 'Super telefoto']];
+const lensClass = f => LENS_CLASS.find(c => f <= c[0] + 0.49)[1];
+const FPRESETS = [14, 24, 35, 50, 85, 135, 200, 400, 800, 1200];
+const NPRESETS = [1.2, 1.8, 2.8, 4, 5.6, 8, 11, 16, 22];
+
+/* State utama simulasi */
+const P = {
+  scene: 'urban', ratio: 2, vert: false, sensor: 1, distort: true,
+  f: 50, N: 2, D: 4.5, camX: 0, camY: 1, pan: 0, tilt: 0, subX: 0, subY: 0, fgDist: 1.8, bgDist: 18,
+  focus: 'sub', focusObj: null, focusWorld: null, focusDist: 10,
+  guides: { thirds: true }, spiralRot: 0, keep: false,
+  el: { fg: '', sub: '', bg: '' }, note: null
+};
+
+/* ==========================================================================
+   MODUL 2 · OPTIK: SENSOR, FOV, PROYEKSI, CoC, DEPTH OF FIELD
+   ========================================================================== */
+function geom() {
+  const w0 = SENSORS[P.sensor][1], h0 = w0 / 1.5, r = RATIOS[P.ratio][1];
+  let fw, fh; if (r >= 1.5) { fw = w0; fh = w0 / r; } else { fh = h0; fw = h0 * r; }
+  if (P.vert) { const t = fw; fw = fh; fh = t; }
+  const asp = fw / fh, LONG = 1200; let W, H; if (asp >= 1) { W = LONG; H = LONG / asp; } else { H = LONG; W = LONG * asp; }
+  const ppm = W / fw, diag0 = Math.hypot(w0, h0);
+  /* distorsi barrel: kuat pada ultra-wide, hilang menuju ±28 mm */
+  const dk = P.distort ? 0.085 * clamp((28 - P.f) / 19, 0, 1) : 0;
+  return { fw, fh, W, H, asp, ppm, fpx: P.f * ppm, coc: diag0 / 1500, crop: 43.27 / diag0, dk,
+    fovH: 2 * Math.atan(fw / (2 * P.f)) / RAD, fovV: 2 * Math.atan(fh / (2 * P.f)) / RAD };
+}
+function camState() {
+  const th = P.pan * RAD, ph = P.tilt * RAD;
+  return { cx: P.camX, cy: P.camY, cz: -P.D, ct: Math.cos(th), st: Math.sin(th), cp: Math.cos(ph), sp: Math.sin(ph) };
+}
+/* dunia (X kanan, Y atas, Z ke depan) → koordinat kamera (yaw lalu pitch) */
+function toCam(C, X, Y, Z) {
+  const rx = X - C.cx, ry = Y - C.cy, rz = Z - C.cz;
+  const x1 = rx * C.ct - rz * C.st, z1 = rx * C.st + rz * C.ct;
+  return [x1, ry * C.cp - z1 * C.sp, ry * C.sp + z1 * C.cp];
+}
+/* koordinat kamera → piksel bingkai (proyeksi rektilinear + barrel opsional) */
+function scr(G, x, y, z) {
+  let u = G.fpx * x / z, v = -G.fpx * y / z;
+  if (G.dk) { const hd = Math.hypot(G.W, G.H) / 2, rn = Math.min(Math.hypot(u, v) / hd, 1.6), s = 1 - G.dk * rn * rn; u *= s; v *= s; }
+  return [G.W / 2 + u, G.H / 2 + v];
+}
+/* diameter lingkaran blur di sensor (mm) → piksel bingkai; z & s dalam meter */
+function cocPx(G, z, s) {
+  const f = P.f, zm = Math.max(z * 1000, f * 1.05), sm = s * 1000;
+  if (sm <= f * 1.02) return 0;
+  return (f * f / (P.N * (sm - f))) * Math.abs(zm - sm) / zm * G.ppm;
+}
+const sigmaOf = (G, cpx) => cpx < 1.1 ? 0 : Math.min(cpx * 0.42, G.W * 0.045);   /* sedikit dilebihkan agar mudah terlihat */
+/* rumus DoF klasik (s dalam meter) */
+function dofOf(G, s) {
+  const f = P.f, sm = s * 1000, H = f * f / (P.N * G.coc) + f;
+  const near = sm * (H - f) / (H + sm - 2 * f), far = sm < H - 1e-6 ? sm * (H - f) / (H - sm) : INF;
+  return { H: H / 1000, near: near / 1000, far: far === INF ? INF : far / 1000 };
+}
+
+/* ==========================================================================
+   MODUL 3 · PUSTAKA ASET VEKTOR (seluruhnya dibuat lewat kode, tanpa gambar raster)
+   Setiap aset: {s: markup SVG, bb: [x0,y0,x1,y1]} dalam "unit seni" (u meter/unit),
+   titik asal = tengah dasar objek, sumbu Y negatif = ke atas.
+   ========================================================================== */
+let UID = 0; const uid = () => 'a' + (++UID);
+const pa = (d, f, e) => '<path d="' + d + '" fill="' + f + '"' + (e ? ' ' + e : '') + '/>';
+const ci = (x, y, r, f, e) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (e ? ' ' + e : '') + '/>';
+const re = (x, y, w, h, f, rx, e) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + f + '"' + (e ? ' ' + e : '') + '/>';
+const el = (x, y, rx, ry, f, e) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '"' + (e ? ' ' + e : '') + '/>';
+const ln = (x1, y1, x2, y2, s, w, e) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + s + '" stroke-width="' + w + '" stroke-linecap="round"' + (e ? ' ' + e : '') + '/>';
+const lgrad = (id, st, x1, y1, x2, y2) => '<linearGradient id="' + id + '" x1="' + (x1 || 0) + '" y1="' + (y1 || 0) + '" x2="' + (x2 == null ? 0 : x2) + '" y2="' + (y2 == null ? 1 : y2) + '">' + st.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s[2] != null ? ' stop-opacity="' + s[2] + '"' : '') + '/>').join('') + '</linearGradient>';
+const rgrad = (id, st, cx, cy, r) => '<radialGradient id="' + id + '" cx="' + (cx == null ? .5 : cx) + '" cy="' + (cy == null ? .5 : cy) + '" r="' + (r || .5) + '">' + st.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s[2] != null ? ' stop-opacity="' + s[2] + '"' : '') + '/>').join('') + '</radialGradient>';
+const A = (s, bb) => ({ s, bb });
+const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+
+/* ---------- Manusia (skala cm, tinggi ≈ 176) ---------- */
+function person(o) {
+  const J = o.jacket, Jd = shade(J, -.25), Pn = o.pants, Pd = shade(Pn, -.28), Sk = o.skin || '#e8b995', Sd = shade(Sk, -.14), Hr = o.hair || '#2a1c16', Sh = o.shoe || '#f4f1ff';
+  let s = '';
+  if (o.pack) s += re(-37, -149, 25, 56, o.pack, 9) + re(-37, -149, 25, 13, shade(o.pack, -.22), 6) + re(-35, -122, 21, 9, shade(o.pack, -.14), 3);
+  s += pa('M-18,-96L-1,-96L-3,-10L-16,-10Z', Pn) + pa('M1,-96L18,-96L16,-10L3,-10Z', Pd);
+  s += pa('M-17,-10L-3,-10L-1,-3Q0,0 -3,0L-19,0Q-22,-1 -20,-5Z', Sh) + pa('M3,-10L17,-10L20,-5Q22,-1 19,0L3,0Q0,0 1,-3Z', shade(Sh, -.15));
+  s += pa('M-21,-144Q-26,-118 -19,-90L19,-90Q26,-118 21,-144Q0,-152 -21,-144Z', J) + pa('M5,-148Q18,-146 21,-144Q26,-118 19,-90L5,-90Z', Jd, 'opacity=".5"');
+  s += pa('M-6,-149L0,-131L6,-149Z', shade(J, .4)) + re(-19, -99, 38, 7, shade(Pn, -.1)) + ln(0, -131, 0, -92, shade(J, -.35), 1.4);
+  s += pa('M-21,-143Q-33,-140 -32,-114Q-31,-100 -28,-91L-19,-91Q-21,-106 -19,-122Z', Jd) + pa('M21,-143Q33,-140 32,-114Q31,-100 28,-91L19,-91Q21,-106 19,-122Z', J);
+  s += ci(-23.5, -88, 4.8, Sk) + ci(23.5, -88, 4.8, Sd);
+  if (o.cup) s += re(20, -99, 9, 12, '#fff', 2) + re(20, -95, 9, 3.5, '#00b894');
+  s += re(-4.8, -157, 9.6, 14, Sd, 3) + el(0, -165, 10.4, 12.4, Sk) + el(-10.3, -164, 1.9, 3.1, Sd) + el(10.3, -164, 1.9, 3.1, Sd);
+  s += pa('M-11.4,-165Q-12.6,-181 0,-180Q12.6,-181 11.4,-165Q9,-173 3,-173Q-6,-174 -11.4,-165Z', Hr);
+  s += ci(-4, -164, 1.2, '#2a1c16') + ci(4, -164, 1.2, '#2a1c16') + pa('M-3.6,-158.6Q0,-156 3.6,-158.6', 'none', 'stroke="#9a5a4a" stroke-width="1" stroke-linecap="round"');
+  if (o.hat) s += pa('M-12.5,-172Q0,-190 12.5,-172Z', o.hat) + el(0, -172, 20, 3.8, shade(o.hat, -.18));
+  if (o.pole) s += ln(32, -97, 40, 3, '#6d6d78', 2.4) + ci(32, -97, 3.2, '#22212b');
+  return A(s, [-40, -192, 42, 4]);
+}
+function bike() {
+  const T = '#00b894', K = '#2e3340'; let s = '';
+  [-52, 52].forEach(x => {
+    s += ci(x, -34, 33, 'none', 'stroke="#22212b" stroke-width="5"') + ci(x, -34, 30, 'none', 'stroke="#b9b4c9" stroke-width="1.4"');
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += ln(x, -34, x + Math.cos(a) * 30, -34 + Math.sin(a) * 30, '#d6d1e6', .7); }
+    s += ci(x, -34, 4.4, '#8f8aa5');
+  });
+  const B = [-2, -30], S = [-16, -78], H = [38, -80], RH = [-52, -34], FH = [52, -34];
+  const fr = (a, b) => ln(a[0], a[1], b[0], b[1], T, 3.8);
+  s += fr(RH, B) + fr(RH, S) + fr(S, B) + fr(S, H) + fr(B, H) + ln(H[0], H[1], FH[0], FH[1], K, 3.2);
+  s += ln(H[0], H[1] - 2, 33, -97, K, 3.2) + ln(25, -99, 45, -97, K, 3.6) + ln(S[0], S[1], S[0] - 1, -86, K, 3.2);
+  s += pa('M-31,-91Q-15,-97 1,-89Q-15,-85 -31,-91Z', '#1f143d');
+  s += ci(B[0], B[1], 7, '#cfc9e0') + ci(B[0], B[1], 3, K) + ln(B[0], B[1], B[0] + 12, B[1] + 13, K, 2.6) + re(B[0] + 8, B[1] + 12, 11, 3, '#1f143d', 1);
+  s += pa('M40,-88L70,-88L65,-64L45,-64Z', '#caa56b') + ln(46, -76, 66, -76, '#9c7a45', 1.2) + ln(50, -88, 49, -64, '#9c7a45', 1.2) + ln(58, -88, 57, -64, '#9c7a45', 1.2);
+  s += ci(46, -97, 3, '#ffd166');
+  return A(s, [-90, -108, 92, 2]);
+}
+
+/* ---------- Tanaman, pohon, bangunan ---------- */
+function planter(seed) {
+  const r = rngf(seed); let s = '';
+  s += pa('M-20,-34L20,-34L15,0L-15,0Z', '#c8663f') + pa('M-20,-34L-15,0L-9,0L-12,-34Z', '#a9532f', 'opacity=".55"') + re(-23, -41, 46, 9, '#d9774c', 3);
+  const gr = ['#3f8f4a', '#4fa85a', '#2f7a3e'];
+  for (let i = 0; i < 17; i++) {
+    const a = -82 + 164 * i / 16 + (r() - .5) * 12, L = 36 + r() * 30, rad = a * RAD, cx = Math.sin(rad) * L * .55, cy = -42 - Math.cos(rad) * L * .8;
+    s += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (6 + r() * 4).toFixed(1) + '" ry="' + (L * .46).toFixed(1) + '" transform="rotate(' + a.toFixed(0) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')" fill="' + gr[i % 3] + '"/>';
+  }
+  const pal = ['#ff5d8f', '#ffd166', '#ff8fb8', '#ffffff'];
+  for (let i = 0; i < 12; i++) {
+    const x = (r() - .5) * 56, y = -64 - r() * 42, c = pal[i % 4];
+    for (let k = 0; k < 5; k++) { const a = k * 72 * RAD; s += ci((x + Math.cos(a) * 4.6).toFixed(1), (y + Math.sin(a) * 4.6).toFixed(1), 3.3, c); }
+    s += ci(x.toFixed(1), y.toFixed(1), 2.5, '#ffb703');
+  }
+  return A(s, [-48, -135, 48, 2]);
+}
+function bench() {
+  const W = '#a9754a', Wd = '#86562f', M = '#2b2938'; let s = '';
+  s += re(-72, -100, 6, 62, M, 2) + re(66, -100, 6, 62, M, 2);
+  [-98, -84, -70].forEach((y, i) => s += re(-80, y, 160, 11, i % 2 ? Wd : W, 2));
+  [-48, -39].forEach((y, i) => s += re(-82, y, 164, 8, i ? Wd : W, 2));
+  [-70, 62].forEach(x => s += re(x, -40, 8, 40, M, 2) + re(x - 4, -4, 16, 4, M, 1));
+  s += re(-86, -64, 9, 18, M, 3) + re(77, -64, 9, 18, M, 3);
+  return A(s, [-92, -104, 92, 2]);
+}
+function treeArt(kind, c1, c2, trunk) {       /* tinggi kanonik 100 unit */
+  trunk = trunk || '#6b4a33'; let s = '';
+  if (kind === 'pine') {
+    s += re(-2.6, -20, 5.2, 20, trunk);
+    [[-100, -66, 13], [-86, -48, 17.5], [-68, -28, 22], [-48, -10, 26]].forEach((t, i) => {
+      s += pa('M0,' + t[0] + 'L' + t[2] + ',' + t[1] + 'Q0,' + (t[1] + 5) + ' -' + t[2] + ',' + t[1] + 'Z', c1) + pa('M0,' + t[0] + 'L' + t[2] + ',' + t[1] + 'Q' + (t[2] / 2) + ',' + (t[1] + 4) + ' 0,' + (t[1] + 3) + 'Z', c2, 'opacity=".65"');
+    });
+    return A(s, [-28, -102, 28, 2]);
+  }
+  s += pa('M-3.4,0L3.4,0L2.4,-44L-2.4,-44Z', trunk) + pa('M0,-40L-14,-58L-12,-60L0,-46L12,-64L14,-62Z', trunk);
+  const C = [[-19, -60, 20], [17, -62, 21], [0, -82, 24], [-11, -47, 16], [15, -49, 17], [0, -62, 26]];
+  C.forEach(c => s += ci(c[0] + 2.5, c[1] + 3.5, c[2], c2));
+  C.forEach(c => s += ci(c[0], c[1], c[2] - .5, c1));
+  C.forEach((c, i) => { if (i % 2 == 0) s += ci(c[0] - c[2] * .28, c[1] - c[2] * .3, c[2] * .55, shade(c1, .14), 'opacity=".7"'); });
+  return A(s, [-40, -108, 40, 2]);
+}
+function lampArt() {
+  let s = re(-2, -98, 4, 98, '#2b2938') + re(-7, -4, 14, 4, '#2b2938', 1) + pa('M0,-98Q0,-108 12,-108L20,-108', 'none', 'stroke="#2b2938" stroke-width="3.4" stroke-linecap="round"');
+  s += el(20, -105, 9, 4.5, '#fff6c9') + el(20, -108, 10, 3.4, '#2b2938');
+  return A(s, [-12, -114, 32, 2]);
+}
+function building(w, h, wall, glass, seed, shop) {   /* skala meter */
+  const r = rngf(seed); let s = '';
+  s += re(-w / 2, -h, w, h, wall) + re(-w / 2, -h, w, 0.9, shade(wall, -.22)) + re(w / 2 - w * .1, -h, w * .1, h, shade(wall, -.18), 0, 'opacity=".55"');
+  const cw = 3.4, ch = 3.8, cols = Math.max(2, Math.floor((w - 2) / cw)), rows = Math.max(2, Math.floor((h - 7) / ch)), ox = -cols * cw / 2 + .45;
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const lit = r() < .14, f = lit ? '#ffe9a8' : (r() < .5 ? glass : shade(glass, -.14));
+    s += re((ox + j * cw).toFixed(2), (-h + 3 + i * ch).toFixed(2), (cw * .72).toFixed(2), (ch * .6).toFixed(2), f);
+  }
+  s += re(-w / 2, -4.4, w, 4.4, shade(wall, -.32));
+  if (shop) {
+    s += re(-w / 2 + .8, -3.8, w - 1.6, 3.3, '#86b4cc');
+    const n = Math.max(2, Math.floor(w / 3)); for (let k = 0; k < n; k++) s += re((-w / 2 + .8 + k * (w - 1.6) / n).toFixed(2), -4.6, ((w - 1.6) / n * .96).toFixed(2), 1, k % 2 ? '#ff6b6b' : '#fff1ea');
+  }
+  if (h > 25 && w > 12) s += re(-w * .08, -h - 4.2, w * .16, 4.2, shade(wall, -.12)) + ln(w * .3, -h, w * .3, -h - 9, shade(wall, -.4), .35);
+  return A(s, [-w / 2 - 1, -h - 10, w / 2 + 1, 1]);
+}
+function skyline(wid, seed, color, hmax) {
+  const r = rngf(seed); let x = -wid / 2, d = 'M' + x + ',0';
+  while (x < wid / 2) { const w = 16 + r() * 36, h = hmax * (.25 + r() * .75); d += 'L' + x + ',' + (-h) + 'L' + (x + w) + ',' + (-h); x += w; }
+  d += 'L' + x + ',0Z'; return A(pa(d, color), [-wid / 2, -hmax - 2, x, 2]);
+}
+function cloud(seed, op) {
+  const r = rngf(seed); let s = ''; const n = 7 + (r() * 4 | 0);
+  for (let i = 0; i < n; i++) { const x = (i / (n - 1) - .5) * 80 + (r() - .5) * 8, rr = 11 + r() * 12 * (1 - Math.abs(i / (n - 1) - .5)); s += ci(x.toFixed(1), (-rr * .6 - r() * 6).toFixed(1), rr.toFixed(1), '#ffffff'); }
+  s += el(0, -4, 48, 8, '#ffffff');
+  return A('<g opacity="' + (op || .92) + '">' + s + '</g>', [-60, -48, 60, 6]);
+}
+/* ---------- Gunung, bukit (skala meter) ---------- */
+function ridge(r, n, rough) {
+  let a = [0, 0]; for (let lvl = 0, amp = 1; lvl < Math.log2(n); lvl++, amp *= rough) {
+    const b = []; for (let i = 0; i < a.length - 1; i++) { b.push(a[i], (a[i] + a[i + 1]) / 2 + (r() - .5) * amp); } b.push(a[a.length - 1]); a = b;
+  }
+  return a;
+}
+function mountain(w, h, seed, base, snow, light) {
+  const r = rngf(seed), n = 64, rh = ridge(r, n, .56); let mn = Math.min.apply(null, rh), mx = Math.max.apply(null, rh);
+  const P_ = rh.map((v, i) => { const t = i / n, env = Math.pow(Math.sin(Math.PI * t), .75); return [(t - .5) * w, -h * env * (.25 + .75 * (v - mn) / (mx - mn || 1))]; });
+  let s = pa('M' + (-w / 2) + ',2L' + P_.map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join('L') + 'L' + (w / 2) + ',2Z', base);
+  for (let i = 1; i < P_.length - 1; i++) if (P_[i][1] < P_[i - 1][1] && P_[i][1] <= P_[i + 1][1] && P_[i][1] < -h * .3) {
+    const j = Math.min(P_.length - 1, i + 6);
+    s += pa('M' + P_[i][0].toFixed(0) + ',' + P_[i][1].toFixed(0) + 'L' + P_.slice(i + 1, j + 1).map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join('L') + 'L' + P_[j][0].toFixed(0) + ',0L' + P_[i][0].toFixed(0) + ',0Z', shade(base, -.3), 'opacity=".35"');
+  }
+  if (snow) {
+    let run = [], d = ''; const th = -h * .66;
+    const flush = () => { if (run.length > 1) { d += 'M' + run.map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join('L') + 'L' + run.slice().reverse().map((p, k) => (p[0]).toFixed(0) + ',' + Math.min(th * .9, p[1] + h * (.07 + .05 * ((k * 7) % 5) / 4)).toFixed(0)).join('L') + 'Z'; } run = []; };
+    P_.forEach(p => { if (p[1] < th) run.push(p); else flush(); }); flush();
+    s += pa(d, light || '#f6f9ff');
+  }
+  return A(s, [-w / 2, -h - 2, w / 2, 2]);
+}
+function hills(w, h, seed, c1, c2) {
+  const r = rngf(seed), n = 10; let d = 'M' + (-w / 2) + ',2', Y = []; for (let i = 0; i <= n; i++) Y.push(-h * (.45 + .55 * r()));
+  d += 'L' + (-w / 2) + ',' + Y[0]; for (let i = 1; i <= n; i++) { const x0 = (-.5 + (i - 1) / n) * w, x1 = (-.5 + i / n) * w; d += 'C' + (x0 + w / n * .5) + ',' + Y[i - 1] + ' ' + (x1 - w / n * .5) + ',' + Y[i] + ' ' + x1 + ',' + Y[i]; }
+  d += 'L' + (w / 2) + ',2Z';
+  let s = pa(d, c1);
+  for (let k = 0; k < 6; k++) { const x = (r() - .5) * w * .9, y = -h * (.1 + r() * .3); s += el(x.toFixed(0), y.toFixed(0), w * (.04 + r() * .05), h * .05, c2, 'opacity=".5"'); }
+  return A(s, [-w / 2, -h - 2, w / 2, 2]);
+}
+function rocks(seed, base, hi) {                 /* cm */
+  const r = rngf(seed); let s = '';
+  [[-26, 0, 32, 26], [20, 0, 40, 34], [-2, 0, 22, 16]].forEach((q, k) => {
+    const n = 9, pts_ = []; for (let i = 0; i < n; i++) { const a = Math.PI + i / (n - 1) * Math.PI, rr = .78 + r() * .28; pts_.push([q[0] + Math.cos(a) * q[2] * rr, q[1] + Math.sin(a) * q[3] * rr * 1.1]); }
+    s += pa('M' + (q[0] - q[2] * .95).toFixed(1) + ',0L' + pts(pts_).replace(/ /g, 'L') + 'L' + (q[0] + q[2] * .95).toFixed(1) + ',0Z', base);
+    s += pa('M' + pts(pts_.slice(1, 6)).replace(/ /g, 'L') + 'L' + (q[0] - q[2] * .1).toFixed(1) + ',' + (-q[3] * .35).toFixed(1) + 'Z', hi, 'opacity=".65"');
+    s += pa('M' + pts(pts_.slice(5, 9)).replace(/ /g, 'L') + 'L' + (q[0] + q[2] * .95).toFixed(1) + ',0L' + (q[0] + q[2] * .2).toFixed(1) + ',0Z', shade(base, -.35), 'opacity=".5"');
+  });
+  return A(s, [-62, -52, 66, 4]);
+}
+function wildflowers(seed) {                      /* cm */
+  const r = rngf(seed); let s = ''; const g = ['#4c9a3f', '#5fb04d', '#3b7e34'], pal = ['#ffd166', '#ff8fb8', '#b69cff', '#ffffff'];
+  for (let i = 0; i < 46; i++) {
+    const x = (r() - .5) * 120, h = 26 + r() * 50, bend = (r() - .5) * 26;
+    s += pa('M' + (x - 1.6) + ',0Q' + (x + bend * .3) + ',' + (-h * .55) + ' ' + (x + bend) + ',' + (-h) + 'Q' + (x + bend * .35 + 1.6) + ',' + (-h * .5) + ' ' + (x + 1.6) + ',0Z', g[i % 3]);
+  }
+  for (let i = 0; i < 12; i++) {
+    const x = (r() - .5) * 110, h = 44 + r() * 46, bend = (r() - .5) * 20, c = pal[i % 4];
+    s += ln(x, 0, x + bend, -h, '#3b7e34', 1.6);
+    for (let k = 0; k < 6; k++) { const a = k * 60 * RAD; s += ci((x + bend + Math.cos(a) * 4.8).toFixed(1), (-h + Math.sin(a) * 4.8).toFixed(1), 3.4, c); }
+    s += ci(x + bend, -h, 2.6, '#f08a24');
+  }
+  return A(s, [-66, -100, 66, 2]);
+}
+function tent() {                                  /* cm, tinggi ≈ 140 */
+  let s = pa('M-95,0L0,-140L95,0Z', '#e4572e') + pa('M0,-140L95,0L28,0Z', '#b83e1d', 'opacity=".7"') + pa('M-30,0L0,-96L30,0Z', '#2b1b54') + pa('M0,-96L30,0L6,0Z', '#1a1034', 'opacity=".8"');
+  s += ln(-95, 0, 0, -140, '#ffd7c4', 2.2) + ln(0, -140, 95, 0, '#8e2f14', 2.2) + ln(0, -140, 0, -152, '#6d6d78', 3) + pa('M0,-152L16,-148L0,-144Z', '#ffd166');
+  s += ln(-95, 0, -118, 8, '#6d6d78', 1.4) + ln(95, 0, 120, 8, '#6d6d78', 1.4) + ci(-118, 8, 2.4, '#3b3b45') + ci(120, 8, 2.4, '#3b3b45');
+  return A(s, [-124, -156, 124, 12]);
+}
+/* ---------- Produk (skala mm) ---------- */
+function perfume() {
+  const g = uid(), l = uid(), c = uid(); let s = '<defs>' + lgrad(g, [[0, '#ffd9a0', .9], [.5, '#f4a65a', .95], [1, '#c9742a', .95]], 0, 0, 1, 0) + lgrad(l, [[0, '#ffffff', .75], [.35, '#ffffff', 0], [1, '#ffffff', 0]], 0, 0, 1, 0) + lgrad(c, [[0, '#8a6a1e'], [.4, '#f0cf6a'], [1, '#9c7a2a']], 0, 0, 1, 0) + '</defs>';
+  s += re(-30, -82, 60, 82, '#e9f1f5', 9, 'opacity=".55"') + re(-28, -80, 56, 78, 'url(#' + g + ')', 8) + re(-28, -50, 56, 48, '#a85a1c', 6, 'opacity=".35"');
+  s += re(-17, -62, 34, 22, '#fff8ec', 2) + ln(-11, -55, 11, -55, '#7a5a2a', 1.6) + ln(-8, -49, 8, -49, '#a98b55', 1.2) + ci(0, -45, 1.6, '#c9742a');
+  s += re(-9, -92, 18, 12, '#d9e6ec', 2, 'opacity=".8"') + re(-15, -112, 30, 22, 'url(#' + c + ')', 4) + re(-15, -112, 30, 4, '#fff3b8', 2, 'opacity=".7"');
+  s += re(-26, -78, 7, 74, 'url(#' + l + ')', 3) + ln(24, -76, 24, -10, '#ffffff', 2, 'opacity=".5"') + re(-30, -8, 60, 8, '#dfe9ee', 3, 'opacity=".8"');
+  return A(s, [-34, -116, 34, 2]);
+}
+function retroCam() {
+  const m = uid(); let s = '<defs>' + lgrad(m, [[0, '#f1f1f5'], [.5, '#b7b8c4'], [1, '#8b8c99']], 0, 0, 0, 1) + '</defs>';
+  s += re(-62, -66, 124, 58, '#2b2b36', 5) + re(-62, -42, 124, 3, '#454556') + re(-62, -90, 124, 24, 'url(#' + m + ')', 4) + pa('M-18,-90L-12,-104L12,-104L18,-90Z', 'url(#' + m + ')');
+  s += re(-52, -86, 20, 12, '#2b2b36', 2) + ci(-42, -80, 3.6, '#cfe8ff') + ci(44, -96, 5.4, '#d9a441') + re(36, -99, 16, 5, '#8b8c99', 2) + ci(26, -92, 2.6, '#c0392b');
+  s += ci(0, -38, 29, '#1a1a22') + ci(0, -38, 27, 'url(#' + m + ')') + ci(0, -38, 22, '#0f0f15') + ci(0, -38, 17, '#262634') + ci(0, -38, 12, '#0a0a10') + ci(-5, -43, 3.8, '#6b8cff', 'opacity=".8"') + ci(4, -33, 2, '#ff6bd6', 'opacity=".5"');
+  for (let i = 0; i < 24; i++) { const a = i * 15 * RAD; s += ln((Math.cos(a) * 23).toFixed(1), (-38 + Math.sin(a) * 23).toFixed(1), (Math.cos(a) * 26).toFixed(1), (-38 + Math.sin(a) * 26).toFixed(1), '#555568', 1); }
+  s += ci(-52, -58, 2.4, '#b7b8c4') + ci(52, -58, 2.4, '#b7b8c4') + re(-56, -10, 14, 6, '#1d1d25', 2) + re(42, -10, 14, 6, '#1d1d25', 2);
+  return A(s, [-66, -108, 66, 2]);
+}
+function watch() {
+  const m = uid(); let s = '<defs>' + lgrad(m, [[0, '#f5f5f8'], [.5, '#aeb0bd'], [1, '#e4e5ea']], 0, 0, 1, 1) + '</defs>';
+  s += pa('M-15,-80L15,-80L18,-124Q0,-132 -18,-124Z', '#6e4630') + pa('M-15,-24L15,-24L18,-4Q0,3 -18,-4Z', '#6e4630') + ln(-11, -84, -13, -120, '#e0b890', .9, 'stroke-dasharray="3 2"') + ln(11, -84, 13, -120, '#e0b890', .9, 'stroke-dasharray="3 2"');
+  s += re(31, -56, 6, 9, '#aeb0bd', 2) + ci(0, -52, 32, 'url(#' + m + ')') + ci(0, -52, 28, '#16213a') + ci(0, -52, 25, '#0f1a30');
+  for (let i = 0; i < 12; i++) { const a = i * 30 * RAD, r0 = i % 3 ? 21 : 18; s += ln((Math.cos(a) * r0).toFixed(1), (-52 + Math.sin(a) * r0).toFixed(1), (Math.cos(a) * 23.5).toFixed(1), (-52 + Math.sin(a) * 23.5).toFixed(1), '#f2e3b8', i % 3 ? 1 : 1.8); }
+  s += ln(0, -52, 7, -64, '#f2e3b8', 2.2) + ln(0, -52, -9, -44, '#f2e3b8', 1.6) + ln(0, -52, 14, -36, '#ff6b6b', .8) + ci(0, -52, 2.2, '#f2e3b8') + pa('M-22,-62Q-6,-78 14,-72Q-8,-68 -22,-62Z', '#ffffff', 'opacity=".12"');
+  return A(s, [-40, -134, 40, 6]);
+}
+function vase() {
+  const g = uid(); let s = '<defs>' + lgrad(g, [[0, '#2f7471'], [.38, '#5bb5ae'], [1, '#235a58']], 0, 0, 1, 0) + '</defs>';
+  const stems = [[-4, -118, -34, -200], [2, -118, 6, -216], [6, -118, 38, -190], [-2, -118, -14, -178]];
+  stems.forEach(t => s += ln(t[0], t[1], t[2], t[3], '#3f8f4a', 2.2));
+  s += pa('M-26,-170Q-44,-166 -50,-150Q-34,-150 -26,-170Z', '#4fa85a') + pa('M30,-160Q52,-156 58,-140Q40,-140 30,-160Z', '#4fa85a');
+  stems.slice(0, 3).forEach((t, i) => { for (let k = 0; k < 8; k++) { const a = k * 45 * RAD + i; s += el((t[2] + Math.cos(a) * 11).toFixed(1), (t[3] + Math.sin(a) * 11).toFixed(1), 7.5, 3.6, i == 1 ? '#ffb3d1' : '#ffffff', 'transform="rotate(' + (k * 45 + i * 57.3).toFixed(0) + ' ' + (t[2] + Math.cos(a) * 11).toFixed(1) + ' ' + (t[3] + Math.sin(a) * 11).toFixed(1) + ')"'); } s += ci(t[2], t[3], 5.2, '#ffc233'); });
+  s += pa('M-9,-122C-9,-104 -34,-98 -34,-62C-34,-30 -22,-12 -18,0L18,0C22,-12 34,-30 34,-62C34,-98 9,-104 9,-122Z', 'url(#' + g + ')') + el(0, -122, 9, 3, '#173f3d') + pa('M-28,-70C-28,-84 -14,-96 -10,-108', 'none', 'stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"');
+  s += pa('M-33,-60C-20,-54 20,-54 33,-60L32,-52C18,-46 -18,-46 -32,-52Z', '#f2d38a', 'opacity=".85"');
+  return A(s, [-62, -228, 64, 2]);
+}
+function beans() {
+  const r = rngf(7); let s = '';
+  for (let i = 0; i < 15; i++) {
+    const x = (r() - .5) * 92, y = -r() * 7 - (Math.abs(x) < 24 ? 5 : 0), a = (r() * 180 - 90).toFixed(0);
+    s += '<g transform="translate(' + x.toFixed(1) + ' ' + (y - 4).toFixed(1) + ') rotate(' + a + ')">' + el(0, 0, 8.5, 5.6, '#4a2c1c') + el(-1.5, -1.5, 6, 3.2, '#6b4230', 'opacity=".8"') + pa('M-7,0Q0,-2.4 7,0', 'none', 'stroke="#1d0f09" stroke-width="1.2" stroke-linecap="round"') + '</g>';
+  }
+  return A(s, [-58, -22, 58, 4]);
+}
+function books() {
+  let s = re(-64, -19, 128, 19, '#2b5d8a', 2) + re(-62, -17, 124, 3, '#f7efe0') + re(-62, -5, 124, 4, '#f7efe0') + re(-64, -19, 10, 19, '#1f4468', 2) + ln(-46, -9, 40, -9, '#d9b25c', 1.4);
+  s += re(-52, -35, 104, 16, '#b24a3a', 2) + re(-50, -33, 100, 3, '#f7efe0') + re(-52, -35, 9, 16, '#8a352a', 2) + ln(-34, -27, 30, -27, '#f2d38a', 1.2);
+  return A(s, [-66, -37, 66, 2]);
+}
+function leaves() {
+  let s = ''; [[-30, -150, 28, '#3f8f4a'], [10, -170, 30, '#4fa85a'], [38, -138, 26, '#2f7a3e']].forEach((l, i) => {
+    s += ln(0 + i * 14 - 8, 0, l[0], l[1] + 30, '#3a7a35', 2.4) + pa('M' + l[0] + ',' + (l[1] + 34) + 'Q' + (l[0] + l[2]) + ',' + (l[1] + 10) + ' ' + l[0] + ',' + l[1] + 'Q' + (l[0] - l[2]) + ',' + (l[1] + 10) + ' ' + l[0] + ',' + (l[1] + 34) + 'Z', l[3]) + ln(l[0], l[1] + 32, l[0], l[1] + 4, shade(l[3], .35), 1.2);
+  });
+  return A(s, [-70, -190, 70, 2]);
+}
+function roomWall(kind, seed) {                    /* cm */
+  const r = rngf(seed); let s = '';
+  if (kind === 'lights') {
+    s += re(-420, -320, 840, 420, '#1b1633') + re(-420, -6, 840, 20, '#2a2347');
+    const g = uid(); s += '<defs>' + rgrad(g, [[0, '#fff6d6', 1], [.7, '#ffd27a', .92], [.93, '#ffb04a', .6], [1, '#ff9f4a', 0]]) + '</defs>';
+    for (let k = 0; k < 5; k++) {
+      const y0 = -40 - k * 36, n = 26; for (let i = 0; i < n; i++) {
+        const t = i / (n - 1), x = -330 + t * 660 + (r() - .5) * 8, y = y0 + Math.sin(t * Math.PI * 5 + k) * 7;
+        s += ci(x.toFixed(0), y.toFixed(0), 3, 'url(#' + g + ')', 'data-r0="3"');
+      }
+    }
+    return A(s, [-430, -330, 430, 110]);
+  }
+  if (kind === 'window') {
+    const g = uid(); s += '<defs>' + lgrad(g, [[0, '#9ad3ff'], [1, '#e9f6ff']]) + '</defs>' + re(-420, -320, 840, 420, '#e8dccb') + re(-420, -6, 840, 20, '#fff7e8') + re(-130, -222, 260, 200, '#f7f3ec', 3) + re(-118, -210, 236, 176, 'url(#' + g + ')') + el(-50, -120, 44, 14, '#fff', 'opacity=".9"') + el(50, -160, 36, 11, '#fff', 'opacity=".85"');
+    s += re(-3, -210, 6, 176, '#f7f3ec') + re(-118, -124, 236, 6, '#f7f3ec') + pa('M-200,-280Q-160,-140 -182,-8L-132,-8Q-100,-140 -134,-280Z', '#d9a79a') + pa('M200,-280Q160,-140 182,-8L132,-8Q100,-140 134,-280Z', '#d9a79a') + re(-220, -288, 440, 8, '#6b4a33', 3);
+    return A(s, [-430, -330, 430, 110]);
+  }
+  s += re(-420, -320, 840, 420, '#d9cbb8') + re(-420, -6, 840, 20, '#fff7e8');
+  const cols = ['#b24a3a', '#2b5d8a', '#e0b84f', '#4c8a6b', '#6b4a8a', '#c9742a'];
+  [-70, -168].forEach(y => { s += re(-250, y, 500, 7, '#8a5b36', 1); let x = -244; while (x < 236) { const w = 10 + r() * 14, h = 38 + r() * 34; s += re(x.toFixed(0), (y - h).toFixed(0), w.toFixed(0), h.toFixed(0), cols[(r() * 6) | 0], 1); x += w + 1.5; } });
+  s += re(-250, -290, 8, 296, '#8a5b36') + re(242, -290, 8, 296, '#8a5b36') + re(-250, -290, 500, 8, '#8a5b36') + re(-250, -4, 500, 8, '#8a5b36');
+  s += re(-70, -272, 140, 64, '#f7f3ec', 2) + re(-62, -264, 124, 48, '#6aa7c8') + pa('M-62,-226L-30,-250L-6,-232L20,-254L62,-222L62,-216L-62,-216Z', '#3c7a5a');
+  s += pa('M300,-6L290,-96L346,-96L336,-6Z', '#c8663f');
+  for (let i = 0; i < 6; i++) { const cx = 318 + (i - 2.5) * 12; s += '<ellipse cx="' + cx + '" cy="-130" rx="11" ry="27" fill="' + (i % 2 ? '#3f8f4a' : '#2f7a3e') + '" transform="rotate(' + ((i - 2.5) * 16) + ' ' + cx + ' -100)"/>'; }
+  return A(s, [-430, -330, 430, 110]);
+}
+/* ---------- Antariksa ---------- */
+function astronaut() {                            /* cm, tinggi ≈ 192 */
+  const W = '#f4f2fb', Wd = '#c9c5de', Wk = '#9a95b8', G = '#8e8aa8', uidv = uid(); let s = '<defs>' + lgrad(uidv, [[0, '#ffd77a'], [.5, '#c98a1c'], [1, '#6e4a0a']], 0, 0, 1, 1) + rgrad(uidv + 'h', [[0, '#ffffff', .0], [1, '#000', .0]]) + '</defs>';
+  s += re(-46, -158, 30, 62, Wk, 10) + re(-46, -158, 30, 14, '#7f7aa0', 7) + re(-42, -128, 22, 8, '#b4afd0', 3);
+  s += pa('M-21,-98L-2,-98L-4,-14L-20,-14Z', W) + pa('M2,-98L21,-98L20,-14L4,-14Z', Wd) + re(-22, -66, 20, 8, Wk, 3) + re(2, -66, 20, 8, Wk, 3);
+  s += pa('M-22,-16L-3,-16L-2,-5Q0,0 -4,0L-24,0Q-27,-2 -24,-8Z', '#6a6684') + pa('M3,-16L22,-16L26,-8Q28,-2 24,0L4,0Q0,0 2,-5Z', '#57536f');
+  s += pa('M-26,-150Q-31,-120 -23,-96L23,-96Q31,-120 26,-150Q0,-160 -26,-150Z', W) + pa('M6,-154Q22,-152 26,-150Q31,-120 23,-96L6,-96Z', Wd, 'opacity=".7"');
+  s += re(-13, -140, 26, 20, '#2f2c48', 3) + ci(-6, -134, 2.4, '#ff6b6b') + ci(0, -134, 2.4, '#ffd166') + ci(6, -134, 2.4, '#00e5a3') + re(-9, -127, 18, 3.2, '#9a95b8', 1) + re(-27, -102, 54, 7, Wk, 3);
+  s += pa('M-26,-148Q-42,-146 -42,-120Q-42,-100 -38,-92L-27,-92Q-30,-112 -27,-130Z', Wd) + pa('M26,-148Q42,-146 42,-120Q42,-100 38,-92L27,-92Q30,-112 27,-130Z', W);
+  s += re(-44, -122, 14, 7, Wk, 3) + re(30, -122, 14, 7, Wk, 3) + ci(-34, -88, 7.2, G) + ci(34, -88, 7.2, '#a29eb9') + re(-41, -96, 14, 6, Wk, 3) + re(27, -96, 14, 6, Wk, 3);
+  s += re(-30, -151, 14, 8, '#c0392b', 2) + re(-28, -149, 10, 1.6, '#ffffff');
+  s += re(-9, -164, 18, 10, Wk, 3) + ci(0, -176, 27, W) + ci(0, -176, 27, 'none', 'stroke="#b4afd0" stroke-width="3"') + el(2, -176, 20.5, 18.5, 'url(#' + uidv + ')') + pa('M-14,-188Q-2,-196 14,-188Q8,-182 -14,-184Z', '#ffffff', 'opacity=".55"') + el(10, -167, 6, 3, '#3ea4ff', 'opacity=".35"') + ci(-19, -187, 2.6, '#ffffff', 'opacity=".6"');
+  s += ln(-20, -202, -20, -214, '#9a95b8', 2) + ci(-20, -215, 2, '#ffd166');
+  return A(s, [-48, -218, 46, 4]);
+}
+function satellite() {                            /* cm */
+  const g = uid(), p = uid(); let s = '<defs>' + lgrad(g, [[0, '#ffe08a'], [.5, '#d9a233'], [1, '#8f6516']], 0, 0, 1, 1) + lgrad(p, [[0, '#1f3a7a'], [1, '#0f1d46']], 0, 0, 1, 1) + '</defs>';
+  [[-1, -176], [1, 56]].forEach(q => { s += re(q[1], -62, 120, 52, 'url(#' + p + ')', 2) + re(q[1], -62, 120, 52, 'none', 2, 'stroke="#9fb4e8" stroke-width="1.4"'); for (let i = 1; i < 6; i++) s += ln(q[1] + i * 20, -62, q[1] + i * 20, -10, '#9fb4e8', .8); s += ln(q[1], -36, q[1] + 120, -36, '#9fb4e8', .8); });
+  s += re(-56, -86, 112, 90, 'url(#' + g + ')', 5) + re(-56, -86, 112, 90, 'none', 5, 'stroke="#fff3c4" stroke-width="2" stroke-opacity=".6"') + re(-40, -70, 38, 30, '#e9e6f6', 3) + ci(26, -62, 16, '#2b2b3a') + ci(26, -62, 11, '#4a4a66') + ci(26, -62, 4, '#9fb4e8');
+  s += ln(0, -86, 0, -122, '#c9c5de', 3) + pa('M-24,-142Q0,-166 24,-142Q0,-132 -24,-142Z', '#f4f2fb') + ln(0, -138, 0, -122, '#c9c5de', 2.4) + ci(-52, -6, 2.5, '#c9c5de');
+  return A(s, [-180, -168, 180, 6]);
+}
+function flagArt() {
+  let s = el(0, 0, 40, 6, '#7d7a8c') + re(-1.6, -176, 3.2, 176, '#d6d2e6') + pa('M1.6,-170Q40,-182 78,-168L78,-112Q40,-126 1.6,-114Z', '#ffffff') + pa('M1.6,-170Q40,-182 78,-168L78,-156Q40,-170 1.6,-158Z', '#00b894') + pa('M1.6,-146Q40,-158 78,-144L78,-134Q40,-148 1.6,-136Z', '#00b894') + ci(26, -142, 14, '#1f143d') + ci(26, -142, 8, '#00e5a3') + ci(0, -178, 3.4, '#ffd166');
+  return A(s, [-42, -186, 82, 8]);
+}
+function earthArt() {
+  const g = uid(), a = uid(); let s = '<defs>' + rgrad(g, [[0, '#6fc3ff'], [.7, '#1d6fd1'], [1, '#0c2f73']], .35, .35, .75) + rgrad(a, [[.86, '#7fc8ff', .0], [.95, '#7fc8ff', .55], [1, '#7fc8ff', 0]]) + '<clipPath id="' + g + 'c"><circle r="100"/></clipPath></defs>';
+  s += ci(0, 0, 112, 'url(#' + a + ')') + ci(0, 0, 100, 'url(#' + g + ')') + '<g clip-path="url(#' + g + 'c)">' + pa('M-70,-40Q-40,-70 -10,-50Q10,-30 -20,-10Q-30,20 -60,10Q-84,0 -70,-40Z', '#4fa95a') + pa('M20,-60Q60,-70 80,-30Q60,-10 40,-30Q20,-30 20,-60Z', '#5bb868') + pa('M-10,30Q30,20 40,60Q10,86 -20,60Q-26,40 -10,30Z', '#4a9a52') + pa('M-90,-20Q-60,-20 -30,-40Q-10,-70 40,-80L100,-100L100,-60Q60,-70 20,-40Q-30,-10 -60,0Z', '#ffffff', 'opacity=".35"') + pa('M-100,40Q-40,20 10,40Q60,60 100,30L100,100L-100,100Z', '#ffffff', 'opacity=".28"') + '<circle r="100" fill="url(#' + uid() + ')"/>' + '</g>' + ci(0, 0, 100, 'none', 'stroke="#ffffff" stroke-opacity=".12" stroke-width="2"') + pa('M-100,0A100,100 0 0 0 100,0Q60,60 -100,0Z', '#000000', 'opacity=".0"') + ci(34, 30, 104, '#000000', 'opacity=".0"');
+  s += '<defs><radialGradient id="' + g + 's" cx=".3" cy=".3" r=".9"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient></defs>' + ci(0, 0, 100, 'url(#' + g + 's)');
+  return A(s, [-114, -114, 114, 114]);
+}
+function saturnArt() {
+  const g = uid(), c = uid(); let s = '<defs>' + lgrad(g, [[0, '#e9d3a1'], [.2, '#c9a56a'], [.4, '#ead9ad'], [.6, '#b88f55'], [.8, '#dcc490'], [1, '#a87c46']]) + '<clipPath id="' + c + '"><circle r="60"/></clipPath><radialGradient id="' + g + 's" cx=".32" cy=".3" r=".85"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs>';
+  s += '<g transform="rotate(-18)">' + pa('M-150,0A150,34 0 0 1 150,0A150,34 0 0 1 -150,0Z', 'none', 'stroke="#cdb584" stroke-width="2"') + pa('M-135,0A135,26 0 0 1 135,0', 'none', 'stroke="#a98f5f" stroke-width="12" stroke-opacity=".6"') + '<g>' + ci(0, 0, 60, 'url(#' + g + ')') + ci(0, 0, 60, 'url(#' + g + 's)') + '</g>' + pa('M-150,0A150,34 0 0 0 150,0', 'none', 'stroke="#e6d3a5" stroke-width="10" stroke-opacity=".9"') + pa('M-132,0A132,27 0 0 0 132,0', 'none', 'stroke="#b8a070" stroke-width="7" stroke-opacity=".8"') + '</g>';
+  return A(s, [-160, -80, 160, 80]);
+}
+function planetDisc(c1, c2, r, ring) {
+  const g = uid(); let s = '<defs><radialGradient id="' + g + '" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="' + c1 + '"/><stop offset=".6" stop-color="' + c2 + '"/><stop offset="1" stop-color="' + shade(c2, -.7) + '"/></radialGradient></defs>';
+  if (ring) s += pa('M' + (-r * 1.7) + ',0A' + r * 1.7 + ',' + r * .35 + ' 0 0 1 ' + r * 1.7 + ',0', 'none', 'stroke="' + ring + '" stroke-width="' + r * .14 + '" stroke-opacity=".7"');
+  s += ci(0, 0, r, 'url(#' + g + ')');
+  if (ring) s += pa('M' + (-r * 1.7) + ',0A' + r * 1.7 + ',' + r * .35 + ' 0 0 0 ' + r * 1.7 + ',0', 'none', 'stroke="' + ring + '" stroke-width="' + r * .14 + '" stroke-opacity=".9"');
+  return A(s, [-r * 1.8, -r * 1.1, r * 1.8, r * 1.1]);
+}
+function milkyWay(seed) {                          /* meter, lebar ≈ 2,4e5 */
+  const r = rngf(seed), g1 = uid(), g2 = uid(); let s = '<defs>' + rgrad(g1, [[0, '#fff2d9', .9], [.35, '#b9a6ff', .38], [.7, '#4a5ad6', .16], [1, '#1a1a60', 0]]) + rgrad(g2, [[0, '#000', .6], [1, '#000', 0]]) + '</defs>';
+  s += '<g transform="rotate(-24)">' + el(0, 0, 150000, 22000, 'url(#' + g1 + ')') + el(-30000, 2000, 80000, 12000, 'url(#' + g1 + ')') + el(50000, -1000, 70000, 9000, 'url(#' + g1 + ')');
+  for (let i = 0; i < 7; i++) s += el(((r() - .5) * 200000).toFixed(0), ((r() - .5) * 12000).toFixed(0), (14000 + r() * 22000).toFixed(0), (1400 + r() * 2200).toFixed(0), 'url(#' + g2 + ')');
+  let d = ''; for (let i = 0; i < 1200; i++) { const x = (r() + r() + r() - 1.5) * 130000, y = (r() + r() - 1) * 18000 * (1 - Math.abs(x) / 180000); d += 'M' + x.toFixed(0) + ',' + y.toFixed(0) + 'h1'; }
+  s += '<path d="' + d + '" stroke="#fff6e0" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/></g>';
+  return A(s, [-200000, -90000, 200000, 90000]);
+}
+function starField(seed, n, span, bright) {         /* titik di “tak hingga” (Z jauh) */
+  const r = rngf(seed); let d1 = '', d2 = '', d3 = '';
+  for (let i = 0; i < n; i++) { const x = ((r() - .5) * 2 * span).toFixed(0), y = ((r() - .5) * 2 * span).toFixed(0), t = r(), seg = 'M' + x + ',' + y + 'h1'; if (t < .72) d1 += seg; else if (t < .94) d2 += seg; else d3 += seg; }
+  const c = bright || '#ffffff';
+  return A('<path d="' + d1 + '" stroke="' + c + '" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/><path d="' + d2 + '" stroke="#dfe8ff" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/><path d="' + d3 + '" stroke="#fff4dc" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/>', [-span, -span, span, span]);
+}
+
+/* ==========================================================================
+   MODUL 4 · SKENARIO (foreground · main subject · background · far)
+   Posisi tiap elemen: lay 'fg' → Z = -jarakFG ; 'sub' → Z = 0 ; 'bg' → Z = jarakBG × zk ; 'far' → Z absolut.
+   ========================================================================== */
+const obj = (lay, x, a, u, o) => Object.assign({ lay, x, y: 0, a, u, rd: false }, o || {});
+const ellPoly = (cx, cz, rx, rz, n) => { const a = []; n = n || 10; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; a.push([cx + Math.cos(t) * rx, cz + Math.sin(t) * rz]); } return a; };
+const hzOf = (S) => (c, Z) => mixc(c, S.haze, 1 - Math.exp(-Math.max(Z, 0) / S.hazeL));
+const farCloud = (seed, x, y, u, z) => obj('far', x, cloud(seed, .93), u, { y, z: z || 3000 });
+
+const SCN = {};
+
+/* ---------- A. Urban & taman kota ---------- */
+SCN.urban = {
+  name: 'Urban & taman kota', icon: 'location_city', sky: ['#5fb0e8', '#dff1fb'], haze: '#d9ebf6', hazeL: 240,
+  rg: { D: [.6, 40], camX: [-4, 4], camY: [.15, 6], subX: [-3, 3], subY: [-.3, 1.6], fg: [.4, 6], bg: [3, 80] },
+  def: { f: 50, N: 2, D: 4.5, camX: 0, camY: 1, pan: 0, tilt: 0, subX: 0, subY: 0, fgDist: 1.8, bgDist: 18, focus: 'sub', el: { fg: 'bunga', sub: 'orang', bg: 'taman' } },
+  ground: { near: .25, far: 4000, n: 28,
+    bands: [[-INF, -18, '#4d4a5c'], [-18, -12.5, '#c3bdd0'], [-12.5, -2.4, '#6fae5a'], [-2.4, 2.4, '#d9cfc1'], [2.4, 12.5, '#6fae5a'], [12.5, 18, '#c3bdd0'], [18, INF, '#4d4a5c']],
+    decals: () => { const d = []; for (let z = -6; z < 160; z += 1.6) d.push(['x', z, .07, -2.4, 2.4, '#bfb3a0']); d.push(['z', -2.4, .16, -20, 400, '#b0a38c'], ['z', 2.4, .16, -20, 400, '#b0a38c']); for (let z = -10; z < 400; z += 5) d.push(['z', -22, .2, z, z + 2.5, '#ebe7f3'], ['z', 22, .2, z, z + 2.5, '#ebe7f3']); return d; } },
+  els: {
+    sub: [['orang', 'Pejalan kaki', () => [obj('sub', 0, person({ jacket: '#ff7a45', pants: '#2d2a4a', cup: true }), .01, { rd: true, ah: 1.25 })]],
+          ['sepeda', 'Sepeda parkir', () => [obj('sub', 0, bike(), .01, { ah: .6 })]]],
+    fg: [['bunga', 'Tanaman berbunga', () => [obj('fg', -.7, planter(3), .0085, { ah: .6 }), obj('fg', .95, planter(9), .0075, { ah: .5 })]],
+         ['bangku', 'Bangku taman', () => [obj('fg', .85, bench(), .0105, { ah: .5 })]]],
+    bg: [['taman', 'Taman & pepohonan', c => {
+      const r = rngf(11), L = []; const T = (i) => i % 5 == 3 ? 'pine' : 'round';
+      for (let i = 0; i < 18; i++) { const side = i % 2 ? 1 : -1, zk = .16 + i * .12 + r() * .06, x = side * (3.7 + r() * 8), h = 6 + r() * 5, Z = c.bgD * zk;
+        L.push(obj('bg', x, treeArt(T(i), c.hz('#3f9a48', Z), c.hz('#2c7338', Z)), h / 100, { zk, ah: h * .5 })); }
+      [.3, .75, 1.25].forEach((zk, i) => [-3.1, 3.1].forEach(x => L.push(obj('bg', x, lampArt(), .04, { zk: zk + (x > 0 ? .08 : 0), ah: 2 }))));
+      const W = ['#d9c9b4', '#b8c4d6', '#c9b4c9', '#e0d3a8', '#a9b8a5', '#c6ccd8'];
+      for (let i = 0; i < 7; i++) { const w = 14 + r() * 9, h = 20 + r() * 28, Z = c.bgD * 2.5; L.push(obj('bg', -54 + i * 18 + r() * 5, building(w, h, c.hz(W[i % 6], Z), c.hz('#7ea3c4', Z), 40 + i, i % 2 == 0), 1, { zk: 2.5 + (i % 3) * .15, ah: h / 2 })); }
+      return L.concat(urbanFar(c)); }],
+      ['kota', 'Gedung kota', c => {
+        const r = rngf(21), L = [], W = ['#d9c9b4', '#b8c4d6', '#c9b4c9', '#e0d3a8', '#a9b8a5', '#c6ccd8'];
+        for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1, zk = .3 + Math.floor(i / 2) * .36, Z = c.bgD * zk, w = 13 + r() * 8, h = 16 + r() * 26;
+          L.push(obj('bg', side * (14 + w / 2 + r() * 3), building(w, h, c.hz(W[(r() * 6) | 0], Z), c.hz('#7ea3c4', Z), 70 + i, i < 6), 1, { zk, ah: h / 2 })); }
+        [.28, .6, .95, 1.4].forEach(zk => [-3.1, 3.1].forEach(x => L.push(obj('bg', x, lampArt(), .04, { zk, ah: 2 }))));
+        L.push(obj('bg', 0, building(24, 62, c.hz('#9fb3c8', c.bgD * 3), c.hz('#6e98ba', c.bgD * 3), 5, false), 1, { zk: 3.2, ah: 30 }));
+        return L.concat(urbanFar(c)); }]]
+  }
+};
+function urbanFar(c) {
+  return [obj('far', 0, skyline(2200, 5, mixc('#9fb3c8', SCN.urban.haze, .55), 120), 1, { z: 1100 }), farCloud(2, -500, 650, 7), farCloud(5, 700, 800, 9), farCloud(8, 100, 560, 6, 3600)];
+}
+
+/* ---------- B. Landscape alam ---------- */
+SCN.alam = {
+  name: 'Landscape alam', icon: 'landscape', sky: ['#4c9be0', '#cfe8f7'], haze: '#c9def0', hazeL: 1400,
+  rg: { D: [1, 120], camX: [-8, 8], camY: [.2, 12], subX: [-6, 6], subY: [-.3, 3], fg: [.6, 20], bg: [20, 600] },
+  def: { f: 70, N: 5.6, D: 7, camX: 0, camY: 1.1, pan: 0, tilt: 0, subX: 0, subY: 0, fgDist: 2.4, bgDist: 120, focus: 'sub', el: { fg: 'batu', sub: 'pendaki', bg: 'hutan' } },
+  ground: { near: .3, far: 8000, n: 30,
+    bands: [[-INF, -1.3, '#76ab55'], [-1.3, 1.3, '#b99a6e'], [1.3, INF, '#76ab55']],
+    decals: () => { const r = rngf(5), d = [['z', -.55, .2, -20, 3000, '#a58757'], ['z', .55, .2, -20, 3000, '#a58757']];
+      for (let i = 0; i < 190; i++) { const z = -4 + Math.pow(r(), 2.3) * 700, x = (r() - .5) * (40 + z * 1.2), w = .8 + z * .035 + r() * 2; if (Math.abs(x) < 1.5 + w) continue; d.push(['p', ellPoly(x, z, w * (1 + r()), w * (.7 + r() * .6)), r() < .5 ? '#69a04a' : '#8bbd63']); }
+      return d; } },
+  els: {
+    sub: [['pendaki', 'Pendaki', () => [obj('sub', 0, person({ jacket: '#2e86ab', pants: '#5c4b3a', pack: '#d1495b', hat: '#c9a227', pole: true, skin: '#d9a67a' }), .01, { rd: true, ah: 1.25 })]],
+          ['tenda', 'Tenda kemah', () => [obj('sub', 0, tent(), .01, { ah: .6 })]]],
+    fg: [['batu', 'Bebatuan', () => [obj('fg', -.75, rocks(3, '#8d8a96', '#b5b2bf'), .0105, { ah: .3 })]],
+         ['bunga', 'Rumput & bunga liar', () => [obj('fg', -.5, wildflowers(4), .011, { ah: .5 }), obj('fg', .9, wildflowers(8), .0095, { ah: .45 })]]],
+    bg: [['hutan', 'Hutan pinus', c => {
+      const r = rngf(31), L = [];
+      for (let i = 0; i < 44; i++) { const side = r() < .5 ? -1 : 1, zk = .12 + Math.pow(r(), 1.5) * 1.5, x = side * (5 + r() * 70 * (.4 + zk)), h = 12 + r() * 12, Z = c.bgD * zk;
+        L.push(obj('bg', x, treeArt('pine', c.hz('#2f6e45', Z), c.hz('#1f5236', Z)), h / 100, { zk, ah: h / 2 })); }
+      L.push(obj('bg', 0, hills(c.bgD * 4, c.bgD * .14, 3, c.hz('#4f8a58', c.bgD * 2.6), '#3f7548'), 1, { zk: 2.6, ah: 10 }));
+      return L.concat(alamFar(c)); }],
+      ['padang', 'Padang & perbukitan', c => {
+        const r = rngf(41), L = [];
+        L.push(obj('bg', 0, hills(c.bgD * 5, c.bgD * .16, 3, c.hz('#6ea85a', c.bgD * 3), '#5d9649'), 1, { zk: 3, ah: 10 }), obj('bg', 20, hills(c.bgD * 5.5, c.bgD * .22, 7, c.hz('#5b9a5a', c.bgD * 5), '#4d8650'), 1, { zk: 5, ah: 14 }), obj('bg', 0, hills(c.bgD * 3.2, c.bgD * .08, 9, c.hz('#82b865', c.bgD * 1.6), '#6fa656'), 1, { zk: 1.6, ah: 6 }));
+        for (let i = 0; i < 9; i++) { const zk = .3 + r() * 1.2, Z = c.bgD * zk, h = 6 + r() * 5; L.push(obj('bg', (r() - .5) * 90, treeArt('round', c.hz('#4a9a4c', Z), c.hz('#33753a', Z)), h / 100, { zk, ah: h / 2 })); }
+        L.push(obj('bg', -26, building(9, 5.5, c.hz('#e0c9a6', c.bgD), c.hz('#7ea3bd', c.bgD), 4, false), 1, { zk: 1.1, ah: 3 }));
+        return L.concat(alamFar(c)); }]]
+  }
+};
+function alamFar(c) {
+  const M = (w, h, seed, z, x, k) => obj('far', x, mountain(w, h, seed, mixc('#5d6f8f', SCN.alam.haze, k), true, '#f6f9ff'), 1, { z });
+  return [M(9000, 2300, 3, 6200, 400, .55), M(7000, 1700, 8, 3900, -900, .38), M(4600, 1000, 13, 2500, 700, .2), farCloud(3, -900, 1100, 14, 6500), farCloud(6, 1300, 1500, 18, 7500), farCloud(9, 200, 900, 10, 5200)];
+}
+
+/* ---------- C. Fotografi objek & produk (skala meja) ---------- */
+SCN.produk = {
+  name: 'Produk & makro', icon: 'inventory_2', sky: ['#d9cbb8', '#d9cbb8'], haze: '#d9cbb8', hazeL: 1e6,
+  rg: { D: [.12, 3], camX: [-.2, .2], camY: [.01, .5], subX: [-.1, .1], subY: [-.02, .2], fg: [.02, .4], bg: [.15, 3] },
+  dUnit: 'cm',
+  def: { f: 85, N: 2.8, D: .5, camX: 0, camY: .055, pan: 0, tilt: 0, subX: 0, subY: 0, fgDist: .1, bgDist: .7, focus: 'sub', el: { fg: 'kopi', sub: 'parfum', bg: 'rak' } },
+  ground: { near: .04, far: 12, n: 26, end: c => c.bgD * .985,
+    bands: [[-INF, INF, '#9a6b45']],
+    decals: () => { const d = []; for (let x = -1.6; x < 1.6; x += .1) d.push(['z', x, .0016, -1, 5, '#7b5233']); for (let z = -1; z < 5; z += .45) { d.push(['x', z, .0016, -1.6, -.2, '#7b5233']); d.push(['x', z + .22, .0016, .1, 1.6, '#7b5233']); } return d; } },
+  els: {
+    sub: [['parfum', 'Botol parfum', () => [obj('sub', 0, perfume(), .001, { ah: .05 })]],
+          ['kamera', 'Kamera retro', () => [obj('sub', 0, retroCam(), .001, { ah: .05 })]],
+          ['jam', 'Jam tangan', () => [obj('sub', 0, watch(), .001, { ah: .05 })]],
+          ['vas', 'Vas bunga', () => [obj('sub', 0, vase(), .0006, { ah: .07 })]]],
+    fg: [['kopi', 'Biji kopi', () => [obj('fg', -.045, beans(), .001, { ah: .005 }), obj('fg', .06, beans(), .0009, { ah: .005 })]],
+         ['buku', 'Tumpukan buku', () => [obj('fg', -.07, books(), .001, { ah: .02 })]],
+         ['daun', 'Daun tanaman', () => [obj('fg', -.075, leaves(), .0008, { ah: .06 })]]],
+    bg: [['rak', 'Dinding & rak buku', () => [obj('bg', 0, roomWall('shelf', 2), .0016, { ah: .15 })]],
+         ['lampu', 'Lampu hias (bokeh)', () => [obj('bg', 0, roomWall('lights', 3), .0016, { ah: .15, bk: true })]],
+         ['jendela', 'Jendela & tirai', () => [obj('bg', 0, roomWall('window', 4), .0016, { ah: .15 })]]]
+  }
+};
+
+/* ---------- D. Antariksa ---------- */
+const moonFar = (kind) => {
+  const L = [obj('far', 0, starField(1, 2600, 2.5e6), 1, { z: 1e6 }), obj('far', 0, starField(2, 3400, 5e5), 1, { z: 1e6 }), obj('far', 0, starField(3, 1500, 1e5), 1, { z: 1e6 }),
+    obj('far', 0, mountain(26000, 500, 4, '#6c6a78', false), 1, { z: 6500 }), obj('far', 1500, mountain(40000, 1100, 9, '#55535f', false), 1, { z: 11000 })];
+  if (kind === 'milky') L.push(obj('far', 0, milkyWay(5), 5, { z: 9e5, y: 2.2e5 }));
+  if (kind === 'bumi') L.push(obj('far', 0, milkyWay(5), 4, { z: 9e5, y: 1.6e5, op: .6 }), obj('far', -26000, earthArt(), 70, { z: 1e5, y: 30000 }));
+  if (kind === 'saturnus') L.push(obj('far', 22000, saturnArt(), 55, { z: 1e5, y: 26000 }));
+  if (kind === 'planet') [[-70000, 28000, planetDisc('#f1d9a5', '#b8864a', 1, '#d9c08a'), 3600, 'jupiter'], [-30000, 44000, planetDisc('#ffe9b8', '#d9a94a', 1), 1500], [8000, 30000, planetDisc('#ff9f7a', '#b4412a', 1), 1300], [36000, 40000, planetDisc('#9ad9ff', '#2e6fc2', 1), 2000], [66000, 26000, planetDisc('#ffe27a', '#f2a33a', 1), 4200]].forEach(p => L.push(obj('far', p[0], p[2], p[3], { z: 1e5, y: p[1] })));
+  return L;
+};
+const boulders = c => { const r = rngf(9), L = []; for (let i = 0; i < 14; i++) { const zk = .15 + r() * 1.6, s = .01 + r() * .035, x = (r() - .5) * (6 + 40 * zk); L.push(obj('bg', x, rocks(20 + i, '#7d7b88', '#a9a6b6'), s, { zk, ah: .3 })); } return L; };
+SCN.antariksa = {
+  name: 'Antariksa', icon: 'rocket_launch', sky: ['#000000', '#03020c'], haze: '#000000', hazeL: 1e12,
+  rg: { D: [1.5, 200], camX: [-5, 5], camY: [.2, 10], subX: [-3, 3], subY: [-2, 3], fg: [.5, 10], bg: [5, 500] },
+  def: { f: 50, N: 2.8, D: 5, camX: 0, camY: 1, pan: 0, tilt: 0, subX: 0, subY: 0, fgDist: 1.4, bgDist: 40, focus: 'sub', el: { fg: 'batu', sub: 'astronaut', bg: 'milky' } },
+  ground: { near: .3, far: 9000, n: 28, bands: [[-INF, INF, '#8c8a96']],
+    decals: () => { const r = rngf(12), d = []; for (let i = 0; i < 90; i++) { const z = -3 + Math.pow(r(), 2) * 900, x = (r() - .5) * (30 + z * 1.4), w = .8 + z * .03 + r() * 3, rim = ellPoly(x, z, w * 1.12, w * .9 * .46, 12), pit = ellPoly(x + w * .06, z + w * .06, w * .92, w * .9 * .4, 12); d.push(['p', rim, '#b6b4c3'], ['p', pit, '#6a6978']); } return d; } },
+  els: {
+    sub: [['astronaut', 'Astronaut', () => [obj('sub', 0, astronaut(), .01, { rd: true, ah: 1.3 })]],
+          ['satelit', 'Satelit', () => [obj('sub', 0, satellite(), .01, { y: 1, ah: 1.4 })]]],
+    fg: [['batu', 'Bebatuan bulan', () => [obj('fg', -.75, rocks(6, '#7d7b88', '#a9a6b6'), .0095, { ah: .3 })]],
+         ['bendera', 'Bendera', () => [obj('fg', .9, flagArt(), .0105, { ah: 1 })]]],
+    bg: [['milky', 'Milky Way & bintang', c => boulders(c).concat(moonFar('milky'))],
+         ['bumi', 'Bumi', c => boulders(c).concat(moonFar('bumi'))],
+         ['saturnus', 'Saturnus', c => boulders(c).concat(moonFar('saturnus'))],
+         ['planet', 'Tata surya', c => boulders(c).concat(moonFar('planet'))]]
+  }
+};
+const SCN_ORDER = ['urban', 'alam', 'produk', 'antariksa'];
+SCN.alam.key = 'alam'; SCN.urban.key = 'urban'; SCN.produk.key = 'produk'; SCN.antariksa.key = 'antariksa';
+const SC = () => SCN[P.scene];
+const elDef = (lay) => { const L = SC().els[lay]; return L.find(e => e[0] === P.el[lay]) || L[0]; };
+
+/* ==========================================================================
+   MODUL 5 · MESIN RENDER (proyeksi, depth of field, ground, overlay)
+   ========================================================================== */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const mk = (tag, at) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+let OBJ = [], STR = [], INFO = null, dirty = false, svg, defs, world, skyRect, skyG, ovSvg;
+
+function buildScene() {
+  const S = SC(); world.textContent = ''; defs.querySelectorAll('filter').forEach(f => f.remove());
+  OBJ = []; STR = []; let fi = 0;
+  const ctx = { fgD: P.fgDist, bgD: P.bgDist, hz: hzOf(S) };
+  const lst = [].concat(elDef('fg')[2](ctx), elDef('sub')[2](ctx), elDef('bg')[2](ctx));
+  lst.forEach((o, i) => { const g = mk('g', { 'data-oi': i }); const bw = o.a.bb[2] - o.a.bb[0], sh = (o.lay === 'sub' || o.lay === 'fg') && !(o.y > .05) ? '<ellipse cx="0" cy="0" rx="' + (bw * .3).toFixed(1) + '" ry="' + (bw * .045).toFixed(1) + '" fill="#000" opacity=".24"/>' : ''; g.innerHTML = sh + o.a.s; o.g = g; o.fid = fi++; o.hid = false; world.appendChild(g); OBJ.push(o); });
+  for (let k = 0; k < S.ground.n; k++) { const g = mk('g', {}); STR.push({ g, fid: fi++ }); world.appendChild(g); }
+  const st = skyG.querySelectorAll('stop'); st[0].setAttribute('stop-color', S.sky[0]); st[1].setAttribute('stop-color', S.sky[1]);
+  dirty = false; schedule();
+}
+function ensureFilter(it) {
+  if (!it.flt) { it.flt = mk('filter', { id: 'ds-f' + it.fid, filterUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }); it.blur = mk('feGaussianBlur', { stdDeviation: 0 }); it.flt.appendChild(it.blur); defs.appendChild(it.flt); }
+}
+function setBlur(it, sigma, rx0, ry0, rx1, ry1) {
+  if (sigma <= 0) { if (it.fOn) { it.g.removeAttribute('filter'); it.fOn = false; } return; }
+  ensureFilter(it);
+  it.blur.setAttribute('stdDeviation', sigma.toFixed(3));
+  it.flt.setAttribute('x', rx0.toFixed(1)); it.flt.setAttribute('y', ry0.toFixed(1)); it.flt.setAttribute('width', Math.max(1, rx1 - rx0).toFixed(1)); it.flt.setAttribute('height', Math.max(1, ry1 - ry0).toFixed(1));
+  if (!it.fOn) { it.g.setAttribute('filter', 'url(#ds-f' + it.fid + ')'); it.fOn = true; }
+}
+const objZ = o => o.lay === 'fg' ? -P.fgDist + (o.dz || 0) : o.lay === 'sub' ? (o.dz || 0) : o.lay === 'bg' ? P.bgDist * (o.zk || 1) + (o.dz || 0) : o.z;
+const objWorld = o => [o.x + (o.lay === 'sub' ? P.subX : 0), (o.y || 0) + (o.lay === 'sub' ? P.subY : 0), objZ(o)];
+const layerObj = lay => OBJ.find(o => o.lay === lay) || OBJ.find(o => o.lay === 'bg');
+
+/* kedalaman (sepanjang sumbu optik) titik jangkar tiap lapisan, dipakai untuk bidang fokus dan perhitungan blur lapisan */
+function layerDepth(lay, C) {
+  const Z = lay === 'fg' ? -P.fgDist : lay === 'bg' ? P.bgDist : 0, o = layerObj(lay === 'bg' ? 'bg' : lay);
+  const Y = lay === 'sub' ? P.subY + ((o && o.ah) || .8) : lay === 'fg' ? ((o && o.ah) || .5) : C.cy;
+  return Math.max(.05, toCam(C, P.subX, Y, Z)[2]);
+}
+function focusDistance(C) {
+  if (P.focus === 'pt') {
+    if (P.focusObj != null && OBJ[P.focusObj]) { const o = OBJ[P.focusObj], w = objWorld(o); return Math.max(.05, toCam(C, w[0], w[1] + (o.ah || .5), w[2])[2]); }
+    return P.focusDist;
+  }
+  return layerDepth(P.focus, C);
+}
+function afTarget(G, C) {
+  let w = null;
+  if (P.focus === 'pt') { if (P.focusObj != null && OBJ[P.focusObj]) { const o = OBJ[P.focusObj], q = objWorld(o); w = [q[0], q[1] + (o.ah || .5), q[2]]; } else if (P.focusWorld) w = P.focusWorld; }
+  else { const o = layerObj(P.focus === 'bg' ? 'bg' : P.focus); if (o) { const q = objWorld(o); w = [q[0], q[1] + (o.ah || .5), q[2]]; } }
+  if (!w) return null; const c = toCam(C, w[0], w[1], w[2]); if (c[2] < .02) return null; return scr(G, c[0], c[1], c[2]);
+}
+
+/* poligon bidang tanah (Y=0) → path piksel, dengan pemotongan bidang dekat */
+function polyD(G, C, P3, E) {
+  const cam = P3.map(p => toCam(C, p[0], 0, p[1])), out = [];
+  for (let i = 0; i < cam.length; i++) { const a = cam[i], b = cam[(i + 1) % cam.length], ai = a[2] >= E, bi = b[2] >= E; if (ai) out.push(a); if (ai !== bi) { const t = (E - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, E]); } }
+  if (out.length < 3) return null;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const d = 'M' + out.map(p => { const q = scr(G, p[0], p[1], p[2]); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join('L') + 'Z';
+  return { d, x0, y0, x1, y1 };
+}
+
+function drawGround(G, C, S, sF, items) {
+  const gd = S.ground, ctx = { bgD: P.bgDist }, n = gd.n, hz = hzOf(S), E = gd.near * .6;
+  const zEnd = gd.end ? gd.end(ctx) : INF, decals = gd._dec || (gd._dec = gd.decals(ctx)), cache = gd._decFor;
+  const ext = Math.tan(Math.min(82, G.fovH / 2 + Math.abs(P.pan) + 10) * RAD) + .3;
+  const xs = t => ext * t + Math.abs(C.cx) + 2;
+  for (let k = 0; k < n; k++) {
+    const t0 = gd.near * Math.pow(gd.far / gd.near, k / n), t1 = gd.near * Math.pow(gd.far / gd.near, (k + 1) / n), za = C.cz + t0;
+    let zb = C.cz + t1; const st = STR[k];
+    if (za >= zEnd) { if (!st.hid) { st.g.style.display = 'none'; st.hid = true; } continue; }
+    zb = Math.min(zb + (zb - za) * .1, zEnd); const tm = Math.sqrt(t0 * (zb - C.cz)), hzc = c => mixc(c, S.haze, 1 - Math.exp(-tm / S.hazeL));
+    let html = '', bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+    const add = (p, col) => { if (!p) return; html += '<path d="' + p.d + '" fill="' + col + '"/>'; if (p.x0 < bx0) bx0 = p.x0; if (p.x1 > bx1) bx1 = p.x1; if (p.y0 < by0) by0 = p.y0; if (p.y1 > by1) by1 = p.y1; };
+    gd.bands.forEach(b => {
+      const L = z => b[0] === -INF ? -xs(z - C.cz) : b[0], R = z => b[1] === INF ? xs(z - C.cz) : b[1];
+      add(polyD(G, C, [[L(za), za], [R(za), za], [R(zb), zb], [L(zb), zb]], E), hzc(b[2]));
+    });
+    decals.forEach(d => {
+      const col = hzc(d[d.length - 1]);
+      if (d[0] === 'x') { if (d[1] >= za && d[1] < zb) add(polyD(G, C, [[d[3], d[1] - d[2] / 2], [d[4], d[1] - d[2] / 2], [d[4], d[1] + d[2] / 2], [d[3], d[1] + d[2] / 2]], E), col); }
+      else if (d[0] === 'z') { const a = Math.max(d[3], za), b = Math.min(d[4], zb); if (b > a) add(polyD(G, C, [[d[1] - d[2] / 2, a], [d[1] + d[2] / 2, a], [d[1] + d[2] / 2, b], [d[1] - d[2] / 2, b]], E), col); }
+      else { const zc = d[1].reduce((s, p) => s + p[1], 0) / d[1].length; if (zc >= za && zc < zb) add(polyD(G, C, d[1].map(p => [p[0], p[1]]), E), col); }
+    });
+    st.g.innerHTML = html;
+    if (!html || bx1 < -50 || bx0 > G.W + 50 || by1 < -50 || by0 > G.H + 50) { if (!st.hid) { st.g.style.display = 'none'; st.hid = true; } continue; }
+    if (st.hid) { st.g.style.display = ''; st.hid = false; }
+    const q = toCam(C, C.cx, 0, (za + zb) / 2), cpx = q[2] > .01 ? cocPx(G, q[2], sF) : 0, sg = sigmaOf(G, cpx), m = sg * 3 + 4;
+    setBlur(st, sg, Math.max(bx0 - m, -m), Math.max(by0 - m, -m), Math.min(bx1 + m, G.W + m), Math.min(by1 + m, G.H + m));
+    items.push({ el: st.g, z: q[2] > 0 ? q[2] : 1e-3 });
+  }
+}
+
+function drawObjects(G, C, sF, items) {
+  OBJ.forEach(o => {
+    const w = objWorld(o), bb = o.a.bb, ym = (bb[1] + bb[3]) / 2;
+    const q = toCam(C, w[0], w[1] - ym * o.u, w[2]);                 /* titik tengah objek (distorsi dijangkar di sini) */
+    if (q[2] < .02) { if (!o.hid) { o.g.style.display = 'none'; o.hid = true; } return; }
+    const pc = scr(G, q[0], q[1], q[2]), sc = G.fpx / q[2] * o.u;
+    let a = 1, b = 0, d = 1;
+    const tn = Math.hypot(q[0], q[1]) / q[2];
+    if (tn > .25) { const sec = Math.sqrt(1 + tn * tn), st = Math.min(1 + (o.rd ? .75 : .22) * (sec - 1), 1.8); if (st > 1.01) { const th = Math.atan2(-q[1], q[0]), c = Math.cos(th), s = Math.sin(th); a = c * c * st + s * s; d = s * s * st + c * c; b = c * s * (st - 1); } }
+    const p = [pc[0] - sc * b * ym, pc[1] - sc * d * ym];
+    const qa = toCam(C, w[0], w[1] + (o.ah || .5), w[2]), cpx = cocPx(G, Math.max(.02, qa[2]), sF); let sg = sigmaOf(G, cpx);
+    if (o.bk) { /* cahaya titik: tampil sebagai cakram bokeh berdiameter = lingkaran kebingungan */
+      if (!o.bkEls) o.bkEls = Array.from(o.g.querySelectorAll('circle[data-r0]')); const rl = cpx / 2 / sc;
+      o.bkEls.forEach(c => { const r0 = +c.getAttribute('data-r0'), r = Math.max(r0, rl); c.setAttribute('r', r.toFixed(2)); c.setAttribute('opacity', Math.max(.14, Math.min(1, Math.pow(r0 / r, 2) * 2.4)).toFixed(3)); }); sg = 0;
+    }
+    const m = sg * 3 + 12 + (o.bk ? cpx : 0), k = Math.max(a, d);
+    const x0 = p[0] + bb[0] * sc * k, x1 = p[0] + bb[2] * sc * k, y0 = p[1] + bb[1] * sc * k, y1 = p[1] + bb[3] * sc * k;
+    if (x1 < -m || x0 > G.W + m || y1 < -m || y0 > G.H + m || sc <= 0) { if (!o.hid) { o.g.style.display = 'none'; o.hid = true; } return; }
+    if (o.hid) { o.g.style.display = ''; o.hid = false; }
+    o.g.setAttribute('transform', 'matrix(' + [a * sc, b * sc, b * sc, d * sc, p[0], p[1]].map(v => +v.toFixed(5)).join(' ') + ')');
+    if (o.op != null) o.g.setAttribute('opacity', o.op);
+    o.zc = q[2];
+    if (sg > 0) {
+      const sx0 = Math.max(x0 - m, -m), sx1 = Math.min(x1 + m, G.W + m), sy0 = Math.max(y0 - m, -m), sy1 = Math.min(y1 + m, G.H + m), dt = sc * (a * d - b * b);
+      const inv = (X, Y) => { const dx = X - p[0], dy = Y - p[1]; return [(d * dx - b * dy) / dt, (-b * dx + a * dy) / dt]; };
+      const c4 = [inv(sx0, sy0), inv(sx1, sy0), inv(sx0, sy1), inv(sx1, sy1)];
+      setBlur(o, sg / sc, Math.min.apply(null, c4.map(v => v[0])), Math.min.apply(null, c4.map(v => v[1])), Math.max.apply(null, c4.map(v => v[0])), Math.max.apply(null, c4.map(v => v[1])));
+    } else setBlur(o, 0);
+    items.push({ el: o.g, z: q[2] });
+  });
+}
+
+function frame() {
+  dirty = false; const S = SC(), G = geom(), C = camState(), sF = focusDistance(C);
+  const vb = '0 0 ' + Math.round(G.W) + ' ' + Math.round(G.H);
+  if (svg.getAttribute('viewBox') !== vb) { svg.setAttribute('viewBox', vb); ovSvg.setAttribute('viewBox', vb); }
+  fitFrame(G);
+  const vh = G.H / 2 + G.fpx * Math.tan(P.tilt * RAD);
+  skyG.setAttribute('y1', (vh - G.fpx * 1.1).toFixed(1)); skyG.setAttribute('y2', vh.toFixed(1));
+  skyRect.setAttribute('width', G.W + 4000); skyRect.setAttribute('height', G.H + 4000);
+  const items = []; drawGround(G, C, S, sF, items); drawObjects(G, C, sF, items);
+  items.sort((u, v) => v.z - u.z);
+  for (let i = 0; i < items.length; i++) if (world.children[i] !== items[i].el) world.insertBefore(items[i].el, world.children[i] || null);
+  INFO = { G, C, sF, dof: dofOf(G, sF), items };
+  drawOverlay(G, C); updateReadouts();
+}
+function schedule() { if (dirty) return; dirty = true; requestAnimationFrame(frame); }
+function fitFrame(G) {
+  const box = $('#ds-box'), fr = $('#ds-frame'), bw = Math.max(80, box.clientWidth - 16), bh = Math.max(80, box.clientHeight - 16);
+  let w = bw, h = w / G.asp; if (h > bh) { h = bh; w = h * G.asp; }
+  fr.style.width = Math.floor(w) + 'px'; fr.style.height = Math.floor(h) + 'px';
+}
+
+/* ==========================================================================
+   MODUL 6 · OVERLAY: GARIS BANTU KOMPOSISI (SVG, mengikuti ukuran & rasio bingkai)
+   ========================================================================== */
+const GUIDES = [['thirds', 'Rule of Thirds', '#7dffd6'], ['center', 'Center', '#ffffff'], ['sym', 'Symmetry', '#c4b0ff'], ['diag', 'Diagonal', '#ffd166'], ['phi', 'Golden Ratio', '#ff9f6e'],
+  ['spiral', 'Golden Spiral', '#ff8fc8'], ['lead', 'Leading Lines', '#7cc9ff'], ['tri', 'Triangle', '#b7f56f'], ['frame', 'Frame in Frame', '#ffffff'], ['grid', 'Grid', '#d0d0d0']];
+const GUIDE_INFO = {
+  thirds: 'Bagi bingkai 3×3; letakkan subjek di garis atau titik temu.', center: 'Subjek di tengah: tegas, stabil, cocok untuk simetri.', sym: 'Sumbu simetri: sisi kiri dan kanan saling mencerminkan.',
+  diag: 'Diagonal & garis tegak lurusnya mengarahkan mata melintasi bingkai.', phi: 'Rasio emas (1 : 1,618): alternatif yang lebih rapat dari sepertiga.', spiral: 'Spiral emas: mata mengalir dari area luas ke titik fokus.',
+  lead: 'Garis menuju titik hilang perspektif yang nyata di scene (bergeser saat kamera diarahkan).', tri: 'Susun elemen membentuk segitiga: stabil dan dinamis.', frame: 'Bingkai berlapis: gunakan elemen foreground sebagai bingkai.', grid: 'Grid bantu untuk meluruskan horizon dan garis vertikal.'
+};
+function spiralPts(W, H, rot) {
+  const PHI = 1.618034; let x = 0, y = 0, w = PHI, h = 1; const out = [];
+  for (let i = 0; i < 10; i++) {
+    const sd = i % 4; let s, st, ct, en;
+    if (sd === 0) { s = h; st = [x, y + s]; ct = [x + s, y + s]; en = [x + s, y]; x += s; w -= s; }
+    else if (sd === 1) { s = w; st = [x, y]; ct = [x, y + s]; en = [x + s, y + s]; y += s; h -= s; }
+    else if (sd === 2) { s = h; st = [x + w, y]; ct = [x + w - s, y]; en = [x + w - s, y + s]; w -= s; }
+    else { s = w; st = [x + s, y + h]; ct = [x + s, y + h - s]; en = [x, y + h - s]; h -= s; }
+    const a0 = Math.atan2(st[1] - ct[1], st[0] - ct[0]), a1 = Math.atan2(en[1] - ct[1], en[0] - ct[0]); let da = a1 - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+    for (let k = 0; k <= 18; k++) { const a = a0 + da * k / 18; out.push([ct[0] + Math.cos(a) * s, ct[1] + Math.sin(a) * s]); }
+  }
+  return out.map(p => { let X, Y; if (W >= H) { X = p[0] / PHI * W; Y = p[1] * H; } else { X = p[1] * W; Y = p[0] / PHI * H; } if (rot & 1) X = W - X; if (rot & 2) Y = H - Y; return X.toFixed(1) + ',' + Y.toFixed(1); }).join(' ');
+}
+function guidesSVG(G, C) {
+  const W = G.W, H = G.H, f = n => +n.toFixed(1); let out = '';
+  const wrap = (col, body, dash, dots) => '<g fill="none" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '><g stroke="rgba(0,0,0,.4)" stroke-width="2.6"><path d="' + body + '"/></g><g stroke="' + col + '" stroke-opacity=".9" stroke-width="1.15"><path d="' + body + '"/></g></g>' +
+    (dots ? dots.map(p => '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="4.2" fill="' + col + '" stroke="rgba(0,0,0,.45)" stroke-width="1"/>').join('') : '');
+  GUIDES.forEach(g => {
+    if (!P.guides[g[0]]) return; const id = g[0], col = g[2]; let b = '', dash = '', dots = null;
+    if (id === 'thirds') { b = 'M' + f(W / 3) + ',0V' + H + 'M' + f(2 * W / 3) + ',0V' + H + 'M0,' + f(H / 3) + 'H' + W + 'M0,' + f(2 * H / 3) + 'H' + W; dots = [[W / 3, H / 3], [2 * W / 3, H / 3], [W / 3, 2 * H / 3], [2 * W / 3, 2 * H / 3]]; }
+    else if (id === 'center') { const r = Math.min(W, H) * .07; b = 'M' + f(W / 2) + ',0V' + H + 'M0,' + f(H / 2) + 'H' + W + 'M' + f(W / 2 - r) + ',' + f(H / 2) + 'a' + f(r) + ',' + f(r) + ' 0 1 0 ' + f(2 * r) + ',0a' + f(r) + ',' + f(r) + ' 0 1 0 ' + f(-2 * r) + ',0'; }
+    else if (id === 'sym') { dash = '9 7'; b = 'M' + f(W / 2) + ',0V' + H; for (let i = 1; i < 10; i++) b += 'M' + f(W / 2 - 7) + ',' + f(H * i / 10) + 'h14'; b += 'M' + f(W / 2) + ',' + f(H / 2) + 'm-120,0h240'; }
+    else if (id === 'diag') { const k = W * W + H * H, t1 = W * W / k, t2 = H * H / k; b = 'M0,0L' + W + ',' + H + 'M' + W + ',0L0,' + H + 'M' + W + ',0L' + f(t1 * W) + ',' + f(t1 * H) + 'M0,' + H + 'L' + f(t2 * W) + ',' + f(t2 * H) + 'M0,0L' + f(W - t1 * W) + ',' + f(t1 * H) + 'M' + W + ',' + H + 'L' + f(W - t2 * W) + ',' + f(t2 * H); }
+    else if (id === 'phi') { const a = .382, c = .618; b = 'M' + f(W * a) + ',0V' + H + 'M' + f(W * c) + ',0V' + H + 'M0,' + f(H * a) + 'H' + W + 'M0,' + f(H * c) + 'H' + W; dots = [[W * a, H * a], [W * c, H * a], [W * a, H * c], [W * c, H * c]]; }
+    else if (id === 'spiral') { b = 'M' + spiralPts(W, H, P.spiralRot).replace(/ /g, 'L'); }
+    else if (id === 'lead') {
+      const vu = W / 2 - G.fpx * C.st / (C.ct * C.cp), vv = H / 2 + G.fpx * C.sp / C.cp, E = [[0, H * .62], [0, H], [W * .2, H], [W * .4, H], [W * .6, H], [W * .8, H], [W, H], [W, H * .62]];
+      b = E.map(p => 'M' + f(p[0]) + ',' + f(p[1]) + 'L' + f(vu) + ',' + f(vv)).join('');
+      if (vu > 0 && vu < W && vv > 0 && vv < H) dots = [[vu, vv]];
+    }
+    else if (id === 'tri') { const A_ = [W / 2, H * .12], B_ = [W * .14, H * .88], C_ = [W * .86, H * .88]; b = 'M' + A_ + 'L' + B_ + 'L' + C_ + 'Z'; dots = [A_, B_, C_]; }
+    else if (id === 'frame') { dash = '10 6'; [.08, .2].forEach(m => b += 'M' + f(W * m) + ',' + f(H * m) + 'H' + f(W * (1 - m)) + 'V' + f(H * (1 - m)) + 'H' + f(W * m) + 'Z'); }
+    else if (id === 'grid') { const cell = Math.min(W, H) / 6; for (let x = W / 2 % cell; x < W; x += cell) b += 'M' + f(x) + ',0V' + H; for (let y = H / 2 % cell; y < H; y += cell) b += 'M0,' + f(y) + 'H' + W; }
+    out += wrap(col, b, dash, dots);
+  });
+  return out;
+}
+function afSVG(G, C) {
+  const t = afTarget(G, C); if (!t) return ''; const s = Math.max(22, G.W * .028), x = t[0], y = t[1], q = s * .45;
+  const body = 'M' + (x - s) + ',' + (y - s + q) + 'V' + (y - s) + 'H' + (x - s + q) + 'M' + (x + s - q) + ',' + (y - s) + 'H' + (x + s) + 'V' + (y - s + q) + 'M' + (x + s) + ',' + (y + s - q) + 'V' + (y + s) + 'H' + (x + s - q) + 'M' + (x - s + q) + ',' + (y + s) + 'H' + (x - s) + 'V' + (y + s - q);
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="' + body + '" stroke="rgba(0,0,0,.5)" stroke-width="4.2"/><path d="' + body + '" stroke="#00e5a3" stroke-width="2.2"/></g><circle cx="' + x + '" cy="' + y + '" r="2.2" fill="#00e5a3"/>';
+}
+function drawOverlay(G, C) {
+  ovSvg.innerHTML = '<g class="ds-gd">' + guidesSVG(G, C) + '</g>' + afSVG(G, C);
+}
+
+/* ==========================================================================
+   MODUL 7 · READOUT, DENAH, CATATAN OTOMATIS
+   ========================================================================== */
+const FOCUS_LABEL = { fg: 'Foreground', sub: 'Subjek', bg: 'Background', pt: 'Titik pilihan' };
+function layerBlur(lay, G, C, sF) { const z = layerDepth(lay, C); return z < .06 ? -1 : cocPx(G, z, sF); }
+const blurWord = c => c < 0 ? 'di luar bingkai' : c < 1.1 ? 'tajam' : c < 5 ? 'agak blur' : c < 16 ? 'blur' : 'blur kuat';
+function subjectPct(G) { const o = OBJ.find(q => q.lay === 'sub'); if (!o || !o.zc) return 0; return (o.a.bb[3] - o.a.bb[1]) * o.u * G.fpx / o.zc / G.H * 100; }
+let lastNote = '', lastDenah = '';
+function updateReadouts() {
+  const { G, C, sF, dof } = INFO, far = isFinite(dof.far);
+  $('#ds-hud-tl').innerHTML = '<b>' + Math.round(P.f) + ' mm</b> · f/' + P.N + ' · ' + fmtDist(P.D);
+  $('#ds-hud-tr').textContent = RATIOS[P.ratio][0] + (P.vert ? ' vertikal' : '') + ' · ' + fx(G.fovH, 0) + '° × ' + fx(G.fovV, 0) + '°';
+  $('#ds-hud-bl').innerHTML = 'Fokus: <b>' + FOCUS_LABEL[P.focus] + '</b> ' + fmtDist(sF);
+  $('#ds-hud-br').textContent = 'DoF ' + (far ? fmtDist(dof.far - dof.near) : '∞');
+  $('#ds-stats').innerHTML = [['Fokus dekat', fmtDist(dof.near)], ['Fokus jauh', far ? fmtDist(dof.far) : '∞'], ['Total DoF', far ? fmtDist(dof.far - dof.near) : '∞'], ['Hyperfocal', fmtDist(dof.H)]].map(s => '<div class="ds-stat"><span>' + s[0] + '</span><b>' + s[1] + '</b></div>').join('');
+  const lensI = $('#ds-lensinfo'); if (lensI) lensI.innerHTML = '<b>' + lensClass(P.f) + '</b> · setara <b>' + Math.round(P.f * G.crop) + ' mm</b> pada full frame · sudut pandang <b>' + fx(G.fovH, 1) + '° × ' + fx(G.fovV, 1) + '°</b> · subjek mengisi <b>' + Math.round(subjectPct(G)) + '%</b> tinggi bingkai.';
+  const apI = $('#ds-apinfo'); if (apI) apI.innerHTML = 'Bidang tajam <b>' + fmtDist(dof.near) + ' – ' + (far ? fmtDist(dof.far) : '∞') + '</b>. Foreground: <b>' + blurWord(layerBlur('fg', G, C, sF)) + '</b> · Subjek: <b>' + blurWord(layerBlur('sub', G, C, sF)) + '</b> · Background: <b>' + blurWord(layerBlur('bg', G, C, sF)) + '</b>.';
+  const fI = $('#ds-focusinfo'); if (fI) fI.innerHTML = 'Jarak fokus <b>' + fmtDist(sF) + '</b> (' + FOCUS_LABEL[P.focus].toLowerCase() + '). Elemen di luar ' + fmtDist(dof.near) + ' – ' + (far ? fmtDist(dof.far) : '∞') + ' akan tampak blur.';
+  const nt = P.note ? '<span class="t">' + P.note[0] + '</span>' + P.note[1] : autoNote(G, C, sF, dof);
+  if (nt !== lastNote) { $('#ds-note').innerHTML = nt; lastNote = nt; }
+  const dh = denahSVG(G, sF, dof); if (dh !== lastDenah) { $('#ds-denah').innerHTML = dh; lastDenah = dh; }
+}
+function autoNote(G, C, sF, dof) {
+  const k = (P.D + P.bgDist) / P.D, far = isFinite(dof.far);
+  return '<span class="t">Apa yang terjadi sekarang?</span>' +
+    '<p><b>Perspektif.</b> Kamera ' + fmtDist(P.D) + ' dari subjek dan ' + fmtDist(P.D + P.bgDist) + ' dari background (' + fx(k, 1) + '×). ' + (k < 1.6 ? 'Rasio jarak kecil: lapisan terasa menempel dan background tampak besar (kompresi).' : k > 4 ? 'Rasio jarak besar: lapisan terasa berjauhan dan background tampak kecil.' : 'Hubungan ukuran antar lapisan terasa wajar.') + ' Ini ditentukan oleh posisi kamera, bukan focal length.</p>' +
+    '<p><b>Bingkai.</b> ' + Math.round(P.f) + ' mm memotong sudut pandang ' + fx(G.fovH, 0) + '° × ' + fx(G.fovV, 0) + '°; subjek mengisi ' + Math.round(subjectPct(G)) + '% tinggi bingkai.</p>' +
+    '<p><b>Ketajaman.</b> f/' + P.N + ' difokuskan ke ' + FOCUS_LABEL[P.focus].toLowerCase() + ': bidang tajam ' + fmtDist(dof.near) + ' – ' + (far ? fmtDist(dof.far) : '∞') + '. Foreground ' + blurWord(layerBlur('fg', G, C, sF)) + ', background ' + blurWord(layerBlur('bg', G, C, sF)) + '.</p>';
+}
+function denahSVG(G, sF, dof) {
+  const W = 600, H = 132, x0 = 34, xr = W - 12, cy = 62, zf = P.D - P.fgDist, zs = P.D, zb = P.D + P.bgDist, zmax = Math.max(zb * 1.1, P.D * 1.4), k = (xr - x0) / zmax, X = z => (x0 + z * k).toFixed(1);
+  const hh = Math.min(300, Math.tan(G.fovH / 2 * RAD) * zmax * k);
+  let s = '<path d="M' + x0 + ',' + cy + 'L' + xr + ',' + (cy - hh) + 'L' + xr + ',' + (cy + hh) + 'Z" fill="#1f143d" fill-opacity=".07"/>';
+  const n = Math.max(0, dof.near), f = Math.min(dof.far, zmax);
+  s += '<rect x="' + X(n) + '" y="14" width="' + Math.max(2, (f - n) * k).toFixed(1) + '" height="' + (H - 44) + '" fill="#00e5a3" fill-opacity=".28" stroke="#00b894" stroke-opacity=".6"/>';
+  s += '<line x1="' + X(sF) + '" y1="10" x2="' + X(sF) + '" y2="' + (H - 26) + '" stroke="#ff5d8f" stroke-width="2" stroke-dasharray="5 3"/>';
+  [[zf, 'FG', '#ff7a45'], [zs, 'Subjek', '#006c4b'], [zb, 'BG', '#6b4a8a']].forEach(m => { if (m[0] <= 0 || m[0] > zmax * 1.02) return; s += '<circle cx="' + X(m[0]) + '" cy="' + cy + '" r="6" fill="' + m[2] + '" stroke="#fff" stroke-width="1.5"/><text x="' + X(m[0]) + '" y="' + (cy - 12) + '" font-size="10.5" font-weight="700" fill="#1f143d" text-anchor="middle">' + m[1] + '</text><text x="' + X(m[0]) + '" y="' + (cy + 22) + '" font-size="10" fill="#3b4a42" text-anchor="middle">' + fmtDist(m[0]) + '</text>'; });
+  s += '<rect x="' + (x0 - 22) + '" y="' + (cy - 8) + '" width="16" height="16" rx="3" fill="#1f143d"/><path d="M' + (x0 - 6) + ',' + (cy - 4) + 'L' + (x0 + 3) + ',' + (cy - 10) + 'V' + (cy + 10) + 'L' + (x0 - 6) + ',' + (cy + 4) + 'Z" fill="#1f143d"/>';
+  s += '<line x1="' + x0 + '" y1="' + (H - 18) + '" x2="' + xr + '" y2="' + (H - 18) + '" stroke="#bacbbf"/><text x="' + x0 + '" y="' + (H - 4) + '" font-size="10" fill="#6b7b71">kamera</text><text x="' + xr + '" y="' + (H - 4) + '" font-size="10" fill="#6b7b71" text-anchor="end">jarak dari kamera →</text>';
+  s += '<text x="' + (xr - 4) + '" y="24" font-size="10" font-weight="700" fill="#006c4b" text-anchor="end">area tajam (DoF)</text><text x="' + (X(sF) * 1 + 4) + '" y="24" font-size="10" font-weight="700" fill="#d6336c">fokus</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Denah tampak atas: posisi kamera, lapisan scene, dan area tajam">' + s + '</svg>';
+}
+
+/* ==========================================================================
+   MODUL 8 · KONTROL (slider, tombol, grup) & EKSPERIMEN
+   ========================================================================== */
+const RG = {
+  f: { log: 1, lo: () => F_MIN, hi: () => F_MAX, get: () => P.f, set: v => setF(v), fmt: v => Math.round(v) + ' mm' },
+  N: { idx: 1, lo: () => 0, hi: () => FSTOPS.length - 1, get: () => Math.max(0, FSTOPS.indexOf(P.N)), set: i => { P.N = FSTOPS[Math.round(i)]; }, fmt: () => 'f/' + P.N },
+  D: { log: 1, lo: () => SC().rg.D[0], hi: () => SC().rg.D[1], get: () => P.D, set: v => { P.D = v; }, fmt: fmtDist },
+  camX: { lo: () => SC().rg.camX[0], hi: () => SC().rg.camX[1], get: () => P.camX, set: v => { P.camX = v; }, fmt: v => Math.abs(v) < .0005 ? 'tengah' : fmtDist(Math.abs(v)) + (v < 0 ? ' ke kiri' : ' ke kanan') },
+  camY: { lo: () => SC().rg.camY[0], hi: () => SC().rg.camY[1], get: () => P.camY, set: v => { P.camY = v; }, fmt: v => fmtDist(v) + ' dari tanah' },
+  pan: { lo: () => -30, hi: () => 30, get: () => P.pan, set: v => { P.pan = v; }, fmt: v => (Math.abs(v) < .05 ? 'lurus' : fx(Math.abs(v), 1) + '° ' + (v < 0 ? 'kiri' : 'kanan')) },
+  tilt: { lo: () => -30, hi: () => 30, get: () => P.tilt, set: v => { P.tilt = v; }, fmt: v => (Math.abs(v) < .05 ? 'datar' : fx(Math.abs(v), 1) + '° ' + (v < 0 ? 'menunduk' : 'mendongak')) },
+  subX: { lo: () => SC().rg.subX[0], hi: () => SC().rg.subX[1], get: () => P.subX, set: v => { P.subX = v; }, fmt: v => Math.abs(v) < .0005 ? 'tengah' : fmtDist(Math.abs(v)) + (v < 0 ? ' ke kiri' : ' ke kanan') },
+  subY: { lo: () => SC().rg.subY[0], hi: () => SC().rg.subY[1], get: () => P.subY, set: v => { P.subY = v; }, fmt: v => Math.abs(v) < .0005 ? 'di tanah' : fmtDist(Math.abs(v)) + (v < 0 ? ' ke bawah' : ' ke atas') },
+  fgDist: { log: 1, lo: () => SC().rg.fg[0], hi: () => SC().rg.fg[1], get: () => P.fgDist, set: v => { P.fgDist = v; }, fmt: v => fmtDist(v) + ' di depan subjek' },
+  bgDist: { log: 1, lo: () => SC().rg.bg[0], hi: () => SC().rg.bg[1], get: () => P.bgDist, set: v => { P.bgDist = v; }, fmt: v => fmtDist(v) + ' di belakang subjek' }
+};
+const toSlider = k => { const R = RG[k], v = R.get(); if (R.idx) return v; const lo = R.lo(), hi = R.hi(); return Math.round(1000 * (R.log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo))); };
+const fromSlider = (k, s) => { const R = RG[k]; if (R.idx) return +s; const lo = R.lo(), hi = R.hi(), t = clamp(+s / 1000, 0, 1); return R.log ? lo * Math.pow(hi / lo, t) : lo + (hi - lo) * t; };
+function setF(v) { v = clamp(v, F_MIN, F_MAX); if (P.keep) P.D = clamp(P.D * v / P.f, SC().rg.D[0], SC().rg.D[1]); P.f = v; }
+const rangeHTML = (k, label, ticks) => '<div><div class="ds-lab"><span>' + label + '</span><b data-v="' + k + '"></b></div><input class="ds-range" type="range" data-r="' + k + '" min="0" max="' + (RG[k].idx ? FSTOPS.length - 1 : 1000) + '" step="1" aria-label="' + label + '">' + (ticks ? '<div class="ds-ticks">' + ticks.map(t => '<span>' + t + '</span>').join('') + '</div>' : '') + '</div>';
+const chip = (act, label, cls, extra) => '<button type="button" class="ds-chip ' + (cls || '') + '" data-act="' + act + '"' + (extra || '') + '>' + label + '</button>';
+const grp = (id, icon, title, body, open) => '<details class="ds-grp" id="ds-g-' + id + '"' + (open ? ' open' : '') + '><summary><span class="l"><span class="material-symbols-outlined" aria-hidden="true">' + icon + '</span>' + title + '</span><span class="material-symbols-outlined ds-chev" aria-hidden="true">expand_more</span></summary><div class="ds-body">' + body + '</div></details>';
+
+function buildControls() {
+  const ratioChips = RATIOS.map((r, i) => chip('ratio:' + i, r[0])).join('');
+  const guideChips = GUIDES.map(g => chip('guide:' + g[0], '<span class="ds-dot" style="background:' + g[2] + '"></span>' + g[1])).join('');
+  $('#ds-controls').innerHTML =
+    '<div class="space-y-2"><span class="ds-fieldlab" style="margin:0">Eksperimen cepat</span><div class="ds-row" id="ds-exps">' + EXPS.map((e, i) => chip('exp:' + i, e[0])).join('') + '</div></div>' +
+    '<div class="ds-note" id="ds-note" aria-live="polite"></div>' +
+    '<div class="ds-denah"><span class="ds-fieldlab" style="margin:0 0 .2rem">Denah tampak atas</span><div id="ds-denah"></div></div>' +
+    grp('lensa', 'filter_center_focus', 'Lensa &amp; focal length',
+      rangeHTML('f', 'Focal length', ['9', '14', '24', '50', '135', '400', '2000']) +
+      '<div class="ds-inl"><span>Ketik nilai</span><input class="ds-num" type="number" data-n="f" min="' + F_MIN + '" max="' + F_MAX + '" step="1" aria-label="Focal length dalam milimeter"><span>mm</span></div>' +
+      '<div class="ds-row">' + FPRESETS.map(v => chip('fpre:' + v, v + '')).join('') + '</div>' +
+      '<div class="ds-note" id="ds-lensinfo"></div>' +
+      '<label class="ds-check"><input type="checkbox" data-chk="keep"><span><b>Pertahankan ukuran subjek.</b> Saat focal length berubah, kamera otomatis maju atau mundur, sehingga perspektif ikut berubah. Matikan untuk melihat efek zoom murni dari posisi yang sama.</span></label>', true) +
+    grp('aperture', 'camera', 'Aperture &amp; depth of field',
+      rangeHTML('N', 'Aperture (hanya untuk blur &amp; kedalaman bidang)', ['f/1.2', 'f/2.8', 'f/5.6', 'f/11', 'f/22']) +
+      '<div class="ds-row">' + NPRESETS.map(v => chip('npre:' + v, 'f/' + v)).join('') + '</div>' +
+      '<div class="ds-note" id="ds-apinfo"></div>', true) +
+    grp('posisi', 'open_with', 'Jarak &amp; posisi kamera / subjek',
+      rangeHTML('D', 'Jarak kamera ke subjek') + '<div class="ds-inl"><span>Ketik nilai</span><input class="ds-num" type="number" data-n="D" step="0.05" min="0" aria-label="Jarak kamera ke subjek"><span id="ds-dunit">m</span></div>' +
+      rangeHTML('camX', 'Kamera: geser kiri / kanan') + rangeHTML('camY', 'Kamera: tinggi (atas / bawah)') +
+      rangeHTML('pan', 'Arah bidik: menoleh kiri / kanan') + rangeHTML('tilt', 'Arah bidik: mendongak / menunduk') +
+      '<div class="ds-row">' + chip('aim', 'Bidik ke subjek') + chip('level', 'Luruskan arah bidik') + '</div>' +
+      rangeHTML('subX', 'Subjek: geser kiri / kanan') + rangeHTML('subY', 'Subjek: naik / turun') +
+      '<p class="ds-sub">Menggeser kamera tanpa memutar arah bidik menghasilkan paralaks: lapisan dekat bergeser lebih jauh daripada lapisan jauh. Memutar arah bidik hanya mengubah bingkai.</p>', true) +
+    grp('fokus', 'center_focus_strong', 'Titik fokus',
+      '<div class="ds-row">' + [['fg', 'Foreground'], ['sub', 'Subjek'], ['bg', 'Background'], ['pt', 'Titik pilihan']].map(f => chip('focus:' + f[0], f[1])).join('') + '</div>' +
+      '<div class="ds-note" id="ds-focusinfo"></div><p class="ds-sub">Atau klik langsung bagian gambar yang ingin dijadikan titik fokus.</p>', true) +
+    grp('garis', 'grid_on', 'Garis bantu komposisi',
+      '<div class="ds-row">' + guideChips + '</div><div class="ds-row">' + chip('guides-off', 'Matikan semua') + chip('spiral', 'Putar spiral', '', ' id="ds-spiralbtn"') + '</div><div class="ds-note" id="ds-guideinfo"></div>', false) +
+    grp('format', 'crop', 'Rasio gambar &amp; sensor',
+      '<div><span class="ds-fieldlab">Rasio gambar</span><div class="ds-row">' + ratioChips + '</div></div>' +
+      '<div><span class="ds-fieldlab">Orientasi</span><div class="ds-row">' + chip('orient:h', 'Horizontal') + chip('orient:v', 'Vertikal') + '</div></div>' +
+      '<label><span class="ds-fieldlab">Ukuran sensor</span><select class="ds-sel" data-sel="sensor">' + SENSORS.map((s, i) => '<option value="' + i + '">' + s[0] + '</option>').join('') + '</select></label>' +
+      '<label class="ds-check"><input type="checkbox" data-chk="distort"><span>Distorsi barrel lensa lebar (terkontrol, hanya terasa di bawah ±28 mm)</span></label>', false) +
+    grp('elemen', 'layers', 'Elemen scene (foreground · subjek · background)',
+      '<label><span class="ds-fieldlab">Foreground</span><select class="ds-sel" data-sel="el:fg"></select></label><label><span class="ds-fieldlab">Subjek utama</span><select class="ds-sel" data-sel="el:sub"></select></label><label><span class="ds-fieldlab">Background</span><select class="ds-sel" data-sel="el:bg"></select></label>' +
+      rangeHTML('fgDist', 'Jarak foreground dari subjek') + rangeHTML('bgDist', 'Jarak background dari subjek') +
+      '<p class="ds-sub">Ubah jarak antar lapisan untuk melihat bagaimana blur dan kompresi perspektif bergantung pada seberapa jauh lapisan itu dari bidang fokus.</p>', false);
+  $('#ds-scen').innerHTML = SCN_ORDER.map(id => '<button type="button" class="ds-chip lg" data-act="scene:' + id + '"><span class="material-symbols-outlined" aria-hidden="true">' + SCN[id].icon + '</span>' + SCN[id].name + '</button>').join('');
+}
+function fillElementSelects() {
+  ['fg', 'sub', 'bg'].forEach(l => { const s = $('[data-sel="el:' + l + '"]'); s.innerHTML = SC().els[l].map(e => '<option value="' + e[0] + '">' + e[1] + '</option>').join(''); s.value = P.el[l]; });
+}
+function isOn(a) {
+  const [k, v] = a.split(':');
+  switch (k) {
+    case 'scene': return P.scene === v; case 'ratio': return P.ratio === +v; case 'orient': return v === 'v' ? P.vert : !P.vert;
+    case 'guide': return !!P.guides[v]; case 'fpre': return Math.round(P.f) === +v; case 'npre': return P.N === +v; case 'focus': return P.focus === v;
+  }
+}
+function syncUI() {
+  $$('[data-r]').forEach(el => { const k = el.dataset.r; el.value = toSlider(k); const mx = +el.max; el.style.setProperty('--p', (100 * el.value / mx) + '%'); const b = $('[data-v="' + k + '"]'); if (b) b.textContent = RG[k].fmt(RG[k].get()); });
+  $$('[data-act]').forEach(b => { const o = isOn(b.dataset.act); if (o !== undefined) { b.classList.toggle('is-on', o); b.setAttribute('aria-pressed', o); } });
+  const fi = $('[data-n="f"]'); if (fi && document.activeElement !== fi) fi.value = Math.round(P.f);
+  const cm = SC().dUnit === 'cm', di = $('[data-n="D"]'); if (di) { $('#ds-dunit').textContent = cm ? 'cm' : 'm'; di.step = cm ? 1 : .05; if (document.activeElement !== di) di.value = cm ? Math.round(P.D * 100) : +P.D.toFixed(2); }
+  $('[data-chk="keep"]').checked = P.keep; $('[data-chk="distort"]').checked = P.distort; $('[data-sel="sensor"]').value = P.sensor;
+  const on = GUIDES.filter(g => P.guides[g[0]]); $('#ds-guideinfo').innerHTML = on.length ? on.map(g => '<b>' + g[1] + ':</b> ' + GUIDE_INFO[g[0]]).join('<br>') : 'Pilih satu atau beberapa garis bantu. Semuanya bisa ditumpuk dan dihitung ulang mengikuti rasio bingkai.';
+  $('#ds-spiralbtn').style.display = P.guides.spiral ? '' : 'none';
+  ['fg', 'sub', 'bg'].forEach(l => { const s = $('[data-sel="el:' + l + '"]'); if (s) s.value = P.el[l]; });
+}
+
+const framingD = f => clamp(SC().def.D * f / SC().def.f, SC().rg.D[0], SC().rg.D[1]);
+function resetCam() { const d = SC().def; Object.assign(P, { f: d.f, N: d.N, D: d.D, camX: d.camX, camY: d.camY, pan: d.pan, tilt: d.tilt, subX: d.subX, subY: d.subY, fgDist: d.fgDist, bgDist: d.bgDist, focus: 'sub', focusObj: null, focusWorld: null }); }
+const EXPS = [
+  ['Ultra-wide dekat', () => { resetCam(); P.f = 14; P.D = framingD(14); }, 'Ultra-wide + kamera dekat', 'Ukuran subjek dipertahankan, tetapi kamera maju sangat dekat. Subjek tampak besar dibanding background, garis menuju titik hilang dengan cepat, dan sudut pandang sangat luas. Karakter “wide” ini datang dari jarak kamera yang dekat; lensanya hanya memungkinkan bingkai tetap memuat semuanya.'],
+  ['Tele jauh', () => { resetCam(); P.f = 200; P.D = framingD(200); }, 'Telefoto + kamera jauh', 'Subjek kira-kira sama besar, tetapi kamera mundur jauh. Background tampak lebih besar dan jarak antar lapisan terasa rapat: itulah kompresi perspektif. Yang berubah adalah posisi kamera; focal length hanya mempersempit bingkai.'],
+  ['Zoom di tempat', () => { resetCam(); P.f = 200; }, 'Zoom tanpa pindah', 'Kamera tidak bergerak, hanya focal length yang naik. Hubungan ukuran antar lapisan sama persis seperti semula; bingkai sekadar memotong bagian tengah scene. Bandingkan dengan “Tele jauh”: ukuran subjek sama-sama besar, tetapi perspektifnya berbeda.'],
+  ['Bokeh', () => { resetCam(); P.f = 85; P.D = framingD(85); P.N = 1.4; }, 'Aperture besar (f/1.4, 85 mm)', 'Subjek tetap tajam sementara foreground dan background menjadi blur lembut. Bidang tajam hanya beberapa sentimeter, sehingga fokus harus tepat. Blur membesar seiring jarak lapisan dari bidang fokus.'],
+  ['Tajam menyeluruh', () => { resetCam(); P.N = 16; }, 'Aperture kecil (f/16)', 'Dengan posisi dan fokus yang sama, bidang tajam melebar sehingga foreground dan background jauh lebih tajam. Harga yang dibayar: pada foto sungguhan, cahaya yang masuk berkurang (diatur di bagian eksposur).'],
+  ['Fokus foreground', () => { resetCam(); P.N = 2; P.focus = 'fg'; }, 'Pindah fokus ke foreground', 'Bidang fokus pindah ke lapisan depan. Foreground menjadi tajam, subjek dan background ikut blur sesuai jaraknya dari bidang fokus yang baru.'],
+  ['Fokus background', () => { resetCam(); P.N = 2; P.focus = 'bg'; }, 'Pindah fokus ke background', 'Sekarang lapisan paling belakang yang tajam, sedangkan subjek dan foreground menjadi blur. Titik fokus menentukan apa yang menjadi pusat perhatian, bukan hanya apa yang paling dekat.'],
+  ['Geser kamera', () => { resetCam(); const s = SC().rg.camX[1]; P.camX = s * .45; P.subX = -s * .1; }, 'Paralaks: kamera bergeser', 'Kamera digeser ke kanan tanpa diputar. Lapisan dekat bergeser lebih jauh di bingkai daripada lapisan jauh, sehingga hubungan antar lapisan berubah. Ini berbeda dari sekadar menggeser seluruh gambar.']
+];
+function aimAtSubject() {
+  const o = OBJ.find(q => q.lay === 'sub'), ah = o ? (o.ah || .8) : .8, rx = P.subX - P.camX, ry = P.subY + ah - P.camY, rz = P.D;
+  P.pan = clamp(Math.atan2(rx, rz) / RAD, -30, 30); P.tilt = clamp(Math.atan2(ry, Math.hypot(rx, rz)) / RAD, -30, 30);
+}
+function applyScene(id) {
+  P.scene = id; const d = SC().def; resetCam(); P.el = Object.assign({}, d.el); P.note = null;
+  const g = SC().ground; delete g._dec; fillElementSelects(); buildScene(); syncUI();
+}
+function touch() { P.note = null; syncUI(); schedule(); }
+
+function bind() {
+  root.addEventListener('input', e => {
+    const el = e.target; if (!el.dataset || !el.dataset.r) return;
+    RG[el.dataset.r].set(fromSlider(el.dataset.r, el.value)); touch();
+  });
+  root.addEventListener('change', e => {
+    const el = e.target, d = el.dataset; if (!d) return;
+    if (d.r === 'fgDist' || d.r === 'bgDist') { buildScene(); }
+    else if (d.n === 'f') { setF(+el.value || P.f); touch(); }
+    else if (d.n === 'D') { const v = (+el.value || 0) / (SC().dUnit === 'cm' ? 100 : 1); if (v > 0) { P.D = clamp(v, SC().rg.D[0], SC().rg.D[1]); } touch(); }
+    else if (d.chk === 'keep') { P.keep = el.checked; touch(); }
+    else if (d.chk === 'distort') { P.distort = el.checked; touch(); }
+    else if (d.sel === 'sensor') { P.sensor = +el.value; touch(); }
+    else if (d.sel && d.sel.indexOf('el:') === 0) { P.el[d.sel.slice(3)] = el.value; buildScene(); touch(); }
+  });
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const [k, v] = b.dataset.act.split(':');
+    switch (k) {
+      case 'scene': applyScene(v); return;
+      case 'ratio': P.ratio = +v; break;
+      case 'orient': P.vert = v === 'v'; break;
+      case 'guide': if (P.guides[v]) delete P.guides[v]; else P.guides[v] = true; break;
+      case 'guides-off': P.guides = {}; break;
+      case 'spiral': P.guides.spiral = true; P.spiralRot = (P.spiralRot + 1) % 4; break;
+      case 'fpre': setF(+v); break;
+      case 'npre': P.N = +v; break;
+      case 'focus': P.focus = v; P.focusObj = null; P.focusWorld = null; break;
+      case 'aim': aimAtSubject(); break;
+      case 'level': P.pan = 0; P.tilt = 0; break;
+      case 'exp': { const x = EXPS[+v]; x[1](); buildScene(); syncUI(); P.note = [x[2], '<p>' + x[3] + '</p>']; schedule(); return; }
+    }
+    touch();
+  });
+  $('#ds-frame').addEventListener('click', e => {
+    if (!INFO) return; const fr = $('#ds-frame'), r = fr.getBoundingClientRect(), G = INFO.G, C = INFO.C, u = (e.clientX - r.left) / r.width * G.W, v = (e.clientY - r.top) / r.height * G.H;
+    const gEl = e.target.closest && e.target.closest('[data-oi]');
+    if (gEl) { P.focus = 'pt'; P.focusObj = +gEl.dataset.oi; P.focusWorld = null; }
+    else {
+      const dx = (u - G.W / 2) / G.fpx, dy = -(v - G.H / 2) / G.fpx, wy = dy * C.cp + C.sp, z1 = -dy * C.sp + C.cp, wx = dx * C.ct + z1 * C.st, wz = -dx * C.st + z1 * C.ct;
+      P.focus = 'pt'; P.focusObj = null;
+      if (wy < -1e-4) { const t = -C.cy / wy; if (t > 0 && t < 6000) { P.focusDist = t; P.focusWorld = [C.cx + wx * t, 0, C.cz + wz * t]; } else { P.focusDist = 1e5; P.focusWorld = null; } }
+      else { P.focusDist = 1e5; P.focusWorld = null; }
+    }
+    touch();
+  });
+  $('#ds-reset').addEventListener('click', () => { P.guides = { thirds: true }; P.keep = false; applyScene(P.scene); });
+  $('#ds-pin').addEventListener('click', () => { const on = root.classList.toggle('ds-unpin'); const b = $('#ds-pin'); b.setAttribute('aria-pressed', String(!on)); b.lastElementChild.textContent = on ? 'Preview bebas' : 'Preview menempel'; });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (INFO) fitFrame(INFO.G); }).observe($('#ds-box')); else window.addEventListener('resize', () => schedule());
+}
+
+/* ==========================================================================
+   MODUL 9 · INISIALISASI
+   ========================================================================== */
+svg = $('#ds-svg'); ovSvg = $('#ds-ov');
+svg.innerHTML = '<defs id="ds-defs"><linearGradient id="ds-skyg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="800"><stop offset="0" stop-color="#5fb0e8"/><stop offset="1" stop-color="#dff1fb"/></linearGradient></defs><rect id="ds-sky" x="-2000" y="-2000" width="5200" height="4800" fill="url(#ds-skyg)"/><g id="ds-world"></g>';
+defs = $('#ds-defs'); world = $('#ds-world'); skyRect = $('#ds-sky'); skyG = $('#ds-skyg');
+buildControls(); bind(); applyScene('urban');
+
+})();
+</script>

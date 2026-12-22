@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="bawaan" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="shell-type" content="web_standard">
+<meta name="color-scheme" content="light dark">
+<title>Exposure Triangle (Segitiga Eksposur)</title>
+<script>
+/* TEMA (dipakai bersama semua halaman): kunci muff-palette & muff-mode */
+(function(){var d=document.documentElement,p,m;try{p=localStorage.getItem('muff-palette');m=localStorage.getItem('muff-mode')}catch(e){}
+if(['bawaan','referensi','monokrom','hutan'].indexOf(p)<0)p='bawaan';if(['light','dark'].indexOf(m)<0)m='system';
+d.setAttribute('data-palette',p);d.setAttribute('data-theme',m==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m)})();
+</script>
+<style>
+:root,:root[data-palette=bawaan][data-theme=light]{--bg:#fff;--a:#fff;--b:#f8f1ff;--fg:#1f143d;--f2:#3b4a42;--ln:rgba(107,123,113,.3);--ac:#00b894;--at:#006c4b;--ha:#00e5a3;--hon:#1f143d;--hb:rgba(31,20,61,.8);--hr:31,20,61;--hr2:53,32,100;--cb:#1f143d;--fb:#1f143d;--th:#f3eaff}
+:root[data-palette=bawaan][data-theme=dark]{--bg:#120a24;--a:#150c2a;--b:#1a1033;--fg:#f3ecff;--f2:#cbc0e4;--ln:rgba(255,255,255,.16);--ac:#00e5a3;--at:#00e2a0;--ha:#00e5a3;--hon:#1f143d;--hb:rgba(31,20,61,.8);--hr:31,20,61;--hr2:53,32,100;--cb:#2b1b54;--fb:#0f0820;--th:#221542}
+:root[data-palette=referensi][data-theme=light]{--bg:#f0e9e1;--a:#f0e9e1;--b:#f6f5f3;--fg:#120e0b;--f2:#4a433b;--ln:rgba(18,14,11,.18);--ac:#8e7758;--at:#6f5a3d;--ha:#c3a97f;--hon:#120e0b;--hb:rgba(18,14,11,.88);--hr:18,14,11;--hr2:34,27,21;--cb:#120e0b;--fb:#120e0b;--th:#e4dbd0}
+:root[data-palette=referensi][data-theme=dark]{--bg:#14110e;--a:#14110e;--b:#1a1612;--fg:#f0e9e1;--f2:#bfb6aa;--ln:rgba(240,233,225,.18);--ac:#8e7758;--at:#c3a97f;--ha:#c3a97f;--hon:#120e0b;--hb:rgba(18,14,11,.88);--hr:18,14,11;--hr2:34,27,21;--cb:#1f1a15;--fb:#0c0a08;--th:#221c17}
+:root[data-palette=monokrom][data-theme=light]{--bg:#fafafa;--a:#fff;--b:#f0f0f0;--fg:#111;--f2:#444;--ln:rgba(0,0,0,.2);--ac:#111;--at:#111;--ha:#e6e6e6;--hon:#111;--hb:rgba(17,17,17,.88);--hr:17,17,17;--hr2:30,30,30;--cb:#111;--fb:#111;--th:#e8e8e8}
+:root[data-palette=monokrom][data-theme=dark]{--bg:#0d0d0d;--a:#0d0d0d;--b:#151515;--fg:#f2f2f2;--f2:#b5b5b5;--ln:rgba(255,255,255,.2);--ac:#f2f2f2;--at:#f2f2f2;--ha:#e6e6e6;--hon:#111;--hb:rgba(17,17,17,.88);--hr:17,17,17;--hr2:30,30,30;--cb:#1c1c1c;--fb:#080808;--th:#1c1c1c}
+:root[data-palette=hutan][data-theme=light]{--bg:#f3f6f0;--a:#f3f6f0;--b:#e8eee3;--fg:#14261b;--f2:#3d4f43;--ln:rgba(20,38,27,.2);--ac:#4f7a5a;--at:#2f5a3c;--ha:#9fd3a9;--hon:#0f2417;--hb:rgba(15,36,23,.88);--hr:15,36,23;--hr2:24,52,36;--cb:#14301f;--fb:#0f2417;--th:#dce6d6}
+:root[data-palette=hutan][data-theme=dark]{--bg:#0d1a12;--a:#0d1a12;--b:#12241a;--fg:#e6f0e4;--f2:#aebfb2;--ln:rgba(230,240,228,.18);--ac:#7fb48b;--at:#9fd3a9;--ha:#9fd3a9;--hon:#0f2417;--hb:rgba(15,36,23,.88);--hr:15,36,23;--hr2:24,52,36;--cb:#17301f;--fb:#08120c;--th:#17301f}
+:root{--h:60px}
+@media(min-width:640px){:root{--h:68px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.65 "Times New Roman",Times,serif;background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 16px}
+:focus-visible{outline:2px solid var(--at);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible,.foot :focus-visible,.call :focus-visible{outline-color:var(--ha)}
+h2{font-size:clamp(30px,5vw,50px);line-height:1.1;font-weight:400;letter-spacing:-.01em;margin:0 0 24px}
+h3{font-size:22px;line-height:1.25;margin:0 0 10px}
+/* HEADER */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--hb);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .35s ease}
+html.off .top{transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+.tin{max-width:1280px;margin:0 auto;height:var(--h);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:768px){.tin{padding:0 64px}}
+.logo{font-size:21px;font-weight:700;letter-spacing:.03em;color:#fff;text-decoration:none}
+.nav{display:none;gap:clamp(16px,4vw,48px);font-size:13px}
+@media(min-width:640px){.nav{display:flex}}
+@media(min-width:768px){.nav{font-size:15px}}
+.nav a{color:rgba(255,255,255,.8);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+.nav a:hover{color:#fff}
+/* PENGATURAN HEADER: menu pengaturan dan isi drawer */
+.mw{position:relative}
+.mbtn{width:38px;height:38px;border-radius:50%;background:rgba(243,234,255,.1);border:1px solid rgba(255,255,255,.3);color:var(--ha);display:flex;align-items:center;justify-content:center;padding:0}
+.mbtn:hover{border-color:var(--ha)}
+.drawer{position:absolute;right:0;top:calc(100% + 12px);width:288px;max-width:calc(100vw - 32px);background:var(--cb);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.drawer:not([hidden]){display:flex;flex-direction:column;gap:2px}
+.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ha)}
+.dh button{background:none;border:0;color:rgba(255,255,255,.7);padding:2px;display:flex}
+.drawer a,.dset{display:block;padding:9px 14px;border-radius:10px;font-size:14px;color:rgba(255,255,255,.85);text-decoration:none;text-align:left;background:none;border:0;width:100%}
+.drawer a:hover{color:var(--ha);background:rgba(255,255,255,.08)}
+.drawer a[aria-current=page]{color:var(--ha);font-weight:700}
+.mo{display:block}.mo+.mo{margin-top:0}
+@media(min-width:640px){.mo,.msep{display:none!important}}
+.msep{height:1px;background:rgba(255,255,255,.12);margin:6px 0}
+.dset{margin-top:8px;text-align:center;background:var(--ha);color:var(--hon);font-weight:700}
+/* HERO (tanpa animasi) */
+.hero{position:relative;overflow:hidden;background:rgb(var(--hr));color:#fff;min-height:540px;display:flex;align-items:center}
+@media(min-width:768px){.hero{min-height:600px}}
+.hero>div{position:absolute;top:0;left:0;right:0;bottom:0}
+.hbg{background:center/cover no-repeat;opacity:.45}
+.hg1{background:linear-gradient(to right,rgba(var(--hr),.95),rgba(var(--hr),.8),rgba(var(--hr),.45))}
+.hg2{background:linear-gradient(to top,rgb(var(--hr)),transparent,rgba(var(--hr),.3))}
+.hero .hin{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:128px 20px 64px}
+@media(min-width:768px){.hero .hin{padding:160px 64px 80px}}
+.hero .in{max-width:48rem}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(var(--hr),.8);border:1px solid var(--ha);color:var(--ha);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:36px;line-height:42px;letter-spacing:-.02em;margin:0 0 20px}
+.hero .t2{font-size:20px;line-height:28px;font-weight:700;color:var(--ha)}
+.hero .t3{font-size:18px;line-height:1.7;color:#e2e8f0;max-width:42rem;margin-bottom:28px}
+@media(min-width:768px){.hero h1{font-size:56px;line-height:64px}}
+.hb{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.b1,.b2{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none}
+.b1{background:var(--ha);color:var(--hon)}
+.b2{border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:400}.b2:hover{border-color:var(--ha);color:var(--ha)}
+/* SECTION GAYA REFERENSI */
+.s{background:var(--a);border-top:1px solid var(--ln)}.s.b{background:var(--b)}
+.wrap{position:relative;max-width:1200px;margin:0 auto;padding:56px 20px 56px 38px}
+.wrap:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--ac)}
+@media(min-width:768px){.wrap{padding:80px 48px 80px 80px}.wrap:before{left:34px}}
+.wrap.sm{padding-top:56px;padding-bottom:20px}.wrap.mid{padding-top:40px}
+@media(min-width:768px){.wrap.sm{padding-top:80px}}
+.no{margin:0 0 28px;font-size:15px;color:var(--f2)}
+.lead{max-width:none;font-size:19px}
+.lead p,.rows p{margin-bottom:12px}
+.rows{margin-top:36px;border-top:1px solid var(--ac);border-bottom:1px solid var(--ac)}
+.row{display:grid;gap:8px;padding:22px 0}.row+.row{border-top:1px solid var(--ln)}
+@media(min-width:768px){.row{grid-template-columns:minmax(150px,28%) 1fr;gap:32px}}
+.row h3,.row h4{margin:0;font-size:21px;line-height:1.3}
+.note{font-size:16px;color:var(--f2)}
+.cols{margin-top:32px;border-top:1px solid var(--ac)}
+.col{padding:24px 0;border-bottom:1px solid var(--ln)}.col p{font-size:16px}
+.fk{color:var(--at);font-weight:700;margin:0}
+@media(min-width:768px){.cols{display:grid;grid-template-columns:repeat(3,1fr)}.col{padding:28px 28px 8px 0;border-bottom:0}.col+.col{border-left:1px solid var(--ln);padding-left:28px}}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hrow .no{margin:0}
+.bdg{font-size:15px;color:var(--at)}
+/* BAR KATEGORI (tipis, menempel) */
+.bar{position:sticky;top:var(--h);z-index:40;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);transition:top .35s ease;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.off .bar{top:0}
+.bar:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);opacity:.85}
+.tabs{position:relative;display:flex;max-width:1200px;margin:0 auto}
+.tab{flex:1 1 0;min-width:0;background:none;border:0;border-bottom:2px solid transparent;padding:8px 4px;font-size:12px;line-height:1.25;text-align:center;color:var(--f2)}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{color:var(--at);border-bottom-color:var(--ac);font-weight:700}
+@media(min-width:640px){.tab{font-size:16px;padding:11px 8px}}
+.call{background:var(--cb);color:#f1f5f9;padding:28px 22px;margin-bottom:24px}
+.call h3{font-size:clamp(22px,3vw,30px);font-weight:400;color:var(--ha);margin:0 0 12px}
+.call strong{color:var(--ha)}
+.call p{margin-bottom:12px}
+.ex{margin-top:18px;border-top:1px solid rgba(255,255,255,.2)}.ex p{margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+.df{display:grid;gap:6px;margin-top:16px;font-size:16px}.df p{margin:0}
+@media(min-width:768px){.call{padding:36px}.ex{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.df{grid-template-columns:1fr 1fr;gap:32px}}
+#out{transition:opacity .5s ease;opacity:1}#out.o{opacity:0}#out.nt{transition:none}
+.chd{display:grid;gap:24px;padding-top:24px}.chd .no{margin-bottom:12px}
+@media(min-width:768px){.chd{grid-template-columns:1fr 1fr;gap:48px}}
+.sub{font-size:19px;color:var(--f2)}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ac);align-self:start}
+.toc a{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-size:18px}
+.toc a:hover{color:var(--at)}.toc span{color:var(--f2);min-width:2ch}
+.art{margin-top:48px;padding-top:40px;border-top:1px solid var(--ac);scroll-margin-top:130px}
+.art h3{font-size:clamp(26px,4vw,40px);font-weight:400;margin-bottom:16px}
+.def{max-width:none;font-size:19px}
+figure{margin:24px 0 0}
+.ph{background:#000;aspect-ratio:4/3;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}
+.gal{display:grid;grid-template-columns:1fr;gap:2px;background:#000;padding:2px}
+@media(min-width:640px){.gal{grid-template-columns:repeat(3,1fr)}}
+figcaption{margin-top:8px;font-size:15px;font-style:italic;color:var(--f2)}
+/* KESIMPULAN + BERJEJER */
+.ctr{text-align:center}.ctr h2.big{font-size:clamp(32px,6vw,64px);max-width:16em;margin:0 auto 24px}
+.ctr .no{text-align:left}.ctr .lead{margin:0 auto 28px;color:var(--f2)}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:14px 32px;text-decoration:none;font-weight:700}
+.more{margin-top:72px;padding-top:28px;border-top:1px solid var(--ac);text-align:left}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:768px){.cards{grid-template-columns:repeat(4,1fr);gap:16px}}
+.card{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:14px;background:var(--th);border:1px solid var(--ln);text-align:center;text-decoration:none;font-size:clamp(18px,2.4vw,26px);line-height:1.2}
+.card:hover{border-color:var(--ac);color:var(--at)}
+/* FOOTER (tanpa animasi) */
+.foot{background:var(--fb);color:#fff;padding:56px 0 20px;border-top:1px solid rgba(255,255,255,.1)}
+.fin{max-width:1280px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.fin{padding:0 64px}}
+.fg{display:grid;gap:32px;padding-bottom:56px}
+@media(min-width:768px){.fg{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.fg{grid-template-columns:2fr 1fr 1fr 1fr}}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:24px;font-weight:700;letter-spacing:.02em}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.foot p.fp{font-size:15px;color:rgba(232,221,255,.8);max-width:24rem}
+.ver{display:flex;gap:6px;align-items:center;color:var(--ha);font-size:12px;font-weight:700;text-transform:uppercase}
+.foot h4{margin:0 0 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ha)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:rgba(232,221,255,.8)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ha)}
+.foot li.ic{display:flex;gap:8px}.foot li.ic svg{flex:none;margin-top:3px;color:var(--ha)}
+.fb2{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(232,221,255,.7);text-align:center}
+.fb2 div{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+@media(min-width:640px){.fb2{flex-direction:row;text-align:left}}
+/* PENGATURAN */
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
+.ov:not([hidden]){display:flex}
+.pn{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--ac);padding:22px}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ph2 h2{font-size:26px;margin:0}
+.ph2 button{background:none;border:0;padding:4px;display:flex}
+fieldset{border:0;border-top:1px solid var(--ln);margin:0;padding:14px 0 6px}
+legend{padding:0 8px 0 0;font-weight:700}
+.op{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.op input{accent-color:var(--at);width:18px;height:18px;margin:0}
+.sw{display:inline-flex;border:1px solid var(--ln)}.sw i{width:18px;height:18px}
+.hint{font-size:14px;color:var(--f2);margin:8px 0 0}.fd{transition:opacity .5s ease;opacity:1}.fd.o{opacity:0}.fd.nt{transition:none}
+.hidden{display:none!important}.opacity-50{opacity:.5}
+code{background:var(--th);padding:1px 6px;font-family:inherit;font-weight:700}
+/* HERO */
+.hero .hg1{background:linear-gradient(to right,rgba(var(--hr),.95),rgba(var(--hr),.8),rgba(var(--hr),.55))}
+.hero .hbg{opacity:.4}
+.hgrid{display:grid;gap:40px;align-items:center}
+@media(min-width:1024px){.hgrid{grid-template-columns:7fr 5fr}}
+.hvis{display:none}@media(min-width:640px){.hvis{display:flex;justify-content:center}}
+.hvis>div{width:100%;max-width:24rem;border:1px solid var(--ha);background:rgba(255,255,255,.05);padding:20px;border-radius:16px}
+.hvis svg,.dg svg{display:block;width:100%;height:auto}
+/* SEKSI */
+.rows ul,.cb1 ul,.call ul{margin:0;padding-left:20px}.rows li,.cb1 li,.call li{margin:6px 0}
+.row>div>p{margin:0}
+.cx{display:grid;gap:32px;margin-top:32px;align-items:start}
+@media(min-width:1024px){.cx{grid-template-columns:1fr 1fr;gap:48px}}
+.dg svg{background:var(--bg);border:1px solid var(--ln);padding:12px}
+.cmb h3{margin:0 0 12px}.cmb>p{margin:14px 0 0;font-size:16px}
+.two{border-top:1px solid var(--ac)}
+.cb1{padding:14px 0;border-bottom:1px solid var(--ln)}
+.cb1 .no{margin:0;font-weight:700;color:var(--at)}.cb1 .note{margin:6px 0 0;font-size:14px}
+@media(min-width:640px){.two{display:grid;grid-template-columns:1fr 1fr}.cb1{padding-right:20px;border-bottom:0}.cb1+.cb1{border-left:1px solid var(--ln);padding:14px 0 14px 20px}}
+.call{margin:24px 0 0}
+.call.stop-wide{width:100%;grid-column:1/-1;margin:28px 0 0;padding-left:36px;padding-right:36px}
+.alabel{margin:0 0 6px;font-size:14px;color:var(--f2)}
+.art.nb{margin-top:0;padding-top:0;border-top:0;scroll-margin-top:130px}
+.cmpbox{margin-top:28px;width:100%;max-width:none}.cmpbox .no{margin:0 0 10px}.cmpbox>p{margin:8px 0 0;font-size:15px;font-style:italic;color:var(--f2)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:color-mix(in srgb,#000 24%,var(--bg));padding:5px}
+.cmp figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:color-mix(in srgb,#000 24%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 18%,transparent)}.cmp img{width:100%;height:100%;object-fit:contain}
+.vt{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.adv{display:grid;gap:32px;margin-top:32px}
+@media(min-width:900px){.adv{grid-template-columns:minmax(240px,320px) 1fr;gap:48px;align-items:start}}
+.adv>div:first-child{position:-webkit-sticky;position:sticky;top:calc(var(--h) + 16px);max-height:calc(100vh - var(--h) - 32px);overflow:auto;align-self:start;z-index:25}
+html.off .adv>div:first-child{top:12px;max-height:calc(100vh - 24px)}
+.ti{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:11px 0;font-size:18px;color:var(--fg)}
+.ti:hover{color:var(--at)}.ti[aria-pressed=true]{color:var(--at);font-weight:700}
+.adv .art.nb h3{font-size:clamp(24px,3.4vw,34px)}
+.fx{margin:0;max-width:none}
+.fx-intro{display:grid;gap:24px;align-items:center;margin-top:24px}
+@media(min-width:900px){.fx-intro{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:48px}}
+.fx-copy h2{margin-bottom:24px}
+.fx-intro .lead{margin:0}
+.fx-intro figure{margin:0;width:100%;max-width:360px;justify-self:center}
+.fx-intro .fx-frame{width:100%;aspect-ratio:16/10}
+.fx-intro .fx-frame img{object-fit:cover}
+.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fx-frame{margin:0;min-width:0}
+.fx-frame .ph{aspect-ratio:3/2}
+.fx-frame img{width:100%;height:100%;object-fit:cover}
+.cols.c2{margin-top:36px}@media(min-width:768px){.cols.c2{grid-template-columns:1fr 1fr}}
+.ih{margin:44px 0 0;font-size:clamp(22px,3vw,30px);font-weight:400}.ih+.rows{margin-top:16px}
+blockquote{margin:48px 0 0;padding:8px 0 8px 24px;border-left:2px solid var(--ac);font-size:clamp(20px,2.6vw,28px);line-height:1.4;font-style:italic}
+.bts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn2{display:inline-block;border:1px solid var(--fg);color:var(--fg);padding:13px 31px;text-decoration:none;font-weight:700}
+/* LAB */sssss
+.lab-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--ac);border-bottom:1px solid var(--ln);margin:28px 0 24px}.lab-cats::-webkit-scrollbar{display:none}
+.lab-cats{position:sticky;top:var(--h);z-index:35;background:var(--bg)}
+html.off .lab-cats{top:0}
+.lab-cat{flex:0 0 auto;display:inline-flex;gap:8px;align-items:center;background:none;border:0;border-bottom:2px solid transparent;padding:11px 12px;font-size:15px;color:var(--f2);white-space:nowrap}
+.lab-cat.is-on{color:var(--at);border-bottom-color:var(--ac);font-weight:700}.l-id{opacity:.6}
+.lab-grid{display:grid;gap:28px}
+.lab-grid{position:relative;z-index:30;background:var(--a)}
+@media(min-width:1024px){
+.lab-grid{position:relative;top:auto;height:auto;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start;overflow:visible}
+.lab-grid>div:first-child{position:static;height:auto;overflow:visible}
+.lab-grid>div:last-child{position:-webkit-sticky;position:sticky;top:calc(var(--h) + 12px);max-height:calc(100vh - var(--h) - 24px);overflow-y:auto;overscroll-behavior:auto;padding-right:4px}
+.lab-params{position:static;max-height:none;overflow:visible;overscroll-behavior:auto;scrollbar-gutter:auto}
+html.off .lab-grid>div:last-child{top:12px;max-height:calc(100vh - 24px)}
+}
+.lab-stage{position:relative;width:100%;aspect-ratio:1/1;background:#000;overflow:hidden;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.lab-stage canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+#lab-line{position:absolute;top:0;bottom:0;width:2px;background:var(--ha);transform:translateX(-1px);pointer-events:none}
+#lab-marker{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid var(--ha);border-radius:6px;color:var(--ha);pointer-events:none}
+#lab-marker.is-miss{border-color:#ffb020;border-style:dashed;color:#ffb020}
+#lab-marker i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:currentColor;border-radius:50%}
+.lab-tag{position:absolute;top:8px;z-index:3;background:rgba(var(--hr),.85);color:var(--ha);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:999px;pointer-events:none}
+.lab-tag.left-2{left:8px}.lab-tag.right-2{right:8px}
+#lab-stage #lab-loupe{position:absolute!important;inset:auto!important;top:8px;width:160px!important;height:160px!important;border:2px solid var(--ha);border-radius:12px;background:#000;pointer-events:none;z-index:6}
+#lab-msg{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--cb);color:#fff}
+.l-msgin{max-width:24rem;text-align:center;font-size:14px;padding:16px}
+.lab-cmp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#lab-split-wrap{flex:1;min-width:140px}
+.lab-seg-btn{border:1px solid var(--ln);background:var(--th);color:var(--fg);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.lab-seg-btn:hover{border-color:var(--ac)}.lab-seg-btn.is-on{background:var(--cb);color:var(--ha);border-color:var(--ha)}.lab-seg-btn:disabled{cursor:not-allowed}
+.lab-topic{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e8ddff;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.lab-topic.is-on{background:var(--ha);color:var(--hon);border-color:var(--ha)}
+#lab-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.l-cell{background:var(--cb);padding:6px 10px;text-align:center;min-width:66px}
+.l-cell-k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ha);font-weight:700}.l-cell-v{font-size:14px;color:#fff;font-weight:700;white-space:nowrap}
+.lab-box{border:1px solid var(--ln);padding:14px;margin-top:12px}
+.lab-model-note{margin:12px 0 0;font-size:14px}
+.lab-k{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--f2)}
+.lab-meter{position:relative;height:8px;border-radius:999px;margin:12px 0 6px;background:linear-gradient(90deg,var(--cb),var(--ha) 50%,#ffdad6)}
+#lab-meter-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--cb)}
+.l-badge{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.l-badge.ok{background:var(--th);color:var(--at)}.l-badge.over{background:#ffdad6;color:#93000a}.l-badge.under{background:var(--cb);color:#fff}
+#lab-read{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media(min-width:640px){#lab-read{grid-template-columns:repeat(4,1fr)}}
+.l-rd{border:1px solid var(--ln);background:var(--th);padding:6px 10px}
+.l-rd-k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--f2);font-weight:700}.l-rd-v{font-size:14px;font-weight:700}
+#lab-explain{margin:6px 0 10px;font-size:15px}
+.l-chg{padding:4px 10px;border-radius:999px;background:var(--th);border:1px solid var(--ln);font-size:13px;font-weight:700;color:var(--at)}.l-none{font-size:13px;color:var(--f2)}
+.l-wrap{display:flex;flex-wrap:wrap;gap:6px}.l-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.l-hint,.l-rng{font-size:12px;color:var(--f2)}.l-rng{display:flex;justify-content:space-between}
+.lab-learn{background:var(--cb);color:#f1f5f9;padding:20px}
+.l-head{display:flex;gap:10px;align-items:center}
+.l-ic{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--ha);color:var(--hon);font-weight:700;font-size:14px}
+.l-cap{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ha);font-weight:700}
+.l-h3{margin:0;font-size:20px;line-height:1.2;color:#fff}.l-sum{margin:12px 0;font-size:15px;color:rgba(255,255,255,.75)}
+.lab-learn dl{margin:12px 0 0}.l-dl{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.12)}.l-dl dt,.l-dl dd{margin:0}.l-dd{font-size:15px;color:#e8ddff}
+.lab-ctl{margin-top:8px}.l-panel{display:grid;gap:10px;margin-top:10px}.l-sep{border-top:1px solid var(--ln)}
+.l-lbl{display:block;font-weight:700;font-size:15px}.l-val{font-weight:700;font-size:14px;color:var(--at);text-align:right}
+.l-slider{width:100%;accent-color:var(--at)}
+.l-sel{display:block;margin-top:4px;width:100%;border:1px solid var(--ln);background:var(--bg);color:var(--fg);padding:8px 10px;font-size:14px;font-weight:400;border-radius:4px}
+.l-chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:15px;color:var(--f2)}.l-chkbox{margin-top:5px;accent-color:var(--at)}
+.l-btn{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ac);background:transparent;color:var(--fg);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.lab-aov{display:block;width:100%;height:auto;background:var(--th);border:1px solid var(--ln)}
+</style></head>
+<body>
+<header class="top" id="hdr">
+ <div class="tin">
+  <a class="logo" href="index.html">Muff</a>
+  <nav class="nav" aria-label="Halaman utama">
+   <a data-nav-page="index.html" href="index.html">Dashboard</a>
+   <a data-nav-page="galeri.html" href="galeri.html">Galeri</a>
+   <a data-nav-page="tentang saya.html" href="tentang saya.html">Tentang saya</a>
+  </nav>
+  <div class="mw">
+   <button id="mb" class="mbtn" type="button" aria-label="Menu Navigasi" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <div id="drawer" class="drawer" hidden>
+    <div class="dh"><span>Navigasi</span><button id="dc" type="button" aria-label="Tutup Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a class="mo" href="index.html">Dashboard</a><a class="mo" href="galeri.html">Galeri</a><a class="mo" href="tentang saya.html">Tentang saya</a><div class="msep"></div>
+    <a data-nav-page="triangle exposure.html" href="triangle exposure.html">Tentang Segitiga Eksposur</a>
+    <a data-nav-page="komposisi.html" href="komposisi.html">Komposisi &amp; Sudut</a>
+    <a data-nav-page="genre foto.html" href="genre foto.html">Genre Foto</a>
+    <a data-nav-page="post production.html" href="post production.html">Pasca Produksi</a>
+    <a data-nav-page="tips.html" href="tips.html">Tips &amp; Trik Fotografi</a>
+    <!-- PENGATURAN HEADER: tombol membuka pengaturan -->
+    <button id="open-set" class="dset" type="button">Pengaturan</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="hbg" style="background-image:url('https://lh3.googleusercontent.com/aida/AEtjO1WVsUxiximVzUUIQUThLsltHVylRBx_XZpLgUJuidP31CooHZweDtXhjZFxLMa3I6pWGH8KtfwQwXZkjBphXpSjOdYOCvzE8FgMytOYcY9S5Zrjh11AXnFCmcVjoCa_kLfwnuwmbeO_25Q7RD_I2MCUhxIKTmV3d_DRPC83nnTMtwByrL9K106B0-JPTlvGNyq0hR1r2IIGBJ-cJmSl2Op2qSaT4Q9aPCLr9WAmvQbLMLBTjkWieSsb9otW')"></div><div class="hg1"></div>
+ <div class="hin"><div class="hgrid">
+  <div class="in">
+   <div class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4zM8 12h8M12 8v8"/></svg><span>Panduan Dasar Eksposur</span></div>
+   <h1>Exposure Triangle</h1>
+   <p class="t2">Mengendalikan Aperture, Shutter Speed, dan ISO untuk membentuk cahaya dan karakter foto.</p>
+   <p class="t3">Memahami segitiga eksposur bukan sekadar membuat foto terang atau gelap. Ini tentang bagaimana Anda mengatur ruang tajam, membekukan atau mengalirkan gerakan, serta membentuk suasana visual.</p>
+   <div class="hb">
+    <a class="b1" href="#lab-teknis"><span>Coba Exposure Simulator</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></a>
+    <a class="b2" href="#understanding-exposure"><span>Pelajari Dasar Eksposur</span></a>
+   </div>
+  </div>
+  <div class="hvis"><div><svg aria-label="Ilustrasi Segitiga Eksposur" viewbox="0 0 320 260"> <polygon points="160,30 45,220 275,220" stroke-linejoin="round" stroke-width="2.5" style="fill:rgba(255,255,255,.06);stroke:var(--ha)"></polygon> <circle cx="160" cy="30" r="10" style="fill:var(--ha)"></circle> <circle cx="45" cy="220" r="10" style="fill:var(--ha)"></circle> <circle cx="275" cy="220" r="10" style="fill:var(--ha)"></circle> <text fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" x="160" y="14">APERTURE (f-stop)</text> <text font-size="12" font-weight="700" text-anchor="middle" x="160" y="142" style="fill:var(--ha)">EXPOSURE</text> <text font-size="10" text-anchor="middle" x="160" y="158" style="fill:#e8ddff">Cahaya &amp; Karakter Visual</text> <text fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" x="55" y="246">SHUTTER SPEED</text> <text fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" x="265" y="246">ISO</text> </svg></div></div>
+ </div></div>
+</section>
+
+<section id="understanding-exposure" class="s"><div class="wrap">
+ <p class="no">01. Konsep Dasar</p><h2>Memahami Eksposur dalam Fotografi</h2>
+ <div class="lead"><p><strong>Eksposur (Exposure)</strong> adalah jumlah cahaya yang diterima sensor kamera saat mengambil gambar. Eksposur menentukan seberapa terang atau gelap sebuah foto, sekaligus berkaitan erat dengan karakter visualnya.</p><p>Ketiga elemen—<strong>Aperture</strong>, <strong>Shutter Speed</strong>, dan <strong>ISO</strong>—bekerja saling berkaitan. Mengubah satu elemen akan memengaruhi eksposur, sehingga elemen lain perlu disesuaikan agar keseimbangan cahaya tetap terjaga sesuai tujuan kreatif Anda.</p></div>
+ <div class="rows"><div class="row"><h3>1. Aperture (Bukaan Diafragma)</h3><div><p>Mengatur lebar bukaan lensa dan kedalaman ruang tajam (<em>Depth of Field</em>).</p></div></div><div class="row"><h3>2. Shutter Speed (Kecepatan Rana)</h3><div><p>Mengatur durasi sensor menerima cahaya dan cara gerakan terekam (beku atau blur).</p></div></div><div class="row"><h3>3. ISO (Penguatan Sinyal Sensor)</h3><div><p>Mengatur tingkat penguatan sinyal sensor terhadap cahaya serta tingkat <em>noise</em>/<em>grain</em>.</p></div></div></div>
+</div></section>
+
+<section id="diagram-eksposur" class="s b"><div class="wrap">
+ <p class="no">02. Hubungan Timbal Balik</p><h2>Diagram Segitiga Eksposur & Konsep Stop</h2><p class="lead">Ketiga elemen dapat saling dikompensasi untuk menghasilkan tingkat kecerahan yang setara, tetapi dengan karakter visual yang berbeda.</p>
+ <div class="cx"><div class="dg"><svg aria-label="Diagram Edukatif Segitiga Eksposur" viewbox="0 0 420 330"> <!-- Triangle --> <polygon points="210,55 75,260 345,260" stroke-linejoin="round" stroke-width="3" style="fill:var(--th);stroke:var(--ac)"></polygon> <!-- Center --> <circle cx="210" cy="185" r="44" style="fill:var(--cb)"></circle> <text font-size="11" font-weight="700" text-anchor="middle" x="210" y="182" style="fill:var(--ha)">EXPOSURE</text> <text fill="#ffffff" font-size="9" text-anchor="middle" x="210" y="197">Seimbang</text> <!-- Top: Aperture --> <rect height="52" rx="10" width="170" x="125" y="10" style="fill:var(--cb)"></rect> <text font-size="12" font-weight="700" text-anchor="middle" x="210" y="31" style="fill:var(--ha)">APERTURE</text> <text fill="#ffffff" font-size="10" text-anchor="middle" x="210" y="48">Cahaya + Depth of Field</text> <!-- Bottom Left: Shutter Speed --> <rect height="54" rx="10" width="165" x="10" y="258" style="fill:var(--cb);stroke:var(--ha);stroke-width:2"></rect> <text fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" x="92" y="280">SHUTTER SPEED</text> <text font-size="10" text-anchor="middle" x="92" y="297" style="fill:var(--ha)">Durasi + Motion Blur</text> <!-- Bottom Right: ISO --> <rect height="54" rx="10" width="165" x="245" y="258" style="fill:var(--ha)"></rect> <text font-size="12" font-weight="700" text-anchor="middle" x="327" y="280" style="fill:var(--hon)">ISO</text> <text font-size="10" font-weight="700" text-anchor="middle" x="327" y="297" style="fill:var(--hon)">Penguatan + Noise</text> </svg></div><div><div class="cmb"><h3>Contoh Kompensasi Eksposur Setara</h3><div class="two"><div class="cb1"><p class="no">Kombinasi 1</p><ul> <li><strong>Aperture:</strong> f/2.8</li> <li><strong>Shutter Speed:</strong> 1/250 detik</li> <li><strong>ISO:</strong> 100</li> </ul><p class="note">Latar lebih blur (DoF dangkal), gerakan lebih mudah membeku.</p></div><div class="cb1"><p class="no">Kombinasi 2</p><ul> <li><strong>Aperture:</strong> f/5.6 (-2 stop)</li> <li><strong>Shutter Speed:</strong> 1/60 detik (+2 stop)</li> <li><strong>ISO:</strong> 100</li> </ul><p class="note">Eksposur setara, tetapi area tajam lebih luas dan lebih rentan motion blur.</p></div></div><p>Jika Anda ingin <strong>mempertahankan shutter speed</strong> (misal 1/500 detik untuk olahraga) saat cahaya mulai redup, Anda harus memperbesar bukaan aperture atau menaikkan ISO.</p></div><div class="call"><h3>Apa Itu 1 Stop?</h3><p><strong>1 Stop</strong> berarti perubahan jumlah cahaya atau tingkat eksposur menjadi <strong>2 kali lipat (+1 stop)</strong> atau <strong>setengahnya (-1 stop)</strong>:</p><ul> <li>Aperture diperbesar 1 stop (f/4 → f/2.8) → cahaya masuk 2× lebih banyak (+1 stop).</li> <li>Shutter speed dipercepat 1 stop (1/60s → 1/125s) → cahaya masuk setengahnya (-1 stop).</li> <li>ISO dinaikkan 1 stop (ISO 100 → ISO 200) → tingkat kecerahan meningkat +1 stop.</li> </ul></div></div></div>
+</div></section>
+
+<section id="materi-utama" class="s">
+ <div class="wrap sm"><p class="no">03. Materi Utama</p></div>
+ <nav class="bar" aria-label="Materi segitiga eksposur"><div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-k="aperture">1. Aperture (f-stop)</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="shutter">2. Shutter Speed</button><button type="button" class="tab" role="tab" aria-selected="false" data-k="iso">3. ISO</button></div></nav>
+ <div class="wrap mid"><div id="mOut" class="fd" aria-live="polite"></div></div>
+</section>
+
+<section id="materi-kamera-lensa" class="s b"><div class="wrap">
+ <p class="no">04. Materi Lanjutan · Kamera & Lensa</p><h2>Kenali sistem kamera dan karakter gambar</h2><p class="lead">Pilih topik pada daftar materi untuk membaca penjelasan dan melihat contoh visualnya.</p>
+ <div class="adv">
+  <div><div class="hrow"><p class="no">Daftar Isi Materi</p><span class="bdg">6 Materi</span></div><div id="advList" class="toc" role="group" aria-label="Daftar materi lanjutan"><button type="button" class="ti" data-material="focal" aria-pressed="false">01. Zoom & focal length</button><button type="button" class="ti" data-material="focus" aria-pressed="false">02. Fokus & kedalaman ruang</button><button type="button" class="ti" data-material="lens" aria-pressed="false">03. Karakteristik lensa</button><button type="button" class="ti" data-material="sensor" aria-pressed="false">04. Sensor & format gambar</button><button type="button" class="ti" data-material="motion" aria-pressed="false">05. Rana, burst & stabilisasi</button><button type="button" class="ti" data-material="exposure" aria-pressed="false">06. Exposure compensation & metering</button></div></div>
+  <div id="advOut" class="fd" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section id="lab-teknis" class="s"><div class="wrap">
+ <p class="no">05. Simulasi Interaktif · Teknis Kamera &amp; Lensa</p>
+ <h2>PRAKTIKUM  KAMERA &amp; LENSA</h2>
+ <p class="lead">Satu komposisi foto, tujuh kelompok materi. Pilih kategori, ubah parameter, dan lihat langsung bagaimana kamera dan lensa membentuk gambar.</p>
+ <nav id="lab-cats" class="lab-cats" aria-label="Kategori materi teknis"></nav>
+ <div class="lab-grid">
+  <div>
+   <div id="lab-stage" class="lab-stage">
+    <canvas id="lab-out" width="960" height="960" aria-label="Hasil simulasi foto"></canvas>
+    <canvas id="lab-zhi" width="960" height="960" style="display:none;opacity:.7;pointer-events:none"></canvas>
+    <canvas id="lab-zlo" width="960" height="960" style="display:none;opacity:.7;pointer-events:none"></canvas>
+    <canvas id="lab-before" width="960" height="960" style="display:none" aria-label="Foto kondisi awal"></canvas>
+    <div id="lab-line" style="display:none"></div>
+    <div id="lab-marker"><i></i></div>
+    <span id="lab-tag-b" class="lab-tag left-2" style="display:none">Sebelum</span>
+    <span id="lab-tag-a" class="lab-tag right-2">Sesudah</span>
+    <canvas id="lab-loupe" width="160" height="160" style="display:none"></canvas>
+    <div id="lab-msg"><span>Memuat gambar…</span></div>
+   </div>
+   <div class="lab-cmp">
+    <div class="l-wrap" role="group" aria-label="Bandingkan sebelum dan sesudah"><button type="button" data-cmp="before" class="lab-seg-btn">Sebelum</button><button type="button" data-cmp="split" class="lab-seg-btn">Split</button><button type="button" data-cmp="after" class="lab-seg-btn">Sesudah</button></div>
+    <div id="lab-split-wrap" class="hidden"><input id="lab-split" type="range" min="5" max="95" value="50" aria-label="Posisi pembanding" class="l-slider"></div>
+    <span class="l-hint">Klik gambar untuk memindah titik fokus.</span>
+   </div>
+   <div id="lab-strip"></div>
+   <div class="lab-box">
+    <div class="l-row"><span class="lab-k">Light meter</span><span id="lab-meter-txt" class="l-badge ok">Seimbang</span></div>
+    <div class="lab-meter"><span id="lab-meter-dot" style="left:50%;transform:translate(-50%,-50%)"></span></div>
+    <div class="l-rng"><span>−3 EV</span><span>0</span><span>+3 EV</span></div>
+   </div>
+   <div id="lab-read"></div>
+     <div class="lab-box"><span class="lab-k">Efek perubahan</span><p id="lab-explain"></p><div id="lab-changes" class="l-wrap"></div><p class="note lab-model-note">*Simulasi edukatif: efek dihitung dari rumus fotografi yang disederhanakan (eksposur, lingkaran blur, sudut pandang, difraksi) lalu digambar di browser, sebagian dilebihkan agar terlihat. Ini bukan hasil rendering optik atau sensor kamera sungguhan. Gerakan pada gambar diam adalah representasi visual, bukan rekaman gerak asli.</p></div>
+  </div>
+  <div>
+   <div id="lab-learn" class="lab-learn"></div>
+  <div class="lab-box lab-params"><span class="lab-k">Kontrol</span><div id="lab-panels"></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="tujuan-eksposur" class="s b"><div class="wrap">
+ <p class="no">06. Panduan Praktis</p><h2>Memilih Eksposur Berdasarkan Tujuan</h2><p class="lead">Tidak ada satu setelan yang benar untuk semua kondisi. Pilihan parameter bergantung pada hasil visual yang ingin Anda capai.</p>
+ <div class="rows"><div class="row"><h3>1. Portrait</h3><div><ul> <li>Prioritaskan ruang tajam dangkal (f/1.8 – f/2.8).</li> <li>Shutter speed cukup cepat agar wajah tidak blur.</li> <li>ISO menyesuaikan kondisi cahaya.</li> </ul></div></div><div class="row"><h3>2. Landscape</h3><div><ul> <li>Prioritaskan fokus luas (f/8 – f/11).</li> <li>ISO rendah (100) untuk kualitas gambar paling bersih.</li> <li>Shutter speed menyesuaikan cahaya &amp; penggunaan tripod.</li> </ul></div></div><div class="row"><h3>3. Sports & Action</h3><div><ul> <li>Prioritaskan membekukan gerakan (1/1000s+).</li> <li>Buka aperture selebar yang tersedia.</li> <li>Naikkan ISO jika cahaya kurang.</li> </ul></div></div><div class="row"><h3>4. Night Photography</h3><div><ul> <li>Gunakan aperture besar sesuai kemampuan lensa.</li> <li>Gunakan shutter speed lebih lambat (pakai tripod bila perlu).</li> <li>Naikkan ISO secukupnya saat memotret handheld.</li> </ul></div></div><div class="row"><h3>5. Creative Long Exposure</h3><div><ul> <li>Gunakan shutter speed lambat (1 detik hingga 30 detik) untuk merekam jejak gerakan air, awan, atau lampu kendaraan.</li> <li>Sesuaikan aperture lebih kecil dan ISO rendah (100), serta gunakan tripod dan ND filter bila memotret di siang hari.</li> </ul></div></div></div>
+</div></section>
+
+<section id="filosofi-eksposur" class="s"><div class="wrap">
+ <p class="no">07. Perspektif Artistik</p><div class="fx-intro"><div class="fx-copy"><h2>A Good Photograph Is More Than Perfect Exposure</h2><p class="lead">Foto yang bagus tidak selalu merupakan foto yang paling jernih, paling bersih, paling tajam, paling minim noise, atau paling terang. Sebuah foto dapat memiliki blur, grain, bayangan gelap, highlight yang kuat, bahkan ketidaksempurnaan teknis lainnya, tetapi tetap menjadi foto yang luar biasa apabila berhasil menyampaikan <strong>cerita, suasana, emosi, dan sudut pandang fotografer</strong>.</p></div>
+ <figure class="fx"><div class="ph fx-frame"><img src="assets/29.webp" alt="Nuansa fotografi artistik dengan bayangan dan kontras kuat" loading="lazy" decoding="async"></div><figcaption>Bayangan gelap, kontras kuat, atau grain dapat membangun atmosfer emosional yang jauh lebih kuat daripada sekadar foto yang terang merata.</figcaption></figure></div>
+ <div class="cols c2"><div class="col"><h3>Kesempurnaan Teknis</h3><p>Fokus akurat, detail tajam, noise minim, eksposur terkendali, dan warna akurat. Penting untuk kebutuhan komersial atau arsip, tetapi bukan syarat mutlak nilai seni.</p></div><div class="col"><h3>Keberhasilan Artistik</h3><p>Cerita yang tersampaikan, emosi yang dirasakan audiens, atmosfer kuat, sudut pandang unik, dan kesesuaian karakter visual dengan pesan.</p></div></div>
+ <h3 class="ih">Ketidaksempurnaan yang Bisa Menjadi Bahasa Visual</h3><div class="rows"><div class="row"><h3>1. Motion Blur</h3><div><p>Menunjukkan kecepatan dan dinamika pada penari, kendaraan, atau keramaian kota.</p></div></div><div class="row"><h3>2. Grain / Noise</h3><div><p>Memberi karakter klasik dan mentah pada street photography atau dokumenter.</p></div></div><div class="row"><h3>3. Silhouette & Gelap</h3><div><p>Menyampaikan misteri, drama, atau kesendirian tanpa harus menerangi semua bayangan.</p></div></div><div class="row"><h3>4. Overexposure Sengaja</h3><div><p>Menciptakan kesan <em>dreamy</em>, ringan, atau <em>high-key</em> yang ekspresif.</p></div></div><div class="row"><h3>5. DoF Ekstrem</h3><div><p>Mengisolasi subjek secara drastis untuk membangun persepsi visual tertentu.</p></div></div></div>
+ <blockquote>“Pelajari segitiga eksposur agar kamu memahami bagaimana kamera bekerja. Namun, jangan sampai angka dan parameter membuatmu lupa mengapa kamu mengambil sebuah foto. Pada akhirnya, fotografi bukan sekadar tentang seberapa sempurna kamera merekam cahaya, tetapi juga tentang bagaimana seorang fotografer mengubah cahaya menjadi cerita.”</blockquote>
+</div></section>
+
+<section class="s b"><div class="wrap ctr">
+ 
+ <p class="lead">Gunakan Exposure Simulator di atas sebagai latihan awal, lalu praktikkan langsung dengan kamera Anda untuk menemukan karakter visual favorit Anda.</p>
+ <div class="bts"><a class="btn" href="#lab-teknis">Kembali ke Simulator</a><a class="btn2" href="komposisi.html">Pelajari Komposisi</a></div>
+ <div class="more">
+  <p class="no">Kategori Materi</p>
+  <div class="cards">
+   <a class="card" href="komposisi.html">Komposisi &amp; Sudut</a>
+   <a class="card" href="genre foto.html">Genre Fotografi</a>
+   <a class="card" href="post production.html">Pasca Produksi</a>
+   <a class="card" href="tips.html">Tips &amp; Trik Fotografi</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="fin">
+ <div class="fg">
+  <div>
+   <div class="brand"><img alt="Logo" src="assets/foto_pemilik.jpg"><span>Muafi AS (Muff)</span></div>
+   <p class="fp">Farhan kamu kerja di mana, kok bisa tanggal merah kerja, Farhan? sini cerita sama aku... Farhan emang tolol Farhan, orang kayak kamu mah emang gak boleh libur goblok!, emang meninggal aja ya Farhan ya!. orang kayak kamu mah emang kerja sampe mati han! bodoamat anjing!, emang perlu kamu gak usah libur gitu! mending libur hidup, goblok!.</p>
+   <div class="ver"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2 3.1-.3 1 3 2.7 1.6-1 3 1 3-2.7 1.6-1 3-3.1-.3L12 22l-2.4-2-3.1.3-1-3L2.8 15.7l1-3-1-3 2.7-1.6 1-3 3.1.3L12 2zm-1.2 13l5-5-1.4-1.4-3.6 3.6-1.6-1.6L8.8 11.9l3 3.1z"/></svg><span>Terakreditasi UKM</span></div>
+  </div>
+  <div><h4>Kategori Materi</h4><ul><li><a href="triangle exposure.html">Segitiga Eksposur</a></li><li><a href="komposisi.html">Komposisi &amp; Sudut</a></li><li><a href="genre foto.html">Genre Fotografi</a></li><li><a href="post production.html">Pasca Produksi</a></li><li><a href="tips.html">Tips &amp; Trik Fotografi</a></li></ul></div>
+  <div><h4>Pengalaman Tambahan</h4><ul><li><a href="komposisi.html">Videografi</a></li><li><a href="post production.html#workflow">Desain Grafis &amp; UI/UX</a></li><li><a href="post production.html#workflow">Tim Multimedia</a></li><li><a href="post production.html#workflow">App &amp; WEB Development</a></li></ul></div>
+  <div><h4>Informasi Kontak</h4><ul>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Jl. KH. Abdul Mu'in, Desa Galis Dajah, Kec. Konang, Kab. Bangkalan</span></li>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5z"/></svg><span>caenghdeh@gmail.com</span></li>
+   <li class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1l-2.2 2.4z"/></svg><span>+62 812 4971 9499</span></li>
+  </ul></div>
+ </div>
+ <div class="fb2"><span>© 2024 Muafi AS (Muff). Seluruh hak cipta dilindungi undang-undang.</span><div><a href="#">Privasi &amp; Ketentuan</a><a href="#">Standar Mutu Karya</a><a href="#">Peta Situs</a></div></div>
+</div></footer>
+<div id="set" class="ov" hidden>
+ <div class="pn" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="ph2"><h2 id="st">Pengaturan</h2><button id="sc" type="button" aria-label="Tutup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <fieldset><legend>Mode Tampilan</legend>
+   <label class="op"><input type="radio" name="mode" value="light">Terang</label>
+   <label class="op"><input type="radio" name="mode" value="dark">Gelap</label>
+   <label class="op"><input type="radio" name="mode" value="system">Ikuti perangkat</label>
+  </fieldset>
+  <fieldset><legend>Palet Warna</legend>
+   <label class="op"><input type="radio" name="pal" value="bawaan"><span class="sw"><i style="background:#1f143d"></i><i style="background:#00e5a3"></i><i style="background:#f8f1ff"></i></span>Bawaan</label>
+   <label class="op"><input type="radio" name="pal" value="referensi"><span class="sw"><i style="background:#120e0b"></i><i style="background:#8e7758"></i><i style="background:#f0e9e1"></i></span>Referensi</label>
+   <label class="op"><input type="radio" name="pal" value="monokrom"><span class="sw"><i style="background:#111"></i><i style="background:#888"></i><i style="background:#fafafa"></i></span>Monokrom</label>
+   <label class="op"><input type="radio" name="pal" value="hutan"><span class="sw"><i style="background:#0f2417"></i><i style="background:#4f7a5a"></i><i style="background:#f3f6f0"></i></span>Hutan</label>
+   <p class="hint">Pilihan disimpan dan dipakai di semua halaman.</p>
+  </fieldset>
+ </div>
+</div>
+
+
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+/* ===== Menu & halaman aktif ===== */
+const drawer=$('drawer'),mb=$('mb');
+function drawerToggle(open){drawer.hidden=!open;mb.setAttribute('aria-expanded',String(open))}
+mb.onclick=()=>drawerToggle(drawer.hidden);$('dc').onclick=()=>drawerToggle(false);
+document.querySelectorAll('[data-nav-page="triangle exposure.html"]').forEach(a=>{a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();drawerToggle(false)})});
+document.addEventListener('click',e=>{if(!drawer.hidden&&!e.target.closest('.mw'))drawerToggle(false)});
+
+/* ===== Pengaturan: mode & palet (tersimpan, berlaku di semua halaman) ===== */
+const PALS=['bawaan','referensi','monokrom','hutan'],mq=matchMedia('(prefers-color-scheme:dark)');
+function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function applyTheme(){let p=stored('muff-palette'),m=stored('muff-mode');if(PALS.indexOf(p)<0)p='bawaan';if(m!=='light'&&m!=='dark')m='system';
+ root.setAttribute('data-palette',p);root.setAttribute('data-theme',m==='system'?(mq.matches?'dark':'light'):m);
+ document.querySelectorAll('input[name=pal]').forEach(i=>i.checked=i.value===p);document.querySelectorAll('input[name=mode]').forEach(i=>i.checked=i.value===m)}
+document.querySelectorAll('input[name=pal],input[name=mode]').forEach(i=>i.addEventListener('change',()=>{try{localStorage.setItem(i.name==='pal'?'muff-palette':'muff-mode',i.value)}catch(e){}applyTheme()}));
+if(mq.addEventListener)mq.addEventListener('change',applyTheme);else if(mq.addListener)mq.addListener(applyTheme);
+addEventListener('storage',applyTheme);applyTheme();
+const setBox=$('set');
+function setOpen(o){setBox.hidden=!o;if(o){drawerToggle(false);$('sc').focus()}else arm()}
+$('open-set').onclick=()=>setOpen(true);$('sc').onclick=()=>setOpen(false);
+setBox.addEventListener('click',e=>{if(e.target===setBox)setOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!setBox.hidden)setOpen(false);else if(!drawer.hidden)drawerToggle(false)}});
+
+/* ===== Header utama hilang setelah 3 detik tanpa scroll ===== */
+const hdr=$('hdr');let ht;
+function arm(){clearTimeout(ht);ht=setTimeout(hide,3000)}
+function hide(){if(!drawer.hidden||!setBox.hidden||hdr.contains(document.activeElement))return arm();root.classList.add('off')}
+function show(){if(root.classList.contains('off'))root.classList.remove('off');arm()}
+addEventListener('scroll',show,{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.clientY<=6&&root.classList.contains('off'))show()},{passive:true});
+hdr.addEventListener('focusin',show);arm();
+
+
+const ARTS={"aperture": "<article id=\"materi-aperture\" class=\"art nb\"><p class=\"alabel\">Bukaan Diafragma Lensa<\/p><h3>1. Aperture (f-stop)<\/h3><p class=\"def\"><strong>Definisi:<\/strong> Bukaan pada bilah diafragma lensa yang mengatur seberapa banyak cahaya masuk ke sensor kamera. Dinyatakan dengan angka f-stop seperti <code>f/1.4, f/1.8, f/2.8, f/4, f/5.6, f/8, f/11, f/16<\/code>.<\/p><div class=\"rows\"><div class=\"row\"><h4>Prinsip Kerja & Pengaruh<\/h4><div><ul> <li><strong>Angka f kecil (misal f/1.8):<\/strong> Bukaan besar → cahaya lebih banyak → <em>Depth of Field<\/em> (ruang tajam) dangkal (latar blur).<\/li> <li><strong>Angka f besar (misal f/11):<\/strong> Bukaan kecil → cahaya lebih sedikit → <em>Depth of Field<\/em> luas (banyak area tajam).<\/li> <li>Selain aperture, <em>Depth of Field<\/em> juga dipengaruhi oleh jarak kamera ke subjek, panjang fokal (<em>focal length<\/em>), dan ukuran sensor.<\/li> <\/ul><\/div><\/div><div class=\"row\"><h4>Contoh Penerapan<\/h4><div><ul> <li><strong>Portrait:<\/strong> Pakai f/1.8 – f/2.8 agar latar belakang blur (<em>bokeh<\/em>).<\/li> <li><strong>Landscape:<\/strong> Pakai f/8 – f/11 agar depan hingga belakang tajam.<\/li> <li><strong>Low-Light:<\/strong> Pakai bukaan besar untuk menangkap lebih banyak cahaya.<\/li> <\/ul><\/div><\/div><\/div><div class=\"cmpbox\"><p class=\"no\">Visualisasi Bukaan<\/p><div class=\"cmp\"><figure><img src=\"assets/F2.8.webp\" alt=\"Contoh foto dengan bukaan f/2.8\" loading=\"lazy\" decoding=\"async\"><span class=\"vt\">f/2.8<\/span><\/figure><figure><img src=\"assets/F8.webp\" alt=\"Contoh foto dengan bukaan f/8\" loading=\"lazy\" decoding=\"async\"><span class=\"vt\">f/8<\/span><\/figure><\/div><p>Bukaan besar: banyak cahaya masuk, latar belakang lebih blur.<\/p><\/div><\/article>", "shutter": "<article id=\"materi-shutter\" class=\"art nb\"><p class=\"alabel\">Kecepatan Rana<\/p><h3>2. Shutter Speed<\/h3><p class=\"def\"><strong>Definisi:<\/strong> Durasi sensor kamera menerima cahaya ketika rana terbuka. Contoh nilai umum: <code>1/4000s, 1/1000s, 1/500s, 1/250s, 1/60s, 1s, 5s, 30s<\/code>.<\/p><div class=\"rows\"><div class=\"row\"><h4>Prinsip Kerja & Pengaruh<\/h4><div><ul> <li><strong>Shutter speed cepat (1/1000s):<\/strong> Durasi singkat → cahaya lebih sedikit → membekukan gerakan cepat.<\/li> <li><strong>Shutter speed lambat (1s – 30s):<\/strong> Durasi lama → cahaya lebih banyak → menghasilkan efek <em>motion blur<\/em>.<\/li> <\/ul><\/div><\/div><div class=\"row\"><h4>Contoh Penerapan<\/h4><div><ul> <li>Membekukan gerakan atlet atau kendaraan yang melaju kencang (1/1000s+).<\/li> <li>Efek aliran air terjun selembut kabut atau <em>light trails<\/em> malam (1s – 15s).<\/li> <li>Teknik <em>panning<\/em>: mengikuti arah gerak subjek agar subjek tajam dan latar blur, umumnya menggunakan kecepatan rana berkisar (1/30s).<\/li> <\/ul><\/div><\/div><\/div><div class=\"cmpbox\"><p class=\"no\">Simulasi Gerakan<\/p><div class=\"cmp\"><figure><img src=\"assets/fastss.webp\" alt=\"Contoh foto dengan shutter speed cepat\" loading=\"lazy\" decoding=\"async\"><span class=\"vt\">Shutter cepat<\/span><\/figure><figure><img src=\"assets/slowss.webp\" alt=\"Contoh foto dengan shutter speed lambat\" loading=\"lazy\" decoding=\"async\"><span class=\"vt\">Shutter lambat<\/span><\/figure><\/div><p>Perbandingan hasil shutter speed cepat dan lambat.<\/p><\/div><\/article>", "iso": "<article id=\"materi-iso\" class=\"art nb\"><p class=\"alabel\">Penguatan Sinyal Sensor<\/p><h3>3. ISO<\/h3><p class=\"def\"><strong>Definisi:<\/strong> Pengaturan sensitivitas nominal sistem sensor kamera yang berkaitan dengan <strong>memanipulasi kekuatan sinyal<\/strong> hasil tangkapan cahaya. Contoh nilai: <code>ISO 50, 100, 200, 400, 800, 1600, 3200, 6400<\/code>.<\/p><div class=\"rows\"><div class=\"row\"><h4>Prinsip Kerja & Pengaruh<\/h4><div><ul> <li><strong>ISO rendah (100 – 200):<\/strong> Noise/grain sangat minim, detail halus, dan <em>dynamic range<\/em> optimal.<\/li> <li><strong>ISO tinggi (1600 – 6400):<\/strong> Menghasilkan foto lebih terang di kondisi minim cahaya dengan memanipulasi sinyal elektronik, tetapi meningkatkan noise serta menurunkan kehalusan detail.<\/li> <li><em>Catatan teknis:<\/em> Noise tidak muncul dan bertambah hanya karena ISO yang tinggi, melainkan juga karena sinyal eletronik dari sensor yang dipaksa untuk diperkuat.<\/li> <\/ul><\/div><\/div><div class=\"row\"><h4>Contoh Penerapan<\/h4><div><ul> <li><strong>ISO 100:<\/strong> Landscape di siang hari yang cerah.<\/li> <li><strong>ISO 400 – 800:<\/strong> Dokumentasi dalam ruangan atau cuaca mendung.<\/li> <li><strong>ISO 1600 – 6400:<\/strong> Fotografi malam atau saat butuh shutter speed cepat..<\/li> <\/ul><\/div><\/div><\/div><div class=\"cmpbox\"><p class=\"no\">Ilustrasi Perbandingan ISO<\/p><div class=\"cmp\"><figure><img src=\"assets/45.webp\" alt=\"Contoh gambar dengan ISO rendah, minim noise\" loading=\"lazy\" decoding=\"async\"><span class=\"vt\">ISO 100<\/span><\/figure><figure><img src=\"assets/45HISO.webp\" alt=\"Contoh gambar dengan ISO tinggi dan noise\" loading=\"lazy\" decoding=\"async\"><span class=\"vt\">ISO 6400<\/span><\/figure><\/div><\/div><\/article>"};
+const materials = {
+          focal: {
+            title: 'Zoom & Focal Length', image: '27.webp', alt: 'Contoh pengaturan kamera dan lensa',
+            caption: 'Focal length mengubah sudut pandang dan cakupan bidang pada foto.',
+            definition: '<b>Zoom</b> adalah memperbesar (zoom in) atau memperkecil (zoom out) tampilan objek pada kamera atau perangkat optik. Sedangkan <b>Focal length</b> adalah ukuran optik dalam satuan milimeter (mm) yang menentukan seberapa luas sudut pandang dan seberapa besar pembesaran objek pada sebuah lensa. Focal length pada lensa secara umum terbagi jadi 3: ultrawide-wide angle yang mencakup sudut pandang & area luas, berkisar di angka di bawah 35mm. kedua ada focal length standard/normal, yang umumnya terasa serbaguna dan menciptakan sudut pandang yang natural mendekati penglihatan manusia, beriksar antara 35-50mm. Ketiga ada tele-super telephoto, yang  mempersempit bidang pandang dan sudut pandang, dan biasa digunakan untuk memotret dari jarak jauh, berkisar di angka di atas 50mm sampai tak hingga.',
+            cards: [['Optical &amp; Digital Zoom', 'Optical zoom  adalah cara memperbesar ataupun memperkecil tampilan objek pada kamera atau perangkat optik menggunakan mekanisme pergerakan fisik lensa atau sistem optik sebelum cahaya sampai ke sensor kamera. Sedangkan digital zoom adalah zoom yang dilakukan secara digital, artinya tidak melalui proses optik, melainkan dengan malakukan zoom in ataupun zoom out secara digital.'], ['Lensa Prime &amp; Kit', 'Lensa prime yang juga dikenal dengan sebutan lensa fix memiliki satu focal length tetap, gambar yang dihasilkan cenderung lebih baik dibanting lensa kit. Sedangkan lensa kit yang sering disebut sebagai lensa zoom menyediakan rentang focal length tertentu dalam 1 bodi lensa.'], ['Perspektif', 'Dalam konteks zoom & focal length, Perspektif bisa diartikan sebagai efek jarak dan kedalaman gambar yang dipengaruhi luas sudut pandang sebagai efek dari focal length. Kedalaman perspektif juga dipengaruhi jarak dan posisi antara posisi atau jarak antara kamera, objek, background, dan foreground (jika ada)".']]
+          },
+          focus: {
+            title: 'Fokus & kedalaman ruang', image: '14.webp', alt: 'Contoh subjek dan bidang fokus dalam fotografi',
+            caption: 'Titik fokus menentukan bagian gambar yang ingin ditampilkan paling tajam.',
+            definition: '<b>Focus distance</b> ialah jarak kamera ke bidang fokus; <b>focus point</b> ialah lokasi yang dipilih tajam. AF mengatur fokus otomatis, sedangkan MF diatur manual.',
+            cards: [['Mode autofocus', 'Single AF mengunci fokus sekali; Continuous AF terus mengikuti subjek. Minimum focus distance adalah batas terdekat fokus lensa.'], ['Depth of field', 'Kedalaman ruang dipengaruhi aperture, jarak kamera, focal length, dan ukuran sensor. Bukaan besar cenderung menghasilkan area tajam lebih dangkal.'], ['Bokeh &amp; focus breathing', 'Bokeh adalah karakter area di luar fokus. Focus breathing merupakan perubahan sudut pandang ketika fokus digeser; tingkatnya bergantung desain lensa.']]
+          },
+          lens: {
+            title: 'Karakteristik lensa', image: '46.webp', alt: 'Contoh perspektif dan karakter visual lensa',
+            caption: 'Karakter optik dapat terlihat pada garis, sudut, warna, dan ketajaman foto.',
+            definition: 'Setiap lensa memiliki karakter optik yang dapat memengaruhi bentuk garis, pencahayaan sudut, warna tepi, dan ketajaman gambar.',
+            cards: [['Distorsi', '<b>Barrel</b> membengkokkan garis lurus ke luar, sedangkan <b>pincushion</b> membengkokkannya ke dalam. Perspective distortion terutama muncul akibat posisi dan jarak kamera.'], ['Vignetting &amp; flare', 'Vignetting menggelapkan sudut gambar. Lens flare muncul saat cahaya kuat memantul di dalam lensa dan dapat menurunkan kontras.'], ['Detail &amp; stabilisasi', 'Chromatic aberration menimbulkan pinggiran warna; ketajaman tepi dapat berbeda dari pusat. Difraksi pada bukaan sangat kecil melembutkan detail. OIS membantu meredam guncangan kamera, bukan gerak subjek.']]
+          },
+          sensor: {
+            title: 'Sensor & format gambar', image: '24.webp', alt: 'Kamera untuk memahami sensor dan format gambar',
+            caption: 'Ukuran sensor, proporsi bingkai, dan rentang tonal ikut menentukan hasil akhir.',
+            definition: '<b>Sensor size</b> menentukan area tangkap. Crop factor membandingkan sudut pandang terhadap format acuan untuk memperoleh focal length setara.',
+            cards: [['Aspect ratio', 'Aspect ratio menentukan proporsi bingkai, misalnya 3:2 atau 16:9; bukan perspektif foto.'], ['Dynamic range', 'Dynamic range adalah rentang detail gelap hingga terang yang dapat direkam sebelum highlight atau shadow kehilangan detail.'], ['ISO, white balance &amp; metering', 'ISO tinggi umumnya menambah noise. White balance menafsirkan warna sesuai color temperature, sedangkan metering mengukur cahaya dan exposure compensation mengoreksi hasil ukur otomatis.']]
+          },
+          motion: {
+            title: 'Rana, burst & stabilisasi', image: '39.webp', alt: 'Contoh gerakan yang ditangkap dengan kamera',
+            caption: 'Pilihan rana dan stabilisasi memengaruhi cara gerakan terekam.',
+            definition: 'Sistem rana menentukan kapan sensor merekam cahaya. Pengaturan burst dan stabilisasi membantu menghadapi subjek bergerak maupun guncangan kamera.',
+            cards: [['Mechanical &amp; electronic shutter', 'Mechanical shutter memakai tirai fisik. Electronic shutter membaca sensor secara elektronik; pada sensor bergulir, objek bergerak dapat tampak miring atau terdistorsi (rolling shutter).'], ['Burst rate', 'Burst rate menyatakan jumlah frame per detik pada continuous shooting dan membantu memilih momen terbaik dari rangkaian foto.'], ['IBIS &amp; OIS', 'IBIS menggerakkan sensor untuk meredam goyangan; OIS bekerja pada lensa. Keduanya membantu camera shake, tetapi tidak membekukan gerakan subjek.']]
+          },
+          exposure: {
+            title: 'Exposure Compensation & Metering Mode', image: '24.webp', alt: 'Kamera untuk memahami pengukuran dan koreksi eksposur',
+            caption: 'Metering mengukur cahaya, sementara exposure compensation mengoreksi hasil eksposur otomatis.',
+            definition: 'Metering membantu kamera menentukan eksposur berdasarkan cahaya yang terukur. Exposure compensation (+/− EV) digunakan untuk mengoreksi hasil pengukuran tersebut, terutama pada mode semiotomatis.',
+            cards: [['Exposure compensation (+/− EV)', 'EV positif mencerahkan foto; berguna pada salju, pantai cerah, atau latar sangat terang agar subjek tidak terlalu gelap. EV negatif menggelapkan foto dan dapat membantu menjaga detail terang pada adegan berlatar gelap.'], ['Matrix / Evaluative metering', 'Mengukur cahaya di seluruh area frame. Cocok untuk sebagian besar situasi sehari-hari dan landscape.'], ['Center-weighted &amp; spot metering', 'Center-weighted memprioritaskan bagian tengah frame, misalnya untuk portrait sederhana. Spot mengukur area kecil tertentu dan berguna pada kondisi kontras tinggi atau backlight.']]
+          }
+        };
+/* ===== Simulasi praktikum (skrip asli, kelas disesuaikan) ===== */
+window.__initLab=function(){
+'use strict';
+const root=document.getElementById('lab-teknis'); if(!root) return;
+const W=960;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const $=(s,r)=>(r||root).querySelector(s);
+const $$=(s,r)=>Array.from((r||root).querySelectorAll(s));
+const MASK='data:image/png;base64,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';
+const cands=(n,ext)=>['assets/assets%20webp/'+n+'.webp','assets/assets%20webp/'+n+'.webp','assets/'+n+'.webp','assets/'+n+'.webp',n+'.webp',n+'.webp','assets/'+n+'.'+ext,n+'.'+ext];
+const BG_SRC=cands('BG','jpg'), OBJ_SRC=cands('Object','png');
+
+/* ===== Tabel nilai ===== */
+const ISO=[50,100,200,400,800,1600,3200,6400,12800,25600];
+const SNAP=[8000,6400,5000,4000,3200,2500,2000,1600,1250,1000,800,640,500,400,320,250,200,160,125,100,80,60,50,40,30,25,20,15,13,10,8,6,5,4,3];
+const fN=i=>1.4*Math.pow(2,i/6);
+const tOf=i=>Math.pow(2,-13+i/3);
+const fmtF=n=>'f/'+(+n.toFixed(n<10?1:0));
+const sgn=(x,d)=>(x>0.0001?'+':'')+x.toFixed(d==null?1:d);
+function fmtT(t){
+  if(t>=0.4) return (t>=10?Math.round(t):+t.toFixed(1))+' s';
+  const r=1/t; let best=SNAP[0],bd=1e9;
+  for(const s of SNAP){const dd=Math.abs(Math.log(s/r)); if(dd<bd){bd=dd;best=s;}}
+  return '1/'+best+' s';
+}
+const LIGHTS=[['Siang cerah (EV 14)',14],['Mendung (EV 12)',12],['Studio / ruang terang (EV 10)',10],['Dalam ruangan (EV 7)',7],['Malam kota (EV 4)',4]];
+const DIRS={horiz:[1,0],diag:[0.82,-0.57],vert:[0,1]};
+const REF={D:2,g:0.6,gb:2.5,f:50};
+const CARD=[[.627,.736],[.422,.567],[.705,.211],[.910,.380]], CARD_C=[.666,.473], FACE=[.445,.235];
+
+/* ===== State ===== */
+const DEF={
+  mode:'M',light:10,ap:12,t:21,iso:2,comp:0,meter:'matrix',zebra:false,
+  af:'continuous',target:'face',fd:2,D:2,g:0.6,gb:2.5,blades:0,back:'studio',
+  f:50,lock:false,nat:true,dist:0,crop:1,
+  motion:'static',speed:0.6,dir:'diag',hand:false,stab:0,
+  mp:24,noise:'both',dr:14,loupe:false,
+  lens:'ideal',vig:0,ca:0,edge:0,flareOn:false,flare:0.5,flareX:0.2,
+  wb:'manual',wbK:5500,tint:0,lightK:5500
+};
+const P=Object.assign({},DEF);
+const LENSP={ideal:{vig:0,ca:0,edge:0,dist:0},kit:{vig:0.35,ca:0.3,edge:0.35,dist:0.15},vintage:{vig:0.75,ca:0.55,edge:0.65,dist:-0.25}};
+
+/* ===== Model fisis (disederhanakan) ===== */
+function derive(P){
+  const d={};
+  const isoV=ISO[P.iso], isoSt=Math.log2(isoV/100);
+  const off={matrix:-0.7,center:-0.35,spot:0}[P.meter];
+  let N=fN(P.ap), t=tOf(P.t);
+  if(P.mode==='A'){t=clamp(N*N/Math.pow(2,P.light+isoSt-P.comp-off),Math.pow(2,-13),30);}
+  else if(P.mode==='S'){N=clamp(Math.sqrt(t*Math.pow(2,P.light+isoSt-P.comp-off)),1.4,22.4);}
+  d.N=N;d.t=t;d.iso=isoV;
+  d.ell=P.light-Math.log2(N*N/t);
+  d.dev=d.ell+isoSt;
+  d.f=P.f;d.crop=P.crop;d.sw=36/P.crop;
+  d.aov=2*Math.atan(d.sw/(2*P.f))*180/Math.PI;
+  const D=Math.max(P.D,P.g+0.25);
+  d.D=D;d.dObj=D-P.g;d.dBack=D+P.gb;
+  const k=(P.f*P.crop)/REF.f;
+  d.S=clamp(k*(REF.D/D),0.05,14);
+  d.C=clamp(k*((REF.D-REF.g)/(D-P.g)),0.05,9);
+  d.B=clamp(k*((REF.D+REF.gb)/(D+P.gb)),0.05,14);
+  let fd;
+  if(P.af==='continuous'&&P.target!=='manual') fd=P.target==='card'?d.dObj:(P.target==='bg'?d.dBack:d.D);
+  else fd=P.fd;
+  d.fd=Math.max(fd,0.3);
+  const s=d.fd*1000, fm=P.f;
+  const coc=dist=>{const dd=dist*1000;const b=(fm*fm/(N*Math.max(s-fm,1)))*Math.abs(dd-s)/dd;return b/d.sw*W;};
+  d.cocO=coc(d.dObj);d.cocS=coc(d.D);d.cocB=coc(d.dBack);
+  const c=0.03/P.crop; const H=fm*fm/(N*c)+fm;
+  d.H=H/1000; d.near=s*(H-fm)/(H+s-2*fm)/1000; d.far=s<H?s*(H-fm)/(H-s)/1000:Infinity;
+  d.sig=x=>clamp(x*0.5*1.0,0,34);
+  // gerak
+  d.objBlur=P.motion==='static'?0:clamp(P.speed*W*t,0,220);
+  const stabF=Math.pow(2,-P.stab);
+  d.shake=P.hand?clamp(P.f*0.14*Math.pow(t,0.85)/d.sw*W*stabF,0,70):0;
+  // sensor
+  const ell0=DEF.light-Math.log2(Math.pow(fN(DEF.ap),2)/tOf(DEF.t));
+  d.sigN=2.2*Math.pow(P.crop,0.7)*Math.sqrt(isoV/100)*(1+0.3*Math.max(0,ell0-d.ell));
+  d.sigL=P.noise==='chroma'?0:d.sigN*0.75; d.sigC=P.noise==='luma'?0:d.sigN*0.6;
+  d.sigDiff=0.45*(0.00134*N/d.sw*W*5);
+  // optik
+  const nat=P.nat?(P.f<35?-0.16*(35-P.f)/21:(P.f>100?0.03*Math.min(1,(P.f-100)/100):0)):0;
+  d.kDist=nat+0.3*P.dist;
+  const st=Math.log2(N/1.4), wf=1+clamp((35-P.f)/35,0,1)*0.6;
+  d.vig=clamp((0.10*wf*Math.exp(-0.6*st))+P.vig*Math.exp(-0.45*st)*wf*0.95,0,0.92);
+  d.caFrac=P.ca*0.012*(0.45+0.55*Math.exp(-0.5*st));
+  d.caPx=d.caFrac*W*0.7;
+  d.edgeA=clamp(P.edge*(0.35+0.65*Math.exp(-0.55*st)),0,1);
+  d.edgeSig=2+9*P.edge;
+  return d;
+}
+const d0=derive(DEF);
+
+/* ===== Warna ===== */
+function kRGB(K){
+  K=clamp(K,1000,40000)/100; let r,g,b;
+  r=K<=66?255:329.698727446*Math.pow(K-60,-0.1332047592);
+  g=K<=66?99.4708025861*Math.log(K)-161.1195681661:288.1221695283*Math.pow(K-60,-0.0755148492);
+  b=K>=66?255:(K<=19?0:138.5177312231*Math.log(K-10)-305.0447927307);
+  return [clamp(r,1,255)/255,clamp(g,1,255)/255,clamp(b,1,255)/255];
+}
+const lin=a=>a.map(v=>Math.pow(v,2.2));
+function wbSet(P){return P.wb==='auto'?P.lightK+0.15*(5500-P.lightK):P.wbK;}
+function wbGains(P){
+  const a=lin(kRGB(P.lightK)), b=lin(kRGB(wbSet(P)));
+  let g=[a[0]/b[0],a[1]/b[1],a[2]/b[2]];
+  g[1]*=1-P.tint/100*0.3;
+  const y=0.2126*g[0]+0.7152*g[1]+0.0722*g[2];
+  return g.map(v=>v/y);
+}
+
+/* ===== Util kanvas ===== */
+const mk=()=>{const c=document.createElement('canvas');c.width=c.height=W;return c;};
+const FILTER_OK=(()=>{try{const g=mk().getContext('2d');g.filter='blur(2px)';return g.filter==='blur(2px)';}catch(e){return false;}})();
+let SMALL=null;
+function clr(c){const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';if(FILTER_OK)g.filter='none';g.clearRect(0,0,c.width,c.height);return g;}
+function blurTo(dst,src,s){
+  const g=clr(dst);
+  if(s<0.3){g.drawImage(src,0,0);return dst;}
+  if(FILTER_OK){g.filter='blur('+s.toFixed(2)+'px)';g.drawImage(src,0,0);g.filter='none';}
+  else{const n=Math.ceil(W/Math.max(2,Math.round(s*1.3)));SMALL=SMALL||document.createElement('canvas');SMALL.width=SMALL.height=n;const sg=SMALL.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(src,0,0,n,n);g.imageSmoothingQuality='high';g.drawImage(SMALL,0,0,W,W);}
+  return dst;
+}
+function accum(dst,src,pts){const g=clr(dst);for(let i=0;i<pts.length;i++){g.globalAlpha=1/(i+1);g.drawImage(src,pts[i][0],pts[i][1]);}g.globalAlpha=1;return dst;}
+function linePts(len,dx,dy,n){const a=[];for(let i=0;i<n;i++){const u=n>1?i/(n-1)-0.5:0;a.push([dx*len*u,dy*len*u]);}return a;}
+function shakePts(len,n){const a=[],ca=Math.cos(0.45),sa=Math.sin(0.45);for(let i=0;i<n;i++){const u=n>1?i/(n-1):0,x=len*(u-0.5),y=len*0.28*Math.sin(u*Math.PI*2.2);a.push([x*ca-y*sa,x*sa+y*ca]);}return a;}
+function poly(g,x,y,r,n,rot){g.beginPath();if(!n){g.arc(x,y,r,0,Math.PI*2);}else{for(let i=0;i<n;i++){const a=rot+i*2*Math.PI/n;const px=x+r*Math.cos(a),py=y+r*Math.sin(a);i?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();}}
+
+/* Mesh warp (distorsi lensa) tanpa membaca piksel, aman untuk file:// */
+function tri(g,src,x0,y0,x1,y1,x2,y2,u0,v0,u1,v1,u2,v2){
+  const dl=u0*v1+v0*u2+u1*v2-v1*u2-v0*u1-u0*v2; if(!dl)return;
+  const da=x0*v1+v0*x2+x1*v2-v1*x2-v0*x1-x0*v2, db=u0*x1+x0*u2+u1*x2-x1*u2-x0*u1-u0*x2, dc=u0*v1*x2+v0*x1*u2+x0*u1*v2-x0*v1*u2-v0*u1*x2-u0*x1*v2;
+  const dd=y0*v1+v0*y2+y1*v2-v1*y2-v0*y1-y0*v2, de=u0*y1+y0*u2+u1*y2-y1*u2-y0*u1-u0*y2, df=u0*v1*y2+v0*y1*u2+y0*u1*v2-y0*v1*u2-v0*u1*y2-u0*y1*v2;
+  const cx=(x0+x1+x2)/3, cy=(y0+y1+y2)/3, k=1.0;
+  g.save();g.beginPath();
+  g.moveTo(cx+(x0-cx)*k+2.5*Math.sign(x0-cx),cy+(y0-cy)*k+2.5*Math.sign(y0-cy));
+  g.lineTo(cx+(x1-cx)*k+2.5*Math.sign(x1-cx),cy+(y1-cy)*k+2.5*Math.sign(y1-cy));
+  g.lineTo(cx+(x2-cx)*k+2.5*Math.sign(x2-cx),cy+(y2-cy)*k+2.5*Math.sign(y2-cy));
+  g.closePath();g.clip();
+  g.transform(da/dl,dd/dl,db/dl,de/dl,dc/dl,df/dl);g.drawImage(src,0,0);g.restore();
+}
+function warp(g,src,a,z){
+  const N=22,V=[];
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){
+    const ux=i/N*2-1,uy=j/N*2-1,f=z*(1+a*(ux*ux+uy*uy));
+    V.push([(ux+1)/2*W,(uy+1)/2*W,(ux*f+1)/2*W,(uy*f+1)/2*W]);
+  }
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const A=V[j*(N+1)+i],B=V[j*(N+1)+i+1],C=V[(j+1)*(N+1)+i],D=V[(j+1)*(N+1)+i+1];
+    tri(g,src,A[0],A[1],B[0],B[1],C[0],C[1],A[2],A[3],B[2],B[3],C[2],C[3]);
+    tri(g,src,B[0],B[1],D[0],D[1],C[0],C[1],B[2],B[3],D[2],D[3],C[2],C[3]);
+  }
+}
+
+/* ===== Noise ===== */
+const NT=512, NU={l:new Float32Array(NT*NT),r:new Float32Array(NT*NT),g:new Float32Array(NT*NT),b:new Float32Array(NT*NT)};
+(function(){const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};for(let i=0;i<NT*NT;i++){NU.l[i]=rn();NU.r[i]=rn();NU.g[i]=rn();NU.b[i]=rn();}})();
+let noiseKey='',noiseCv=null;
+function getNoise(sl,sc){
+  if(sl<0.4&&sc<0.4)return null;
+  const key=sl.toFixed(1)+'_'+sc.toFixed(1);
+  if(key!==noiseKey){
+    noiseCv=noiseCv||document.createElement('canvas');noiseCv.width=noiseCv.height=NT;
+    const g=noiseCv.getContext('2d'),im=g.createImageData(NT,NT),dt=im.data;
+    for(let i=0;i<NT*NT;i++){
+      const l=NU.l[i],m=(NU.r[i]+NU.g[i]+NU.b[i])/3;
+      dt[i*4]=128+sl*l+sc*(NU.r[i]-m)*1.2;dt[i*4+1]=128+sl*l+sc*(NU.g[i]-m)*1.2;dt[i*4+2]=128+sl*l+sc*(NU.b[i]-m)*1.2;dt[i*4+3]=255;
+    }
+    g.putImageData(im,0,0);noiseKey=key;
+  }
+  return noiseCv;
+}
+
+/* ===== Aset ===== */
+let IMG_BG=null,IMG_OBJ=null,SUBJ=null,OBJC=null;
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(src);i.src=src;});}
+async function loadFirst(list){for(const s of list){try{return await loadImg(s);}catch(e){}}throw new Error('Aset tidak ditemukan');}
+async function loadAssets(){
+  const [bg,ob,mask]=await Promise.all([loadFirst(BG_SRC),loadFirst(OBJ_SRC),loadImg(MASK)]);
+  IMG_BG=bg;IMG_OBJ=ob;
+  SUBJ=mk();let g=SUBJ.getContext('2d');g.drawImage(bg,0,0,W,W);g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0,W,W);
+  OBJC=mk();OBJC.getContext('2d').drawImage(ob,0,0,W,W);
+}
+
+/* ===== Latar & Bokeh ===== */
+const LGT=(()=>{let s=11;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};const a=[];for(let i=0;i<70;i++)a.push({x:r()*1.6-0.3,y:r()*1.5-0.25,k:r(),s:0.6+r()*0.8,c:Math.floor(r()*3)});return a;})();
+const LCOL={night:['255,214,150','255,150,100','170,215,255'],tree:['235,255,170','255,255,205','190,240,150'],studio:['255,255,255','255,255,255','255,255,255']};
+function drawBackdrop(g,P,d){
+  const t=P.back;let gr;
+  if(t==='studio'){gr=g.createRadialGradient(W*.5,W*.38,W*.05,W*.5,W*.5,W*.85);gr.addColorStop(0,'#f1f1f0');gr.addColorStop(1,'#d9d9d8');}
+  else if(t==='night'){gr=g.createLinearGradient(0,0,0,W);gr.addColorStop(0,'#0f2438');gr.addColorStop(1,'#243a44');}
+  else{gr=g.createLinearGradient(0,0,0,W);gr.addColorStop(0,'#86ad74');gr.addColorStop(1,'#4f7b55');}
+  g.fillStyle=gr;g.fillRect(0,0,W,W);
+  const n=t==='studio'?16:(t==='night'?70:52), cols=LCOL[t];
+  g.globalCompositeOperation=t==='studio'?'source-over':'lighter';
+  for(let i=0;i<n;i++){
+    const L=LGT[i],px=W*0.5+d.B*(L.x-0.5)*W,py=W*0.5+d.B*(L.y-0.5)*W;
+    const r=Math.hypot(2.2*L.s,d.cocB*0.5*(0.8+0.4*L.s));
+    if(px<-r||px>W+r||py<-r||py>W+r)continue;
+    const a=clamp(0.95*Math.pow(3/r,0.55),0.16,0.9)*(t==='studio'?0.3:1);
+    poly(g,px,py,r,P.blades,L.k*3);
+    g.fillStyle='rgba('+cols[L.c]+','+a.toFixed(3)+')';g.fill();
+    if(r>6){g.strokeStyle='rgba('+cols[L.c]+','+(a*0.55).toFixed(3)+')';g.lineWidth=1.5;g.stroke();}
+  }
+  g.globalCompositeOperation='source-over';
+}
+function place(g,src,s,ax,ay){g.setTransform(s,0,0,s,W*(0.5-s*ax),W*(0.5-s*ay));g.drawImage(src,0,0);g.setTransform(1,0,0,1,0,0);}
+function anchorOf(d){const A=clamp(d.S-1,0,1);return [lerp(.5,.46,A),lerp(.5,.36,A)];}
+
+/* ===== Render satu frame ===== */
+function renderFrame(out,P,d,L){
+  const [ax,ay]=anchorOf(d), og=out.getContext('2d');
+  drawBackdrop(clr(L.back),P,d);
+  place(clr(L.sub),SUBJ,d.S,ax,ay);
+  place(clr(L.obj),OBJC,d.C,ax,ay);
+  let lb=0,ls=0,lo=0;
+  if(P.motion==='objek')lo=d.objBlur; else if(P.motion==='pan'){lb=ls=d.objBlur;lo=d.objBlur*0.05;}
+  const v=DIRS[P.dir], sc=clr(L.sc);
+  const draw=(layer,sig,len)=>{
+    let src=layer;
+    if(sig>0.3){blurTo(L.a,src,sig);src=L.a;}
+    if(len>1){accum(L.b,src,linePts(len,v[0],v[1],clamp(Math.ceil(len/1.6),2,32)));src=L.b;}
+    sc.drawImage(src,0,0);
+  };
+  draw(L.back,0,lb);draw(L.sub,d.sig(d.cocS),ls);draw(L.obj,d.sig(d.cocO),lo);
+  let cur=L.sc;
+  if(d.shake>0.8){accum(L.sc2,cur,shakePts(d.shake,clamp(Math.ceil(d.shake/1.6),2,28)));cur=L.sc2;}
+  if(d.sigDiff>0.35){blurTo(L.a,cur,d.sigDiff);cur=L.a;}
+  if(P.mp<24){const w2=Math.round(W*Math.sqrt(P.mp/24));SMALL=SMALL||document.createElement('canvas');SMALL.width=SMALL.height=w2;const sg=SMALL.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(cur,0,0,w2,w2);const g2=clr(L.b);g2.imageSmoothingEnabled=true;g2.drawImage(SMALL,0,0,W,W);cur=L.b;}
+  og.setTransform(1,0,0,1,0,0);og.globalAlpha=1;og.globalCompositeOperation='source-over';og.fillStyle='#000';og.fillRect(0,0,W,W);
+  const a=-d.kDist, z=a>0?1/(1+2*a):1;
+  if(d.caPx>0.3){
+    const chs=[['#f00',1+d.caFrac],['#0f0',1],['#00f',1-d.caFrac]];
+    for(const [col,sc2] of chs){
+      const cg=clr(L.ch);cg.drawImage(cur,0,0);cg.globalCompositeOperation='multiply';cg.fillStyle=col;cg.fillRect(0,0,W,W);cg.globalCompositeOperation='source-over';
+      const wg=clr(L.w);wg.drawImage(L.ch,0,0);warp(wg,L.ch,a,z*sc2/(1+d.caFrac));og.globalCompositeOperation='lighter';og.drawImage(L.w,0,0);
+    }
+    og.globalCompositeOperation='source-over';
+  }else if(Math.abs(a)>0.004){warp(og,cur,a,z);}
+  else og.drawImage(cur,0,0);
+  if(d.edgeA>0.02){
+    blurTo(L.e,out,d.edgeSig);const eg=L.e.getContext('2d');eg.globalCompositeOperation='destination-in';
+    const gr=eg.createRadialGradient(W/2,W/2,W*0.26,W/2,W/2,W*0.78);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,'+d.edgeA.toFixed(3)+')');
+    eg.fillStyle=gr;eg.fillRect(0,0,W,W);eg.globalCompositeOperation='source-over';og.drawImage(L.e,0,0);
+  }
+  if(d.vig>0.01){
+    og.globalCompositeOperation='multiply';const gr=og.createRadialGradient(W/2,W/2,W*0.16,W/2,W/2,W*0.78),c=Math.round(255*(1-d.vig));
+    gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgb('+c+','+c+','+c+')');og.fillStyle=gr;og.fillRect(0,0,W,W);og.globalCompositeOperation='source-over';
+  }
+  if(P.flareOn&&P.flare>0.01)drawFlare(og,P,d);
+  const nz=getNoise(d.sigL,d.sigC);
+  if(nz){og.globalCompositeOperation='overlay';og.fillStyle=og.createPattern(nz,'repeat');og.fillRect(0,0,W,W);og.globalCompositeOperation='source-over';}
+}
+function drawFlare(g,P,d){
+  const s=P.flare, sx=P.flareX*W, sy=0.1*W, cx=W/2, cy=W/2, vx=cx-sx, vy=cy-sy;
+  g.globalCompositeOperation='lighter';
+  let gr=g.createRadialGradient(sx,sy,0,sx,sy,W*1.25);gr.addColorStop(0,'rgba(255,240,220,'+(0.42*s).toFixed(3)+')');gr.addColorStop(1,'rgba(255,240,220,0)');g.fillStyle=gr;g.fillRect(0,0,W,W);
+  gr=g.createRadialGradient(sx,sy,0,sx,sy,W*0.05);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.4,'rgba(255,250,230,'+(0.8*s).toFixed(3)+')');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(sx-W*0.06,sy-W*0.06,W*0.12,W*0.12);
+  const gh=[[0.45,.05,'120,200,255'],[0.85,.035,'255,180,90'],[1.35,.08,'180,120,255'],[1.8,.045,'120,255,190'],[2.2,.11,'255,120,120']];
+  const rot=0.3;
+  for(const [t,r,c] of gh){
+    const x=sx+vx*t,y=sy+vy*t;
+    poly(g,x,y,r*W,P.blades,rot);g.fillStyle='rgba('+c+','+(0.13*s).toFixed(3)+')';g.fill();
+    g.strokeStyle='rgba('+c+','+(0.22*s).toFixed(3)+')';g.lineWidth=2;g.stroke();
+  }
+  if(d.N>=8){
+    const rays=P.blades?P.blades*(P.blades%2?2:1):8, a0=clamp((d.N-6)/16,0.1,0.8)*0.55*s;
+    g.lineWidth=1.6;
+    for(let i=0;i<rays;i++){const an=i*Math.PI*2/rays+0.2;const gr2=g.createLinearGradient(sx,sy,sx+Math.cos(an)*W*0.4,sy+Math.sin(an)*W*0.4);gr2.addColorStop(0,'rgba(255,255,240,'+a0.toFixed(3)+')');gr2.addColorStop(1,'rgba(255,255,240,0)');g.strokeStyle=gr2;g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+Math.cos(an)*W*0.4,sy+Math.sin(an)*W*0.4);g.stroke();}
+  }
+  g.globalCompositeOperation='source-over';
+}
+function newLayers(){return {back:mk(),sub:mk(),obj:mk(),a:mk(),b:mk(),sc:mk(),sc2:mk(),ch:mk(),e:mk(),w:mk()};}
+
+/* ===== Filter SVG (white balance, eksposur, dynamic range, zebra) ===== */
+function gradeSVG(id){
+  const f=(n,t)=>['R','G','B'].map(c=>'<feFunc'+c+' id="'+id+'-'+n+c+'" type="'+t+'"/>').join('');
+  return '<filter id="'+id+'" color-interpolation-filters="linearRGB" x="0" y="0" width="100%" height="100%">'+
+   '<feColorMatrix id="'+id+'-wb" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/>'+
+   '<feComponentTransfer>'+f('e','linear')+'</feComponentTransfer>'+
+   '<feComponentTransfer color-interpolation-filters="sRGB">'+f('t','table')+'</feComponentTransfer></filter>';
+}
+const zebra=(id,tbl,mat)=>'<filter id="'+id+'" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="'+tbl+'"/></feComponentTransfer><feColorMatrix type="matrix" values="'+mat+'"/></filter>';
+const T32=(hi)=>{const a=new Array(32).fill(0);a[hi?31:0]=1;return a.join(' ');};
+const defsHost=document.createElement('div');
+defsHost.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+gradeSVG('labGrade')+gradeSVG('labGradeB')+
+  zebra('labZHi',T32(true),'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0')+zebra('labZLo',T32(false),'0 0 0 0 0 0.6 0 0 0 0 1 0 0 0 0 1 0 0 0 0')+'</defs></svg>';
+root.appendChild(defsHost.firstChild);
+function applyGrade(id,P,d){
+  const g=wbGains(P);
+  $('#'+id+'-wb',document).setAttribute('values',g[0].toFixed(4)+' 0 0 0 0 0 '+g[1].toFixed(4)+' 0 0 0 0 0 '+g[2].toFixed(4)+' 0 0 0 0 0 1 0');
+  const slope=Math.pow(2,d.dev).toFixed(4);
+  const s=clamp((14-P.dr)/8,0,0.8), tv=[];
+  for(let i=0;i<=32;i++){const x=i/32,ss=x*x*(3-2*x);tv.push((x*(1-s)+s*ss).toFixed(4));}
+  for(const c of ['R','G','B']){
+    const e=document.getElementById(id+'-e'+c);e.setAttribute('slope',slope);e.setAttribute('intercept','0');
+    document.getElementById(id+'-t'+c).setAttribute('tableValues',tv.join(' '));
+  }
+}
+
+/* ===== Konten pembelajaran ===== */
+const CATS=[
+ {id:'A',icon:'exposure',name:'Exposure & Light',sum:'Berapa banyak cahaya yang direkam sensor, dan bagaimana kamera mengukurnya.',topics:[
+  ['aperture','Aperture (f-number)','Bukaan diafragma lensa. Angka f kecil = bukaan lebar.','Mengatur jumlah cahaya dan kedalaman ruang tajam.','f/1.4: lebih terang, latar blur. f/16: lebih gelap, area tajam luas.','Potret f/1.8–2.8, lanskap f/8–11.','Bukaan terlebar, eksposur tetap dijaga kamera',{mode:'A',meter:'spot',ap:0,back:'night',target:'face'}],
+  ['shutter','Shutter speed','Lama sensor menerima cahaya (1/250 s, 2 s, dst).','Mengatur cahaya sekaligus cara gerakan terekam.','Cepat: gerakan beku. Lambat: lebih terang tetapi mudah blur.','Olahraga ≥ 1/500 s; air halus ≈ 1/4 s dengan tripod.','Kartu bergerak, shutter 1/30 s',{motion:'objek',speed:1.2,t:24,mode:'M',light:12,ap:18,iso:1}],
+  ['iso','ISO','Penguatan sinyal sensor; bukan menambah cahaya.','Mengangkat kecerahan saat cahaya kurang.','ISO naik: lebih terang, noise bertambah, detail bayangan menurun.','Pakai ISO serendah mungkin; naikkan saat cahaya redup.','Naikkan ke ISO 6400',{iso:7,loupe:true,mode:'A',meter:'spot'}],
+  ['comp','Exposure compensation','Koreksi ±EV pada eksposur otomatis kamera.','Mengoreksi hasil ukur kamera, mis. latar putih jadi abu-abu.','+EV memperterang, −EV menggelapkan; kamera menyesuaikan shutter/aperture.','Latar putih/salju: coba +0,7 sampai +1 EV.','Matrix + kompensasi +0,7 EV',{mode:'A',meter:'matrix',comp:0.667}],
+  ['metering','Metering','Cara kamera mengukur cahaya adegan.','Menentukan eksposur otomatis (mode A/S).','Matrix terpengaruh latar putih → hasil lebih gelap; Spot mengukur wajah.','Subjek dan latar kontras: pakai Spot atau kompensasi.','Mode A + Matrix tanpa kompensasi',{mode:'A',meter:'matrix',comp:0}],
+  ['dr','Highlight, shadow & dynamic range','Dynamic range = rentang terang–gelap yang masih memiliki detail.','Menentukan detail yang tersisa di area terang dan gelap.','Terlalu terang: highlight clipping (putih polos). Terlalu gelap: shadow hilang.','Hindari langit/kulit memutih; ukur cahaya pada bagian penting.','Overexpose +1 EV, tampilkan clipping',{mode:'A',meter:'spot',comp:1,zebra:true}]
+ ]},
+ {id:'B',icon:'center_focus_strong',name:'Focus & Depth of Field',sum:'Di mana kamera memfokus dan seberapa dalam area tajamnya.',topics:[
+  ['af','Autofocus & manual focus','AF: kamera mengatur fokus sendiri. MF: Anda memutar fokus.','Menempatkan bidang fokus pada bagian yang penting.','Bidang di luar fokus terlihat lebih lembut/blur.','AF untuk subjek bergerak; MF untuk makro/gelap.','Fokus manual',{af:'manual',target:'bg',_focus:'bg'}],
+  ['fpoint','Focus point / area','Titik atau area di bingkai yang dijadikan acuan fokus.','Memilih subjek yang ditajamkan.','Titik di wajah → wajah tajam; titik di kartu → kartu tajam.','Potret: titik fokus di mata.','Fokus ke kartu',{af:'continuous',_focus:'card',ap:3,mode:'A',meter:'spot'}],
+  ['afmode','Single AF vs Continuous AF','Single mengunci fokus sekali; Continuous terus mengikuti subjek.','Menjaga ketajaman saat jarak berubah.','Single + subjek mendekat → fokus meleset. Continuous menyesuaikan.','Single: potret diam. Continuous: olahraga.','Single AF lalu kamera mendekat',{af:'single',_focus:'face',D:1.2,ap:3,mode:'A',meter:'spot'}],
+  ['dof','Depth of Field (DoF)','Rentang jarak yang tampak tajam.','Memisahkan subjek dari latar atau menajamkan semuanya.','Bukaan lebar, lensa tele, jarak dekat → DoF dangkal.','Potret DoF dangkal; foto grup DoF luas.','Bukaan f/1.8, fokus kartu',{mode:'A',meter:'spot',ap:2,_focus:'card',af:'continuous'}],
+  ['bokeh','Bokeh','Karakter titik cahaya yang berada di luar fokus.','Memberi latar lembut dan estetis.','Makin blur latar, makin besar cakram cahaya; bentuk ikut bilah diafragma.','Lampu kota di belakang potret.','Latar lampu malam, 85 mm f/1.8',{back:'night',mode:'A',meter:'spot',f:85,lock:true,ap:2,gb:4,_focus:'face'}],
+  ['hyper','Hyperfocal distance (lanjutan)','Jarak fokus yang membuat DoF dari separuh jarak itu sampai tak terhingga.','Memaksimalkan area tajam pada lanskap.','Bukaan kecil + lensa lebar → hyperfocal dekat.','24 mm f/8: fokus di sekitar 2,5 m.','Fokus ke hyperfocal 24 mm f/8',{f:24,lock:false,D:3,ap:15,mode:'A',meter:'spot',af:'manual',_hyper:true}]
+ ]},
+ {id:'C',icon:'zoom_in',name:'Lens & Focal Length',sum:'Sudut pandang, framing, dan perspektif. Perspektif ditentukan jarak kamera, bukan focal length saja.',topics:[
+  ['fl','Focal length & angle of view','Panjang fokus (mm). Makin kecil, sudut pandang makin lebar.','Mengatur seberapa luas adegan masuk bingkai.','Dari posisi yang sama, tele memperbesar subjek dan mempersempit bingkai.','Lanskap 14–24 mm; potret 85 mm.','24 mm dari posisi yang sama',{f:24,lock:false,D:2}],
+  ['class','Wide, normal, telephoto','Wide < 35 mm, normal ≈ 50 mm, tele > 85 mm (format full frame).','Memilih karakter visual: luas, natural, atau terkompresi.','Wide: luas dan dramatis. Tele: sempit dan fokus pada subjek.','Wide untuk interior; tele untuk detail jauh.','Telephoto 135 mm',{f:135,lock:false,D:2}],
+  ['persp','Perspektif & jarak kamera','Hubungan ukuran antarbidang akibat jarak kamera ke objek.','Mengatur kesan dekat/jauh antara kartu dan subjek.','Dekat: kartu tampak jauh lebih besar dari subjek. Jauh: ukurannya mendekati sama.','Close-up wide: hidung/tangan membesar.','24 mm dari jarak 1 m',{f:24,lock:false,D:1}],
+  ['compress','Perspective compression','Kesan jarak antarbidang tampak menyusut pada foto jarak jauh.','Membuat latar tampak dekat dan besar.','Tele dari jauh (subjek sama besar): kartu dan latar tampak lebih rapat.','Potret tele 135–200 mm.','200 mm, ukuran subjek dikunci',{f:200,lock:true}],
+  ['dist','Distorsi barrel & pincushion','Garis lurus melengkung ke luar (barrel) atau ke dalam (pincushion).','Ciri optik lensa, terutama wide dan tele.','Barrel: tengah membesar. Pincushion: tepi tertarik ke luar.','Koreksi saat memotret bangunan.','14 mm barrel kuat',{f:14,lock:false,D:0.9,dist:-0.7}]
+ ]},
+ {id:'D',icon:'speed',name:'Shutter & Motion',sum:'Gerakan objek dan guncangan kamera pada gambar. Gambar diam hanya diberi efek representatif.',topics:[
+  ['freeze','Freeze motion vs motion blur','Shutter cepat membekukan gerak; lambat menimbulkan jejak.','Mengatur kesan gerak pada foto.','Blur (px) = kecepatan objek × lama shutter.','Olahraga 1/1000 s; air mengalir 1/4 s.','Kartu bergerak: 1/2000 s',{motion:'objek',speed:1.4,mode:'M',light:14,ap:12,t:6,iso:3}],
+  ['pan','Panning','Kamera mengikuti objek bergerak pada shutter lambat.','Objek relatif tajam, latar tampak menyapu.','Latar bergaris searah gerakan; kartu tetap lebih jelas.','Kendaraan 1/30 s.','Panning 1/30 s',{motion:'pan',speed:1.2,mode:'M',light:12,ap:18,t:24,iso:1,_focus:'card'}],
+  ['long','Long exposure','Shutter detik atau lebih lama, kamera di tripod.','Merekam jejak gerak dan menambah cahaya pada gelap.','Bagian diam tetap tajam, bagian bergerak menjadi jejak.','Air terjun, jejak lampu.','Tripod 2 detik, malam',{motion:'objek',speed:0.5,hand:false,mode:'M',light:4,ap:15,t:42,iso:2,back:'night'}],
+  ['shake','Camera shake','Guncangan kamera saat memotret tanpa penyangga.','Penyebab seluruh bingkai blur, bukan hanya objek.','Makin lama shutter dan makin tele, makin terlihat. Aturan kasar: 1/focal length.','Handheld 200 mm butuh ≥ 1/250 s.','Handheld 200 mm 1/30 s',{hand:true,stab:0,f:200,lock:true,mode:'M',light:12,ap:15,t:21,iso:1}],
+  ['stab','Image stabilization (OIS/IBIS)','Lensa atau sensor bergerak mengimbangi guncangan.','Mengurangi blur akibat tangan bergetar.','Mengurangi camera shake, tetapi tidak membekukan gerak objek.','Aktifkan saat handheld, matikan di tripod.','Aktifkan IBIS 4 stop',{hand:true,stab:4,f:200,lock:true,mode:'M',light:12,ap:15,t:21,iso:1}]
+ ]},
+ {id:'E',icon:'memory',name:'Sensor & Image Quality',sum:'Noise, detail, clipping, difraksi, dan ukuran sensor.',topics:[
+  ['noise','ISO noise (luminance & chroma)','Luminance noise: butiran terang-gelap. Chroma noise: bintik warna.','Menunjukkan batas kualitas sensor pada ISO tinggi.','ISO tinggi dan cahaya sedikit → noise naik, detail halus tertutup.','Kurangi noise dengan cahaya lebih banyak.','ISO 12800 + loupe',{iso:8,loupe:true,mode:'A',meter:'spot'}],
+  ['res','Resolusi & detail','Jumlah piksel penentu detail halus.','Menentukan seberapa besar foto bisa dicetak/di-crop.','Piksel lebih sedikit → detail halus hilang saat diperbesar.','Crop foto burung: butuh resolusi tinggi.','Turunkan ke 2 MP + loupe',{mp:2,loupe:true}],
+  ['clip','Highlight & shadow clipping','Bagian terang/gelap yang kehilangan detail sepenuhnya.','Batas dynamic range sensor.','Putih/hitam polos tidak dapat dipulihkan.','Periksa zebra/histogram saat memotret.','Overexpose +1,7 EV, zebra aktif',{mode:'A',meter:'spot',comp:1.667,zebra:true}],
+  ['diff','Diffraction','Cahaya melentur pada bukaan sangat kecil.','Menjelaskan mengapa f/22 kurang tajam.','Bukaan terlalu kecil melembutkan detail; sensor kecil lebih cepat terdampak.','Lanskap tajam umumnya f/8–f/11.','Bukaan f/22',{ap:24,mode:'A',meter:'spot'}],
+  ['crop','Sensor size & crop factor','Ukuran sensor dibanding full frame (36 mm).','Mengubah sudut pandang dan karakter gambar.','Crop 2×: focal length 50 mm setara 100 mm, noise lebih tinggi. Hasil juga ditentukan lensa, jarak, aperture.','Kamera APS-C terasa lebih “tele”.','Sensor Micro Four Thirds',{crop:2}]
+ ]},
+ {id:'F',icon:'lens_blur',name:'Optical Characteristics',sum:'Ciri khas lensa: dari sudut gelap hingga flare.',topics:[
+  ['vig','Vignetting','Sudut gambar lebih gelap dari tengah.','Ciri optik; kadang dipakai sebagai efek.','Kuat pada bukaan lebar dan sudut lebar; berkurang saat diafragma diperkecil.','Lensa vintage f/1.8 untuk gaya potret.','Lensa vintage f/1.8',{lens:'vintage',vig:0.75,ca:0.55,edge:0.65,dist:-0.25,ap:2,mode:'A',meter:'spot'}],
+  ['ca','Chromatic aberration','Tepi kontras tinggi berwarna ungu/hijau.','Muncul karena warna fokus di titik berbeda.','Terlihat di tepi bingkai; berkurang saat bukaan kecil.','Bingkai, ranting di langit.','CA kuat, perbesar tepi',{ca:1,lens:'custom',ap:2,mode:'A',meter:'spot',loupe:true}],
+  ['flare','Lens flare & ghosting','Pantulan cahaya kuat di dalam lensa.','Menambah kesan cahaya atau menurunkan kontras.','Kabut dan bayangan bulat searah sumber cahaya.','Matahari di tepi bingkai.','Aktifkan sumber cahaya kuat',{flareOn:true,flare:0.7,flareX:0.2}],
+  ['sharp','Sharpness & edge softness','Ketajaman tengah vs tepi bingkai.','Menentukan keseragaman detail.','Tepi lebih lembut pada bukaan lebar; membaik saat diafragma diperkecil.','Foto grup: pakai f/5.6–8.','Tepi lembut, bukaan f/1.8',{edge:1,lens:'custom',ap:2,mode:'A',meter:'spot'}],
+  ['aberr','Coma & astigmatism (tambahan)','Titik cahaya di tepi tampak melebar atau bersayap.','Aberasi lensa wide-aperture.','Disimulasikan secara representatif lewat tepi yang melembut.','Fotografi bintang.','Lensa kit: tepi lembut',{lens:'kit',vig:0.35,ca:0.3,edge:0.35,dist:0.15}]
+ ]},
+ {id:'G',icon:'wb_sunny',name:'White Balance & Color',sum:'Bagaimana kamera menafsirkan warna cahaya saat memotret, bukan sekadar color grading.',topics:[
+  ['wb','White balance','Pengaturan agar putih tampak putih pada sumber cahaya tertentu.','Menjaga warna tampak natural.','WB tidak cocok dengan cahaya → foto terlalu oranye atau biru.','Lampu pijar: WB ~3000K.','Cahaya pijar, WB salah (5500K)',{lightK:3000,wb:'manual',wbK:5500}],
+  ['kelvin','Color temperature (Kelvin)','Ukuran warna cahaya: rendah hangat, tinggi dingin.','Acuan pengaturan WB.','Mengatur K lebih tinggi pada kamera membuat hasil lebih hangat.','Siang ≈ 5500K, mendung ≈ 6500K.','WB manual 8000K',{wb:'manual',wbK:8000}],
+  ['tint','Tint','Pergeseran hijau–magenta pada WB.','Mengoreksi cahaya seperti lampu fluorescent.','Tint + → lebih magenta, − → lebih hijau.','Neon: koreksi tint.','Tint magenta +30',{tint:30}],
+  ['awb','Auto White Balance','Kamera memperkirakan warna cahaya sendiri.','Praktis, namun bisa keliru pada adegan dominan satu warna.','Sering menyisakan sedikit warna cahaya.','Pijar + Auto WB.','Pijar dengan Auto WB',{lightK:3000,wb:'auto'}],
+  ['light','Sumber cahaya','Warna cahaya memengaruhi warna objek.','Menentukan suasana foto.','Tungsten: oranye; bayangan teduh: kebiruan.','Golden hour hangat.','Bayangan teduh, WB 5500K',{lightK:7500,wb:'manual',wbK:5500}]
+ ]}
+];
+
+/* ===== Spesifikasi kontrol ===== */
+const R=(id,p,label,min,max,step,o)=>Object.assign({id,type:'range',p,label,min,max,step},o||{});
+const SEG=(id,p,label,opts,o)=>Object.assign({id,type:'seg',p,label,opts},o||{});
+const SEL=(id,p,label,opts,o)=>Object.assign({id,type:'sel',p,label,opts},o||{});
+const CHK=(id,p,label,o)=>Object.assign({id,type:'chk',p,label},o||{});
+const idxAp=d=>6*Math.log2(d.N/1.4), idxT=d=>3*(Math.log2(d.t)+13);
+const C={
+ mode:SEG('mode','mode','Mode eksposur',[['M','Manual'],['A','Aperture Priority'],['S','Shutter Priority']],{hint:'A: kamera memilih shutter. S: kamera memilih aperture.'}),
+ light:SEL('light','light','Kondisi cahaya',LIGHTS.map(l=>[l[1],l[0]])),
+ ap:R('ap','ap','Aperture (f-number)',0,24,1,{lo:'f/1.4 lebar',hi:'f/22 sempit',val:(P,d)=>idxAp(d),fmt:(P,d)=>fmtF(d.N),dis:P=>P.mode==='S'}),
+ t:R('t','t','Shutter speed',0,54,1,{lo:'1/8000 s',hi:'30 s',val:(P,d)=>idxT(d),fmt:(P,d)=>fmtT(d.t),dis:P=>P.mode==='A'}),
+ iso:R('iso','iso','ISO',0,9,1,{lo:'ISO 50',hi:'ISO 25600',fmt:(P,d)=>'ISO '+d.iso}),
+ comp:R('comp','comp','Exposure compensation',-3,3,1/3,{lo:'−3 EV',hi:'+3 EV',fmt:P=>sgn(P.comp,1)+' EV',dis:P=>P.mode==='M',hint:'Berlaku pada mode A/S. Pada Manual Anda mengatur eksposur sendiri.'}),
+ meter:SEL('meter','meter','Metering',[['matrix','Evaluative / Matrix (rata-rata adegan)'],['center','Center-weighted'],['spot','Spot (titik wajah)']]),
+ zebra:CHK('zebra','zebra','Tampilkan peringatan clipping (merah: highlight, biru: shadow)'),
+ af:SEG('af','af','Mode fokus',[['single','Single AF'],['continuous','Continuous AF'],['manual','Manual (MF)']]),
+ target:{id:'target',type:'chips',label:'Titik fokus (atau klik pada gambar)',act:'focus',opts:[['card','Kartu'],['face','Wajah'],['bg','Latar']]},
+ fd:R('fd','fd','Jarak fokus',0.4,30,1,{log:true,lo:'0,4 m',hi:'30 m',val:(P,d)=>d.fd,fmt:(P,d)=>d.fd.toFixed(2)+' m'}),
+ D:R('D','D','Jarak kamera ke subjek',0.8,12,1,{log:true,lo:'0,8 m',hi:'12 m',val:(P,d)=>d.D,fmt:(P,d)=>d.D.toFixed(1)+' m'}),
+ g:R('g','g','Jarak kartu ke subjek',0.2,1.5,0.05,{lo:'0,2 m',hi:'1,5 m',fmt:P=>P.g.toFixed(2)+' m'}),
+ gb:R('gb','gb','Jarak latar di belakang subjek',0.5,8,0.1,{lo:'0,5 m',hi:'8 m',fmt:P=>P.gb.toFixed(1)+' m'}),
+ blades:SEL('blades','blades','Bentuk bukaan (bokeh)',[[0,'Bulat'],[5,'5 bilah'],[6,'6 bilah'],[8,'8 bilah']]),
+ back:SEL('back','back','Latar',[['studio','Studio'],['night','Lampu malam'],['tree','Pepohonan']]),
+ hyper:{id:'hyper',type:'btn',label:'Fokus ke jarak hyperfocal',act:'hyper'},
+ f:R('f','f','Focal length',14,200,1,{log:true,lo:'14 mm',hi:'200 mm',fmt:P=>Math.round(P.f)+' mm'}),
+ fchips:SEG('fchips','f','Pilih cepat',[[14,'14'],[24,'24'],[35,'35'],[50,'50'],[85,'85'],[135,'135'],[200,'200']]),
+ lock:CHK('lock','lock','Kunci ukuran subjek (jarak kamera menyesuaikan focal length)'),
+ nat:CHK('nat','nat','Sertakan distorsi bawaan lensa (wide: barrel, tele: pincushion)'),
+ dist:R('dist','dist','Distorsi lensa',-1,1,0.05,{lo:'← barrel',hi:'pincushion →',fmt:P=>P.dist===0?'netral':(P.dist<0?'barrel ':'pincushion ')+Math.abs(P.dist).toFixed(2)}),
+ aov:{id:'aov',type:'aov'},
+ motion:SEG('motion','motion','Gerakan',[['static','Statis'],['objek','Objek bergerak'],['pan','Panning']]),
+ speed:R('speed','speed','Kecepatan objek',0,2,0.05,{lo:'diam',hi:'cepat',fmt:P=>P.speed.toFixed(2)+' lebar-frame/dtk',dis:P=>P.motion==='static'}),
+ dir:SEG('dir','dir','Arah gerak',[['horiz','Horizontal'],['diag','Diagonal'],['vert','Vertikal']],{dis:P=>P.motion==='static'}),
+ hand:CHK('hand','hand','Kamera dipegang tangan (handheld, tanpa tripod)'),
+ stab:SEG('stab','stab','Stabilisasi',[[0,'Mati'],[2,'OIS ≈2 stop'],[4,'IBIS ≈4 stop'],[5,'IBIS+OIS ≈5 stop']]),
+ crop:SEL('crop','crop','Ukuran sensor',[[1,'Full frame (crop 1,0×)'],[1.5,'APS-C (1,5×)'],[2,'Micro Four Thirds (2,0×)'],[2.7,'1 inci (2,7×)']]),
+ noise:SEG('noise','noise','Jenis noise',[['both','Luma + Chroma'],['luma','Luma saja'],['chroma','Chroma saja']]),
+ mp:SEL('mp','mp','Resolusi',[[2,'2 MP'],[6,'6 MP'],[12,'12 MP'],[24,'24 MP']]),
+ dr:R('dr','dr','Dynamic range sensor',8,15,0.5,{lo:'8 stop',hi:'15 stop',fmt:P=>P.dr.toFixed(1)+' stop'}),
+ loupe:CHK('loupe','loupe','Loupe: perbesar area di bawah kursor (inspeksi detail/noise)'),
+ lens:SEL('lens','lens','Karakter lensa',[['ideal','Ideal'],['kit','Lensa kit'],['vintage','Vintage'],['custom','Kustom']]),
+ vig:R('vig','vig','Vignetting',0,1,0.05,{lo:'0',hi:'maks',fmt:(P,d)=>'efektif '+Math.round(d.vig*100)+'%'}),
+ ca:R('ca','ca','Chromatic aberration',0,1,0.05,{lo:'0',hi:'maks',fmt:(P,d)=>d.caPx.toFixed(1)+' px di sudut'}),
+ edge:R('edge','edge','Kelembutan tepi',0,1,0.05,{lo:'0',hi:'maks',fmt:(P,d)=>'efektif '+Math.round(d.edgeA*100)+'%'}),
+ flareOn:CHK('flareOn','flareOn','Sumber cahaya kuat di bingkai (matahari/lampu)'),
+ flare:R('flare','flare','Kekuatan flare',0,1,0.05,{lo:'0',hi:'maks',fmt:P=>Math.round(P.flare*100)+'%',dis:P=>!P.flareOn}),
+ flareX:R('flareX','flareX','Posisi sumber cahaya',0.05,0.95,0.05,{lo:'kiri',hi:'kanan',fmt:P=>Math.round(P.flareX*100)+'%',dis:P=>!P.flareOn}),
+ wb:SEG('wb','wb','White balance',[['auto','Auto WB'],['manual','Manual (Kelvin)']]),
+ wbK:R('wbK','wbK','Temperatur warna (WB)',2500,10000,1,{log:true,lo:'2500K',hi:'10000K',val:P=>wbSet(P),fmt:P=>Math.round(wbSet(P)/50)*50+'K'+(P.wb==='auto'?' (otomatis)':''),dis:P=>P.wb==='auto'}),
+ tint:R('tint','tint','Tint',-50,50,1,{lo:'hijau',hi:'magenta',fmt:P=>sgn(P.tint,0)}),
+ lightK:SEL('lightK','lightK','Sumber cahaya pada adegan',[[3000,'Lampu pijar (≈3000K)'],[4000,'Fluorescent (≈4000K)'],[5500,'Studio flash / siang (≈5500K)'],[6500,'Mendung (≈6500K)'],[7500,'Bayangan teduh (≈7500K)']])
+};
+const CTL=Object.values(C);
+const PANEL={
+ A:['mode','light','ap','t','iso','comp','meter','zebra'],
+ B:['af','target','fd','ap','D','g','gb','blades','back','hyper'],
+ C:['f','fchips','lock','D','nat','dist','aov'],
+ D:['motion','speed','dir','t','hand','stab','ap','iso'],
+ E:['crop','iso','noise','mp','dr','zebra','loupe','ap','aov'],
+ F:['lens','vig','ca','dist','edge','flareOn','flare','flareX','ap'],
+ G:['wb','wbK','tint','lightK']
+};
+const READ={
+ A:(P,d)=>[['Eksposur',sgn(d.dev,1)+' EV'],['Cahaya masuk vs awal',sgn(d.ell-d0.ell,1)+' stop'],['Aperture',fmtF(d.N)],['Shutter',fmtT(d.t)]],
+ B:(P,d)=>[['DoF',d.near.toFixed(2)+' – '+(isFinite(d.far)?d.far.toFixed(2):'∞')+' m'],['Hyperfocal',d.H.toFixed(1)+' m'],['Kartu',sharp(d.cocO)],['Wajah',sharp(d.cocS)],['Latar',sharp(d.cocB)]],
+ C:(P,d)=>[['Sudut pandang',d.aov.toFixed(1)+'°'],['Skala subjek',d.S.toFixed(2)+'×'],['Kartu : subjek',(d.C/d.S).toFixed(2)+'×'],['Kelas lensa',P.f*P.crop<35?'Wide':(P.f*P.crop<=70?'Normal':'Telephoto')]],
+ D:(P,d)=>[['Blur objek',d.objBlur.toFixed(0)+' px'],['Camera shake',d.shake.toFixed(0)+' px'],['Dominan',d.shake>d.objBlur&&d.shake>2?'Guncangan kamera':(d.objBlur>2?'Gerak objek':'Tajam')]],
+ E:(P,d)=>[['Noise (σ)',d.sigN.toFixed(1)],['Setara focal',Math.round(P.f*P.crop)+' mm'],['Setara aperture',fmtF(d.N*P.crop)],['Difraksi',d.sigDiff>0.35?'terlihat ('+d.sigDiff.toFixed(1)+' px)':'minim']],
+ F:(P,d)=>[['Vignetting',Math.round(d.vig*100)+'%'],['CA sudut',d.caPx.toFixed(1)+' px'],['Tepi lembut',Math.round(d.edgeA*100)+'%'],['Distorsi k',d.kDist.toFixed(2)]],
+ G:(P,d)=>{const k=wbSet(P),dk=k-P.lightK;return [['WB kamera',Math.round(k)+'K'],['Cahaya',P.lightK+'K'],['Hasil',Math.abs(dk)<250?'Netral':(dk>0?'Lebih hangat':'Lebih dingin')]];}
+};
+function sharp(px){return px<1.2?'Tajam':(px<4?'Agak lembut':(px<12?'Blur':'Sangat blur'));}
+
+/* ===== Penjelasan efek ===== */
+const blurW=px=>sharp(px).toLowerCase();
+const EX={
+ mode:(P,d)=>P.mode==='M'?'Manual: Anda mengatur aperture, shutter, dan ISO sendiri.':(P.mode==='A'?'Aperture Priority: kamera memilih shutter '+fmtT(d.t)+' agar eksposur terukur.':'Shutter Priority: kamera memilih aperture '+fmtF(d.N)+'.'),
+ light:(P,d)=>'Cahaya adegan berubah; eksposur menjadi '+sgn(d.dev,1)+' EV'+(P.mode==='M'?'. Sesuaikan aperture/shutter/ISO.':'. Kamera menyesuaikan otomatis.'),
+ ap:(P,d)=>'Aperture '+fmtF(d.N)+': cahaya '+sgn(-2*Math.log2(d.N/d0.N),1)+' stop dari awal. Latar kini '+blurW(d.cocB)+', kartu '+blurW(d.cocO)+', wajah '+blurW(d.cocS)+'.',
+ t:(P,d)=>'Shutter '+fmtT(d.t)+': cahaya '+sgn(Math.log2(d.t/d0.t),1)+' stop dari awal.'+(d.objBlur>2?' Blur objek ≈ '+d.objBlur.toFixed(0)+' px.':'')+(d.shake>2?' Guncangan kamera ≈ '+d.shake.toFixed(0)+' px.':''),
+ iso:(P,d)=>'ISO '+d.iso+': kecerahan '+sgn(Math.log2(d.iso/200),1)+' stop dari ISO 200, noise σ ≈ '+d.sigN.toFixed(1)+'.',
+ comp:(P,d)=>P.mode==='M'?'Kompensasi tidak berlaku pada Manual.':'Kompensasi '+sgn(P.comp,1)+' EV mengubah target eksposur; kamera mengatur '+(P.mode==='A'?'shutter menjadi '+fmtT(d.t):'aperture menjadi '+fmtF(d.N))+'.',
+ meter:(P,d)=>P.mode==='M'?'Metering hanya memengaruhi mode A/S.':'Metering '+P.meter+': latar terang membuat kamera cenderung menggelapkan hasil ('+sgn(d.dev,1)+' EV).',
+ zebra:()=>'Zebra: merah = highlight clipping, biru = shadow clipping.',
+ af:(P,d)=>P.af==='single'?'Single AF: fokus terkunci pada jarak '+d.fd.toFixed(2)+' m. Jika kamera/subjek bergerak, fokus bisa meleset.':(P.af==='continuous'?'Continuous AF: fokus mengikuti '+({card:'kartu',face:'wajah',bg:'latar',manual:'titik manual'})[P.target]+'.':'Manual focus: atur jarak fokus sendiri.'),
+ target:(P,d)=>'Fokus ke '+({card:'kartu',face:'wajah',bg:'latar'})[P.target]+' ('+d.fd.toFixed(2)+' m). Kartu '+blurW(d.cocO)+', wajah '+blurW(d.cocS)+', latar '+blurW(d.cocB)+'.',
+ fd:(P,d)=>'Bidang fokus di '+d.fd.toFixed(2)+' m. DoF '+d.near.toFixed(2)+'–'+(isFinite(d.far)?d.far.toFixed(2):'∞')+' m.',
+ D:(P,d)=>'Kamera '+d.D.toFixed(1)+' m dari subjek: kartu '+(d.C/d.S).toFixed(2)+'× ukuran relatifnya terhadap subjek. Jarak lebih dekat → perspektif lebih ekstrem dan DoF lebih dangkal.',
+ g:(P,d)=>'Kartu '+P.g.toFixed(2)+' m di depan subjek: makin jauh dari bidang fokus, makin blur.',
+ gb:(P,d)=>'Latar '+P.gb.toFixed(1)+' m di belakang subjek: makin jauh, bokeh makin besar dan lembut.',
+ blades:()=>'Bentuk cakram bokeh dan flare mengikuti jumlah bilah diafragma.',
+ back:()=>'Latar diganti agar bokeh terlihat jelas. Kartu dan subjek tetap sama.',
+ f:(P,d)=>Math.round(P.f)+' mm: sudut pandang '+d.aov.toFixed(1)+'°'+(P.lock?'. Jarak kamera menyesuaikan agar ukuran subjek tetap; perhatikan ukuran kartu dan latar berubah.':'. Dari jarak yang sama, subjek '+(d.S>1?'membesar':'mengecil')+' ('+d.S.toFixed(2)+'×).'),
+ lock:(P,d)=>P.lock?'Ukuran subjek dikunci: ganti focal length → kamera berpindah. Inilah penyebab perspektif berubah.':'Kunci dimatikan: focal length mengubah framing saja.',
+ nat:(P,d)=>'Distorsi bawaan: k = '+d.kDist.toFixed(2)+' (negatif = barrel).',
+ dist:(P,d)=>'Distorsi '+(d.kDist<-0.01?'barrel: garis lurus melengkung ke luar':(d.kDist>0.01?'pincushion: garis melengkung ke dalam':'netral'))+'.',
+ motion:(P,d)=>({static:'Statis: tidak ada gerakan objek.',objek:'Kartu bergerak: blur ≈ kecepatan × shutter = '+d.objBlur.toFixed(0)+' px.',pan:'Panning: kartu relatif tajam, latar menyapu '+d.objBlur.toFixed(0)+' px.'})[P.motion],
+ speed:(P,d)=>'Kecepatan lebih tinggi → jejak lebih panjang ('+d.objBlur.toFixed(0)+' px).',
+ dir:()=>'Arah blur mengikuti arah gerak.',
+ hand:(P,d)=>P.hand?'Handheld: guncangan kamera ≈ '+d.shake.toFixed(0)+' px, memengaruhi seluruh bingkai.':'Tripod: tidak ada guncangan kamera.',
+ stab:(P,d)=>'Stabilisasi '+P.stab+' stop: guncangan menjadi '+d.shake.toFixed(0)+' px. Gerak objek tidak terbantu.',
+ crop:(P,d)=>'Crop '+P.crop+'×: sudut pandang '+d.aov.toFixed(1)+'°, setara '+Math.round(P.f*P.crop)+' mm; noise dan difraksi lebih terlihat.',
+ noise:(P,d)=>'Noise luma menambah butiran; chroma menambah bintik warna.',
+ mp:(P)=>P.mp+' MP: detail halus berkurang saat diperbesar.',
+ dr:(P)=>'Dynamic range '+P.dr+' stop: makin kecil, highlight dan shadow lebih cepat kehilangan detail.',
+ loupe:()=>'Gerakkan kursor/jari pada gambar untuk memperbesar area.',
+ lens:()=>'Preset karakter lensa mengisi vignette, CA, kelembutan tepi, dan distorsi.',
+ vig:(P,d)=>'Vignetting efektif '+Math.round(d.vig*100)+'%; berkurang jika bukaan diperkecil.',
+ ca:(P,d)=>'CA ≈ '+d.caPx.toFixed(1)+' px di sudut; tepi merah/biru bergeser.',
+ edge:(P,d)=>'Tepi bingkai '+Math.round(d.edgeA*100)+'% lebih lembut dari tengah.',
+ flareOn:()=>'Sumber cahaya kuat memunculkan kabut dan ghost searah sumbu lensa.',
+ flare:(P)=>'Flare '+Math.round(P.flare*100)+'%.',
+ flareX:()=>'Posisi sumber cahaya menentukan arah ghost.',
+ wb:(P)=>P.wb==='auto'?'Auto WB memperkirakan cahaya, hasil sering belum sempurna.':'Manual WB: Anda menentukan Kelvin.',
+ wbK:(P)=>'WB '+Math.round(wbSet(P))+'K terhadap cahaya '+P.lightK+'K: '+(wbSet(P)>P.lightK+250?'hasil lebih hangat':(wbSet(P)<P.lightK-250?'hasil lebih dingin':'warna netral'))+'.',
+ tint:(P)=>'Tint '+sgn(P.tint,0)+': '+(P.tint>0?'bergeser magenta':(P.tint<0?'bergeser hijau':'netral'))+'.',
+ lightK:(P)=>'Cahaya adegan '+P.lightK+'K: '+(P.lightK<4500?'hangat, kecuali WB menyesuaikan':(P.lightK>6000?'dingin, kecuali WB menyesuaikan':'mendekati netral'))+'.'
+};
+
+/* ===== Preset ===== */
+/* ===== Aplikasi state ===== */
+let cat='A',topic=null,lastKey=null,cmp='after',split=50,mouse=null,dirty=false,READY=false;
+const STR=new Set(['mode','meter','af','target','motion','dir','noise','lens','back','wb']);
+const parseV=(k,v)=>STR.has(k)?v:Number(v);
+const distOf=(d,k)=>k==='card'?d.dObj:(k==='bg'?d.dBack:d.D);
+function lockD(){P.D=clamp(REF.D*(P.f*P.crop/REF.f),0.8,12);}
+function setP(k,v){
+  if(k==='af'){const dp=derive(P);if(v==='single')P.fd=dp.fd;if(v==='continuous'&&P.target==='manual')P.target='face';}
+  P[k]=v;lastKey=k;
+  if((k==='f'||k==='crop'||k==='lock')&&P.lock)lockD();
+  if(k==='D')P.lock=false;
+  if(k==='fd'){P.target='manual';if(P.af==='continuous')P.af='manual';}
+  if(['vig','ca','edge','dist'].includes(k))P.lens='custom';
+  if(k==='lens'&&LENSP[v])Object.assign(P,LENSP[v]);
+  schedule();
+}
+function setTarget(k){const d=derive(P);P.target=k;P.fd=clamp(distOf(d,k),0.4,30);lastKey='target';schedule();}
+const ACTS={
+  focus:v=>setTarget(v),
+  hyper:()=>{const d=derive(P);P.af='manual';P.target='manual';P.fd=clamp(d.H,0.4,30);lastKey='fd';schedule();}
+};
+
+/* ===== Builder UI ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const LBL='l-lbl';
+function ctlHTML(c){
+  const h=c.hint?'<p class="l-hint">'+c.hint+'</p>':'';
+  let b='';
+  if(c.type==='range'){
+    const mn=c.log?0:c.min,mx=c.log?1000:c.max,st=c.log?1:c.step;
+    b='<div class="l-row"><span class="'+LBL+'">'+c.label+'</span><span data-val class="l-val"></span></div>'+
+      '<input type="range" data-p="'+c.p+'" aria-label="'+esc(c.label)+'" min="'+mn+'" max="'+mx+'" step="'+st+'" class="l-slider">'+
+      '<div class="l-rng"><span>'+(c.lo||'')+'</span><span>'+(c.hi||'')+'</span></div>'+h;
+  }else if(c.type==='seg'){
+    b='<span class="'+LBL+'">'+c.label+'</span><div class="l-wrap" role="group" aria-label="'+esc(c.label)+'">'+c.opts.map(o=>'<button type="button" data-p="'+c.p+'" data-v="'+o[0]+'" class="lab-seg-btn">'+o[1]+'</button>').join('')+'</div>'+h;
+  }else if(c.type==='chips'){
+    b='<span class="'+LBL+'">'+c.label+'</span><div class="l-wrap">'+c.opts.map(o=>'<button type="button" data-act="'+c.act+'" data-v="'+o[0]+'" class="lab-seg-btn" data-chip="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+  }else if(c.type==='sel'){
+    b='<label class="'+LBL+'">'+c.label+'<select data-p="'+c.p+'" class="l-sel">'+c.opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';
+  }else if(c.type==='chk'){
+    b='<label class="l-chk"><input type="checkbox" data-p="'+c.p+'" class="l-chkbox"><span>'+c.label+'</span></label>';
+  }else if(c.type==='btn'){
+    b='<button type="button" data-act="'+c.act+'" class="l-btn"><span aria-hidden="true">◎</span>'+c.label+'</button>';
+  }else if(c.type==='aov'){
+    b='<span class="'+LBL+'">Diagram sudut pandang (tampak atas)</span><svg class="lab-aov" viewBox="0 0 300 170" role="img" aria-label="Diagram sudut pandang kamera"></svg>';
+  }
+  return '<div class="lab-ctl" data-cid="'+c.id+'">'+b+'</div>';
+}
+function buildUI(){
+  $('#lab-cats').innerHTML=CATS.map(c=>'<button type="button" data-cat="'+c.id+'" class="lab-cat"><span class="l-id">'+c.id+'</span><span>'+c.name+'</span></button>').join('');
+  $('#lab-panels').innerHTML=CATS.map(c=>'<div data-panel="'+c.id+'" class="hidden l-panel">'+PANEL[c.id].map(k=>ctlHTML(C[k])).join('<div class="l-sep"></div>')+'</div>').join('');
+}
+function renderLearn(){
+  const c=CATS.find(x=>x.id===cat);if(!topic||!c.topics.some(t=>t[0]===topic))topic=c.topics[0][0];
+  const t=c.topics.find(x=>x[0]===topic);
+  const row=(l,v)=>'<div class="l-dl"><dt class="l-cap">'+l+'</dt><dd class="l-dd">'+v+'</dd></div>';
+  $('#lab-learn').innerHTML=
+   '<div class="l-head"><span class="l-ic">'+c.id+'</span><div><span class="l-cap">Kategori '+c.id+'</span><h3 class="l-h3">'+c.name+'</h3></div></div>'+
+   '<p class="l-sum">'+c.sum+'</p>'+
+   '<div class="l-wrap">'+c.topics.map(x=>'<button type="button" data-topic="'+x[0]+'" class="lab-topic '+(x[0]===topic?'is-on':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+   '<dl>'+row('Nama',t[1])+row('Definisi',t[2])+row('Fungsi',t[3])+row('Pengaruh',t[4])+row('Contoh',t[5])+'</dl>'+
+  '';
+}
+function showCat(id){
+  cat=id;topic=null;
+  $$('[data-cat]').forEach(b=>b.classList.toggle('is-on',b.dataset.cat===id));
+  $$('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==id));
+  renderLearn();schedule();
+}
+
+/* ===== Sinkronisasi UI & hasil ===== */
+function aovSVG(d){
+  const cx=150,cy=158,sc=11,half=d.aov/2*Math.PI/180,L=12*sc,ex=Math.tan(half)*L;
+  const y=m=>cy-m*sc, wAt=m=>Math.tan(half)*m*sc;
+  const pts=[[cx,cy],[cx-ex,cy-L],[cx+ex,cy-L]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const row=(m,lab,col)=>{const w=Math.min(wAt(m),148);return '<line x1="'+(cx-w)+'" x2="'+(cx+w)+'" y1="'+y(m)+'" y2="'+y(m)+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+cx+'" cy="'+y(m)+'" r="4" fill="'+col+'"/><text x="'+(cx+8)+'" y="'+(y(m)-4)+'" font-size="9" fill="#3b4a42" font-family="Space Grotesk, sans-serif">'+lab+' · '+m.toFixed(1)+' m</text>';};
+  const wid=2*Math.tan(half)*d.D;
+  return '<clipPath id="labAovClip"><rect x="0" y="0" width="300" height="170"/></clipPath><g clip-path="url(#labAovClip)"><polygon points="'+pts+'" fill="rgba(0,229,163,0.14)" stroke="#006c4b" stroke-width="1.5"/>'+
+    row(Math.min(d.dBack,12),'Latar','#6b7b71')+row(Math.min(d.D,12),'Wajah','#1f143d')+row(Math.min(d.dObj,12),'Kartu','#ba1a1a')+'</g>'+
+    '<rect x="'+(cx-9)+'" y="'+(cy-4)+'" width="18" height="12" rx="2" fill="#1f143d"/><circle cx="'+cx+'" cy="'+(cy+2)+'" r="3" fill="#00e5a3"/>'+
+    '<text x="6" y="14" font-size="11" font-weight="700" fill="#1f143d" font-family="Space Grotesk, sans-serif">'+d.aov.toFixed(1)+'° · '+Math.round(P.f)+' mm · crop '+P.crop+'×</text>'+
+    '<text x="6" y="28" font-size="9" fill="#3b4a42" font-family="Space Grotesk, sans-serif">Lebar tercakup di subjek ≈ '+wid.toFixed(2)+' m</text>';
+}
+function syncUI(d){
+  $$('.lab-ctl').forEach(w=>{
+    const c=C[w.dataset.cid];if(!c)return;
+    if(c.type==='range'){
+      const inp=$('input',w),val=c.val?c.val(P,d):P[c.p],dis=c.dis?c.dis(P):false;
+      inp.value=c.log?Math.round(1000*Math.log(val/c.min)/Math.log(c.max/c.min)):val;
+      inp.disabled=dis;w.classList.toggle('opacity-50',dis);
+      $('[data-val]',w).textContent=c.fmt(P,d)+((c.id==='ap'||c.id==='t')&&dis?' · AUTO':'');
+    }else if(c.type==='seg'){
+      const dis=c.dis?c.dis(P):false;w.classList.toggle('opacity-50',dis);
+      $$('button',w).forEach(b=>{b.classList.toggle('is-on',String(P[c.p])===b.dataset.v);b.disabled=dis;});
+    }else if(c.type==='sel'){const s=$('select',w);if(String(s.value)!==String(P[c.p]))s.value=String(P[c.p]);}
+    else if(c.type==='chk'){const i=$('input',w),dis=c.dis?c.dis(P):false;i.checked=!!P[c.p];i.disabled=dis;w.classList.toggle('opacity-50',dis);}
+    else if(c.type==='chips'){const near=nearestPlane(d);$$('button',w).forEach(b=>b.classList.toggle('is-on',near===b.dataset.chip&&P.target!=='manual'));}
+    else if(c.type==='aov'&&(cat==='C'||cat==='E')){$('svg',w).innerHTML=aovSVG(d);}
+  });
+}
+function nearestPlane(d){
+  let best='face',bd=1e9;
+  for(const [k,dist] of [['card',d.dObj],['face',d.D],['bg',d.dBack]]){const e=Math.abs(Math.log(d.fd/dist));if(e<bd){bd=e;best=k;}}
+  return best;
+}
+function pip(pt,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>pt[1])!==(b[1]>pt[1]))&&(pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0]))ins=!ins;}return ins;}
+const BODY=[[.32,.05],[.56,.04],[.58,.28],[.78,.38],[.80,.62],[.78,1.02],[.12,1.02],[.10,.45],[.16,.28],[.28,.18]], HAND=[[.2,.14],[.4,.2],[.42,.4],[.22,.42]];
+function hit(nx,ny,d){
+  const [ax,ay]=anchorOf(d);
+  const card=CARD.map(p=>[.5+d.C*(p[0]-ax),.5+d.C*(p[1]-ay)]);
+  if(pip([nx,ny],card))return 'card';
+  const q=[(nx-.5)/d.S+ax,(ny-.5)/d.S+ay];
+  return (pip(q,BODY)||pip(q,HAND))?'face':'bg';
+}
+function updateMarker(d){
+  const [ax,ay]=anchorOf(d),near=nearestPlane(d),m=$('#lab-marker');
+  let p;
+  if(near==='card')p=[.5+d.C*(CARD_C[0]-ax),.5+d.C*(CARD_C[1]-ay)];
+  else if(near==='face')p=[.5+d.S*(FACE[0]-ax),.5+d.S*(FACE[1]-ay)];
+  else p=[.5+d.B*0.35,.5-d.B*0.33];
+  p=[clamp(p[0],.07,.93),clamp(p[1],.07,.93)];
+  const cocs={card:d.cocO,face:d.cocS,bg:d.cocB};
+  m.style.left=p[0]*100+'%';m.style.top=p[1]*100+'%';
+  m.classList.toggle('is-miss',cocs[near]>2.5);
+  m.style.display=(cmp==='before')?'none':'block';
+  m.title=near==='card'?'Titik fokus: kartu':(near==='face'?'Titik fokus: wajah':'Titik fokus: latar');
+}
+function changes(d){
+  const a=[];
+  if(P.mode!=='M')a.push('Mode '+P.mode);
+  if(Math.abs(d.N-d0.N)>0.01)a.push(fmtF(d.N));
+  if(Math.abs(Math.log2(d.t/d0.t))>0.05)a.push(fmtT(d.t));
+  if(d.iso!==d0.iso)a.push('ISO '+d.iso);
+  if(P.light!==DEF.light)a.push('Cahaya EV '+P.light);
+  if(Math.abs(P.f-DEF.f)>0.5)a.push(Math.round(P.f)+' mm');
+  if(Math.abs(d.D-d0.D)>0.05)a.push('Jarak '+d.D.toFixed(1)+' m');
+  if(P.crop!==1)a.push('Crop '+P.crop+'×');
+  if(Math.abs(d.fd-d0.fd)>0.05||P.af!=='continuous')a.push('Fokus '+d.fd.toFixed(1)+' m');
+  if(P.back!=='studio')a.push('Latar '+P.back);
+  if(P.motion!=='static')a.push('Gerak: '+P.motion);
+  if(P.hand)a.push('Handheld');
+  if(P.mp<24)a.push(P.mp+' MP');
+  if(P.lens!=='ideal')a.push('Lensa '+P.lens);
+  if(P.flareOn)a.push('Flare');
+  if(P.lightK!==DEF.lightK||P.wb!=='manual'||P.wbK!==DEF.wbK||P.tint)a.push('WB/warna');
+  if(Math.abs(d.dev-d0.dev)>0.15)a.push('Eksposur '+sgn(d.dev,1)+' EV');
+  return a;
+}
+function paintInfo(d){
+  const g=wbSet(P);
+  const strip=[['Focal',Math.round(P.f)+' mm'],['Aperture',fmtF(d.N)],['Shutter',fmtT(d.t)],['ISO',d.iso],['WB',Math.round(g/50)*50+'K'],['Jarak',d.D.toFixed(1)+' m'],['Fokus',d.fd.toFixed(1)+' m']];
+  $('#lab-strip').innerHTML=strip.map(s=>'<div class="l-cell"><div class="l-cell-k">'+s[0]+'</div><div class="l-cell-v">'+s[1]+'</div></div>').join('');
+  const dev=clamp(d.dev,-3,3);
+  $('#lab-meter-dot').style.left=((dev+3)/6*100)+'%';
+  const lab=Math.abs(d.dev)<=0.5?'Seimbang':(d.dev>0?'Overexposed':'Underexposed');
+  $('#lab-meter-txt').textContent=lab+' ('+sgn(d.dev,1)+' EV)';
+  $('#lab-meter-txt').className='l-badge '+(Math.abs(d.dev)<=0.5?'ok':(d.dev>0?'over':'under'));
+  $('#lab-read').innerHTML=READ[cat](P,d).map(r=>'<div class="l-rd"><div class="l-rd-k">'+r[0]+'</div><div class="l-rd-v">'+r[1]+'</div></div>').join('');
+  $('#lab-explain').textContent=lastKey&&EX[lastKey]?EX[lastKey](P,d):'Ubah parameter untuk melihat efeknya pada foto.';
+  const ch=changes(d);
+  $('#lab-changes').innerHTML=ch.length?ch.map(x=>'<span class="l-chg">'+esc(x)+'</span>').join(''):'<span class="l-none">Sama dengan kondisi awal</span>';
+}
+
+/* ===== Render loop ===== */
+let MAIN=null,LAY=null;
+function schedule(){if(dirty)return;dirty=true;requestAnimationFrame(frame);}
+function frame(){
+  dirty=false;if(!READY)return;
+  const d=derive(P),out=$('#lab-out');
+  renderFrame(out,P,d,LAY);
+  applyGrade('labGrade',P,d);
+  const zh=$('#lab-zhi'),zl=$('#lab-zlo');
+  if(P.zebra){[zh,zl].forEach(z=>{const g=z.getContext('2d');g.clearRect(0,0,W,W);g.drawImage(out,0,0);z.style.display='block';});}
+  else{zh.style.display='none';zl.style.display='none';}
+  syncUI(d);updateMarker(d);paintInfo(d);
+  if(mouse)paintLoupe();
+}
+function paintLoupe(){
+  const lp=$('#lab-loupe');
+  if(!P.loupe||!mouse){lp.style.display='none';return;}
+  const g=lp.getContext('2d'),sz=64,x=clamp(mouse.x*W-sz/2,0,W-sz),y=clamp(mouse.y*W-sz/2,0,W-sz);
+  g.imageSmoothingEnabled=false;g.clearRect(0,0,160,160);g.drawImage($('#lab-out'),x,y,sz,sz,0,0,160,160);
+  lp.style.display='block';lp.style.left=mouse.x>0.5?'8px':'auto';lp.style.right=mouse.x>0.5?'auto':'8px';
+}
+function setCmp(m){
+  cmp=m;
+  $$('[data-cmp]').forEach(b=>b.classList.toggle('is-on',b.dataset.cmp===m));
+  const bf=$('#lab-before'),ln=$('#lab-line'),sp=$('#lab-split-wrap');
+  bf.style.display=m==='after'?'none':'block';
+  bf.style.clipPath=m==='before'?'none':'inset(0 '+(100-split)+'% 0 0)';
+  ln.style.display=m==='split'?'block':'none';ln.style.left=split+'%';
+  sp.classList.toggle('hidden',m!=='split');
+  $('#lab-tag-b').style.display=m==='after'?'none':'block';
+  $('#lab-tag-a').style.display=m==='before'?'none':'block';
+  schedule();
+}
+
+/* ===== Event ===== */
+function bind(){
+  const params=$('.lab-params');
+  root.addEventListener('input',e=>{
+    const el=e.target;if(el.type!=='range'||!el.dataset.p)return;
+    const c=C[el.closest('.lab-ctl').dataset.cid];let v=Number(el.value);
+    if(c.log)v=c.min*Math.pow(c.max/c.min,v/1000);
+    setP(c.p,v);
+  });
+  root.addEventListener('change',e=>{
+    const el=e.target;if(!el.dataset||!el.dataset.p)return;
+    if(el.type==='checkbox')setP(el.dataset.p,el.checked);
+    else if(el.tagName==='SELECT')setP(el.dataset.p,parseV(el.dataset.p,el.value));
+  });
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b){return;}
+    if(b.dataset.cat)return showCat(b.dataset.cat);
+    if(b.dataset.topic){topic=b.dataset.topic;return renderLearn();}
+    if(b.dataset.cmp)return setCmp(b.dataset.cmp);
+    if(b.dataset.act)return ACTS[b.dataset.act](b.dataset.v);
+    if(b.dataset.p&&!b.disabled)setP(b.dataset.p,parseV(b.dataset.p,b.dataset.v));
+  });
+  $('#lab-split').addEventListener('input',e=>{split=Number(e.target.value);setCmp('split');});
+  const st=$('#lab-stage');
+  st.addEventListener('click',e=>{
+    if(!READY)return;const r=st.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+    setTarget(hit(nx,ny,derive(P)));if(P.af==='continuous'&&P.target==='manual')P.target='face';
+  });
+  const mv=e=>{const r=st.getBoundingClientRect();mouse={x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)};if(P.loupe)paintLoupe();};
+  st.addEventListener('pointermove',mv);st.addEventListener('pointerdown',mv);
+  st.addEventListener('pointerleave',()=>{mouse=null;$('#lab-loupe').style.display='none';});
+}
+
+/* ===== Init ===== */
+buildUI();bind();
+$('#lab-out').style.filter='url(#labGrade)';$('#lab-loupe').style.filter='url(#labGrade)';
+$('#lab-before').style.filter='url(#labGradeB)';
+$('#lab-zhi').style.filter='url(#labGrade) url(#labZHi)';$('#lab-zlo').style.filter='url(#labGrade) url(#labZLo)';
+showCat('A');setCmp('after');
+loadAssets().then(()=>{
+  LAY=newLayers();
+  const bl=newLayers();renderFrame($('#lab-before'),DEF,d0,bl);applyGrade('labGradeB',DEF,d0);
+  READY=true;$('#lab-msg').style.display='none';schedule();
+}).catch(()=>{
+  $('#lab-msg').innerHTML='<div class="l-msgin">Gambar <b>BG.webp</b> dan <b>Object.webp</b> belum ditemukan. Letakkan keduanya di folder <code>assets/assets webp/</code> (atau <code>assets/</code>) lalu muat ulang halaman.</div>';
+});
+};
+(function(){const el=$('lab-teknis');let on=false;function go(){if(on)return;on=true;window.__initLab()}
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go()}},{rootMargin:'600px'});io.observe(el)}else go()})();
+/* ===== Fade 0,5 dtk untuk materi ===== */
+const FD={};
+function adj(el){const t=el.getBoundingClientRect().top;if(t<100||t>innerHeight*.75)scrollTo({top:t+scrollY-130,behavior:'instant'})}
+function swap(el,fn){const first=!el.firstChild;clearTimeout(FD[el.id]);el.classList.add('o');if(first)el.classList.add('nt');
+ FD[el.id]=setTimeout(()=>{fn();if(!first)adj(el);void el.offsetWidth;el.classList.remove('nt');requestAnimationFrame(()=>el.classList.remove('o'))},first?0:500)}
+const mOut=$('mOut'),mTabs=[].slice.call(document.querySelectorAll('.tab'));let mCur=null;
+function pickM(k){if(k===mCur)return;mCur=k;mTabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.k===k)));swap(mOut,()=>{mOut.innerHTML=ARTS[k]})}
+mTabs.forEach((t,i)=>{t.onclick=()=>pickM(t.dataset.k);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=mTabs[(i+d+mTabs.length)%mTabs.length];n.focus();pickM(n.dataset.k)}}});
+pickM('aperture');
+const advOut=$('advOut'),advBtns=[].slice.call(document.querySelectorAll('.ti'));let advCur=null;
+function advHTML(it){return `<article class="art nb"><p class="alabel"><b>Materi Lanjutan</b> · Cara Kamera &amp; Lensa dalam Membuat Karakter Foto</p><h3>${it.title}</h3><p class="def">${it.definition}</p><figure><div class="ph"><img src="assets/assets%20webp/${it.image}" alt="${it.alt}" loading="lazy" decoding="async"></div><figcaption>${it.caption}</figcaption></figure><div class="rows">${it.cards.map(c=>`<div class="row"><h4>${c[0]}</h4><div><p>${c[1]}</p></div></div>`).join('')}</div></article>`}
+function pickA(k){if(!materials[k])return;if(k===advCur){advCur=null;advBtns.forEach(b=>b.setAttribute('aria-pressed','false'));swap(advOut,()=>{advOut.innerHTML='' });return}advCur=k;advBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.material===k)));swap(advOut,()=>{advOut.innerHTML=advHTML(materials[k])})}
+advBtns.forEach(b=>b.onclick=()=>pickA(b.dataset.material));
+const stopBox=document.querySelector('#diagram-eksposur .call');
+if(stopBox){stopBox.classList.add('stop-wide');const cx=document.querySelector('#diagram-eksposur .cx');if(cx&&cx.parentNode)cx.parentNode.insertBefore(stopBox,cx.nextSibling);}
+</script>
+</body>
+</html>
