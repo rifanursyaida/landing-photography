@@ -229,6 +229,7 @@ legend{padding:0 8px 0 0;font-weight:700}
 .ref-link:hover span{transform:translateX(4px)}
 @media(min-width:768px){.ref-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px}.ref-photo{justify-self:center}.reference{border-top:0}}
 </style>
+<script src="protect.js" defer></script>
 </head>
 <body>
 <header class="top" id="hdr">
@@ -337,6 +338,35 @@ legend{padding:0 8px 0 0;font-weight:700}
  </div>
 </div>
 
+<script>
+(()=>{
+ const reward='https://pixeldrain.com/u/f9CnUqg';
+ const calculate=(op,a,b)=>{
+  a=Number(a);b=Number(b);
+  const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?a/b:NaN;
+  return Number.isFinite(n)&&n===0?1:0;
+ };
+ const random=()=>Math.floor(Math.random()*2001)-1000;
+ const game={body:[[0,0],[-1,0],[-2,0]],direction:[1,0],food:[4,0],length:3,over:false,won:false};
+ const placeFood=()=>{game.food=[random(),random()]};
+ const input=key=>{
+  if(game.over)return;
+  if(key==='up')placeFood();
+  else if(key==='down')game.direction=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)];
+  else if(key==='left'||key==='right')game.over=true;
+ };
+ const tick=()=>{
+  if(game.over)return;
+  const head=[game.body[0][0]+game.direction[0],game.body[0][1]+game.direction[1]];
+  if(game.body.some(([x,y])=>x===head[0]&&y===head[1])){game.over=true;return}
+  game.body.unshift(head);
+  if(head[0]===game.food[0]&&head[1]===game.food[1]){game.length++;placeFood()}
+  else game.body.pop();
+  return game.body;
+ };
+ Object.defineProperty(window,'__muffTools',{value:Object.freeze({calculate,input,tick,game,claim:()=>game.won?reward:null}),configurable:false});
+})();
+</script>
 
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement;

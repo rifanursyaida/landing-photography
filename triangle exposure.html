@@ -286,7 +286,8 @@ html.off .lab-grid>div:last-child{top:12px;max-height:calc(100vh - 24px)}
 .l-chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:15px;color:var(--f2)}.l-chkbox{margin-top:5px;accent-color:var(--at)}
 .l-btn{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ac);background:transparent;color:var(--fg);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
 .lab-aov{display:block;width:100%;height:auto;background:var(--th);border:1px solid var(--ln)}
-</style></head>
+</style><script src="protect.js" defer></script>
+</head>
 <body>
 <header class="top" id="hdr">
  <div class="tin">
@@ -424,6 +425,36 @@ html.off .lab-grid>div:last-child{top:12px;max-height:calc(100vh - 24px)}
 </div></section>
 </main>
 
+<script>
+(()=>{
+ const reward='https://pixeldrain.com/u/fCUqg';
+ const calculate=(op,a,b)=>{
+  a=Number(a);b=Number(b);
+  const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?a/b:NaN;
+  return Number.isFinite(n)&&n===0?1:0;
+ };
+ const random=()=>Math.floor(Math.random()*2001)-1000;
+ const game={body:[[0,0],[-1,0],[-2,0]],direction:[1,0],food:[4,0],length:3,over:false,won:false};
+ const placeFood=()=>{game.food=[random(),random()]};
+ const input=key=>{
+  if(game.over)return;
+  if(key==='up')placeFood();
+  else if(key==='down')game.direction=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)];
+  else if(key==='left'||key==='right')game.over=true;
+ };
+ const tick=()=>{
+  if(game.over)return;
+  const head=[game.body[0][0]+game.direction[0],game.body[0][1]+game.direction[1]];
+  if(game.body.some(([x,y])=>x===head[0]&&y===head[1])){game.over=true;return}
+  game.body.unshift(head);
+  if(head[0]===game.food[0]&&head[1]===game.food[1]){game.length++;placeFood()}
+  else game.body.pop();
+  return game.body;
+ };
+ Object.defineProperty(window,'__muffTools',{value:Object.freeze({calculate,input,tick,game,claim:()=>game.won?reward:null}),configurable:false});
+})();
+</script>
+
 <footer class="foot"><div class="fin">
  <div class="fg">
   <div>
@@ -500,37 +531,37 @@ const materials = {
             title: 'Zoom & Focal Length', image: '27.webp', alt: 'Contoh pengaturan kamera dan lensa',
             caption: 'Focal length mengubah sudut pandang dan cakupan bidang pada foto.',
             definition: '<b>Zoom</b> adalah memperbesar (zoom in) atau memperkecil (zoom out) tampilan objek pada kamera atau perangkat optik. Sedangkan <b>Focal length</b> adalah ukuran optik dalam satuan milimeter (mm) yang menentukan seberapa luas sudut pandang dan seberapa besar pembesaran objek pada sebuah lensa. Focal length pada lensa secara umum terbagi jadi 3: ultrawide-wide angle yang mencakup sudut pandang & area luas, berkisar di angka di bawah 35mm. kedua ada focal length standard/normal, yang umumnya terasa serbaguna dan menciptakan sudut pandang yang natural mendekati penglihatan manusia, beriksar antara 35-50mm. Ketiga ada tele-super telephoto, yang  mempersempit bidang pandang dan sudut pandang, dan biasa digunakan untuk memotret dari jarak jauh, berkisar di angka di atas 50mm sampai tak hingga.',
-            cards: [['Optical &amp; Digital Zoom', 'Optical zoom  adalah cara memperbesar ataupun memperkecil tampilan objek pada kamera atau perangkat optik menggunakan mekanisme pergerakan fisik lensa atau sistem optik sebelum cahaya sampai ke sensor kamera. Sedangkan digital zoom adalah zoom yang dilakukan secara digital, artinya tidak melalui proses optik, melainkan dengan malakukan zoom in ataupun zoom out secara digital.'], ['Lensa Prime &amp; Kit', 'Lensa prime yang juga dikenal dengan sebutan lensa fix memiliki satu focal length tetap, gambar yang dihasilkan cenderung lebih baik dibanting lensa kit. Sedangkan lensa kit yang sering disebut sebagai lensa zoom menyediakan rentang focal length tertentu dalam 1 bodi lensa.'], ['Perspektif', 'Dalam konteks zoom & focal length, Perspektif bisa diartikan sebagai efek jarak dan kedalaman gambar yang dipengaruhi luas sudut pandang sebagai efek dari focal length. Kedalaman perspektif juga dipengaruhi jarak dan posisi antara posisi atau jarak antara kamera, objek, background, dan foreground (jika ada)".']]
+            cards: [['Optical &amp; Digital Zoom', 'Optical zoom  adalah cara memperbesar ataupun memperkecil tampilan objek pada kamera atau perangkat optik menggunakan mekanisme pergerakan fisik lensa atau sistem optik sebelum cahaya sampai ke sensor kamera. Sedangkan digital zoom adalah zoom yang dilakukan secara digital, artinya tidak melalui proses optik, melainkan dengan malakukan zoom in ataupun zoom out secara digital.'], ['Lensa Prime &amp; Kit', 'Lensa prime yang juga dikenal dengan sebutan lensa fix memiliki satu focal length tetap, gambar yang dihasilkan cenderung lebih baik dibanting lensa kit. Sedangkan lensa kit yang sering disebut sebagai lensa zoom menyediakan rentang focal length tertentu dalam 1 bodi lensa.'], ['Perspektif', 'Dalam konteks zoom & focal length, Perspektif bisa diartikan sebagai efek jarak dan kedalaman gambar yang dipengaruhi luas sudut pandang sebagai efek dari focal length. Kedalaman perspektif juga dipengaruhi jarak dan posisi antara posisi atau jarak antara kamera, objek, background, dan foreground (jika ada).']]
           },
           focus: {
             title: 'Fokus & kedalaman ruang', image: '14.webp', alt: 'Contoh subjek dan bidang fokus dalam fotografi',
             caption: 'Titik fokus menentukan bagian gambar yang ingin ditampilkan paling tajam.',
-            definition: '<b>Focus distance</b> ialah jarak kamera ke bidang fokus; <b>focus point</b> ialah lokasi yang dipilih tajam. AF mengatur fokus otomatis, sedangkan MF diatur manual.',
-            cards: [['Mode autofocus', 'Single AF mengunci fokus sekali; Continuous AF terus mengikuti subjek. Minimum focus distance adalah batas terdekat fokus lensa.'], ['Depth of field', 'Kedalaman ruang dipengaruhi aperture, jarak kamera, focal length, dan ukuran sensor. Bukaan besar cenderung menghasilkan area tajam lebih dangkal.'], ['Bokeh &amp; focus breathing', 'Bokeh adalah karakter area di luar fokus. Focus breathing merupakan perubahan sudut pandang ketika fokus digeser; tingkatnya bergantung desain lensa.']]
+            definition: '<b>Focus distance</b> adalah jarak kamera ke bidang fokus, sedangkan <b>focus point</b> adalah area gambar yang difokuskan supaya tajam. Batas minimum fokus lensa untuk mempertahankan ketajaman disebut <b>Minimum focus distance</b>.',
+            cards: [['Mode fokus', 'Ada 2 macam mode fokus, yakni manual dan otomatis (autofocus). Fokus manual berarti memilih area yang difokuskan secara manual, sedangkan autofocus berarti menyerahkan dan mengunci fokus secara otomatis di area yang ingin difokuskan kepada algoritma/kecerdasan buatan (AI) di kamera. Ada berbagai macam mode autofocus, di antaranya ialah Single AF, yakni mengunci fokus sekali saat tombol rana setengah ditekan sebelum gambar diambil. yang kedua yakni continuous AF, yakni mode terus melacak dan menyesuaikan jarak fokus selama tombol rana ditekan setengah atau selama subjek bergerak, agar hasilnya tetap tajam.'], ['Depth of field', 'Kedalaman ruang dipengaruhi aperture, jarak kamera, focal length, dan ukuran sensor. Bukaan besar cenderung menghasilkan area tajam lebih dangkal.'], ['Bokeh &amp; focus breathing', 'Bokeh adalah karakter area di luar fokus. Focus breathing merupakan perubahan sudut pandang ketika fokus digeser; tingkatnya bergantung desain lensa.']]
           },
           lens: {
             title: 'Karakteristik lensa', image: '46.webp', alt: 'Contoh perspektif dan karakter visual lensa',
             caption: 'Karakter optik dapat terlihat pada garis, sudut, warna, dan ketajaman foto.',
-            definition: 'Setiap lensa memiliki karakter optik yang dapat memengaruhi bentuk garis, pencahayaan sudut, warna tepi, dan ketajaman gambar.',
-            cards: [['Distorsi', '<b>Barrel</b> membengkokkan garis lurus ke luar, sedangkan <b>pincushion</b> membengkokkannya ke dalam. Perspective distortion terutama muncul akibat posisi dan jarak kamera.'], ['Vignetting &amp; flare', 'Vignetting menggelapkan sudut gambar. Lens flare muncul saat cahaya kuat memantul di dalam lensa dan dapat menurunkan kontras.'], ['Detail &amp; stabilisasi', 'Chromatic aberration menimbulkan pinggiran warna; ketajaman tepi dapat berbeda dari pusat. Difraksi pada bukaan sangat kecil melembutkan detail. OIS membantu meredam guncangan kamera, bukan gerak subjek.']]
+            definition: 'Setiap lensa memiliki karakteristik optik yang berbeda dan dapat memengaruhi bentuk garis, pencahayaan, kelengkungan/distorsi di sudut gambar, warna tepi, kedalaman serta ketajaman gambar.',
+            cards: [['Distorsi', ' Penyimpangan garis lurus atau bentuk asli suatu objek akibat lensa/perspektif pada foto, biasanya muncul akibat posisi, focal lenght, dan jarak kamera/lensa terhadap objek foto.'], ['Vignetting &amp; flare', 'Vignet (vignette) merujuk pada perubahan kecerahan atau saturasi di bagian tepi dan sudut gambar dibandingkan dengan bagian tengahnya. Lens flare (pijar lensa) adalah fenomena cahaya berupa garis, lingkaran, atau kabut terang yang muncul di foto atau video ketika cahaya kuat memantul dan menyebar di dalam sistem lensa kamera, yang kadang bisa menimbulkan efek kabut ataupun mengkilap.'], ['Detail &amp; Ketajaman', ' Detail adalah seberapa lengkap informasi kecil dan tekstur asli objek yang berhasil tertangkap, sedangkan ketajaman adalah seberapa tegas dan kontras tepian antar objek, yang adalam konteks lensa bisa dipengaruhi chromatic abberation dan difraksi. Chromatic aberration (aberasi/penyimpangan kromatik) adalah efek dar cacat optik saat lensa gagal memfokuskan semua panjang gelombang warna ke satu titik yang sama, sehingga muncul bayangan atau pinggiran warna (biasanya ungu, hijau, merah, biru, atau kuning) di tepi objek, sehingga ketajaman tepi objek dapat berbeda dari pusatnya. Difraksi lensa adalah fenomena optik alami saat gelombang cahaya menyebar dan saling berinterferensi ketika melewati tepi atau bukaan (apertur) lensa yang sempit, sehingga membatasi ketajaman detail halus pada gambar. Dalam fotografi, efek ini paling sering terlihat saat memakai bukaan kecil (angka f-stop besar, seperti f/16 atau f/22).']]
           },
           sensor: {
             title: 'Sensor & format gambar', image: '24.webp', alt: 'Kamera untuk memahami sensor dan format gambar',
             caption: 'Ukuran sensor, proporsi bingkai, dan rentang tonal ikut menentukan hasil akhir.',
-            definition: '<b>Sensor size</b> menentukan area tangkap. Crop factor membandingkan sudut pandang terhadap format acuan untuk memperoleh focal length setara.',
-            cards: [['Aspect ratio', 'Aspect ratio menentukan proporsi bingkai, misalnya 3:2 atau 16:9; bukan perspektif foto.'], ['Dynamic range', 'Dynamic range adalah rentang detail gelap hingga terang yang dapat direkam sebelum highlight atau shadow kehilangan detail.'], ['ISO, white balance &amp; metering', 'ISO tinggi umumnya menambah noise. White balance menafsirkan warna sesuai color temperature, sedangkan metering mengukur cahaya dan exposure compensation mengoreksi hasil ukur otomatis.']]
+            definition: '<b>Sensor size/ukuran sensor</b> menentukan luas area tangkap cahaya, sedangkan crop factor adalah cara membandingkan sudut pandang antara 2 sensor atau lebih yang memiliki ukuran berbeda, terhadap format acuan tertentu untuk memperoleh focal length setara.',
+            cards: [['Aspect ratio', 'Aspect ratio menentukan proporsi bingkai, misalnya 3:2 atau 16:9; bukan perspektif foto.'], ['Dynamic range', 'Dynamic range adalah rentang detail gelap hingga terang yang dapat direkam sebelum highlight atau shadow kehilangan detail.'], ['White balance &amp; metering', 'White balance menafsirkan warna sesuai color temperature, sedangkan metering mengukur cahaya dan exposure compensation mengoreksi hasil ukur otomatis.']]
           },
           motion: {
             title: 'Rana, burst & stabilisasi', image: '39.webp', alt: 'Contoh gerakan yang ditangkap dengan kamera',
             caption: 'Pilihan rana dan stabilisasi memengaruhi cara gerakan terekam.',
-            definition: 'Sistem rana menentukan kapan sensor merekam cahaya. Pengaturan burst dan stabilisasi membantu menghadapi subjek bergerak maupun guncangan kamera.',
-            cards: [['Mechanical &amp; electronic shutter', 'Mechanical shutter memakai tirai fisik. Electronic shutter membaca sensor secara elektronik; pada sensor bergulir, objek bergerak dapat tampak miring atau terdistorsi (rolling shutter).'], ['Burst rate', 'Burst rate menyatakan jumlah frame per detik pada continuous shooting dan membantu memilih momen terbaik dari rangkaian foto.'], ['IBIS &amp; OIS', 'IBIS menggerakkan sensor untuk meredam goyangan; OIS bekerja pada lensa. Keduanya membantu camera shake, tetapi tidak membekukan gerakan subjek.']]
+            definition: 'Sistem rana adalah sistem yang menentukan mulai dan sampai kapan sensor merekam cahaya, Sedangkan pengaturan burst dan stabilisasi berguna untuk membantu menghadapi subjek yang bergerak maupun guncangan kamera.',
+            cards: [['Mechanical &amp; electronic shutter', 'Mechanical shutter memakai tirai fisik. Electronic shutter membaca sensor secara elektronik; pada sensor bergulir, objek bergerak dapat tampak miring atau terdistorsi (rolling shutter).'], ['Burst rate', 'Burst rate menyatakan jumlah frame per detik pada continuous shooting dan membantu memilih momen terbaik dari rangkaian foto.'], ['IBIS &amp; OIS', 'IBIS menggerakkan sensor untuk meredam goyangan; OIS bekerja pada lensa. Keduanya membantu meredam guncangan/getaran pada kamera, tetapi tidak membekukan gerakan subjek.']]
           },
           exposure: {
             title: 'Exposure Compensation & Metering Mode', image: '24.webp', alt: 'Kamera untuk memahami pengukuran dan koreksi eksposur',
             caption: 'Metering mengukur cahaya, sementara exposure compensation mengoreksi hasil eksposur otomatis.',
             definition: 'Metering membantu kamera menentukan eksposur berdasarkan cahaya yang terukur. Exposure compensation (+/− EV) digunakan untuk mengoreksi hasil pengukuran tersebut, terutama pada mode semiotomatis.',
-            cards: [['Exposure compensation (+/− EV)', 'EV positif mencerahkan foto; berguna pada salju, pantai cerah, atau latar sangat terang agar subjek tidak terlalu gelap. EV negatif menggelapkan foto dan dapat membantu menjaga detail terang pada adegan berlatar gelap.'], ['Matrix / Evaluative metering', 'Mengukur cahaya di seluruh area frame. Cocok untuk sebagian besar situasi sehari-hari dan landscape.'], ['Center-weighted &amp; spot metering', 'Center-weighted memprioritaskan bagian tengah frame, misalnya untuk portrait sederhana. Spot mengukur area kecil tertentu dan berguna pada kondisi kontras tinggi atau backlight.']]
+            cards: [['Exposure compensation (+/− EV)', 'EV positif mencerahkan foto;  agar subjek tidak terlalu gelap. EV negatif menggelapkan foto. Keduanya berguna dalam kondisi tertentu, misal EV negatif digunakan untuk sedikit meredam atau meredupkan cahaya berlebih di tempat berlatar sangat terang yang beresiko terjadi clipping/blown-out (terang berlebih sampai menjadi putih polos tanpa tekstur) di area highlight, sebaliknya juga EV positif.'], ['Matrix / Evaluative metering', 'Mengukur cahaya di seluruh area frame. Cocok untuk sebagian besar situasi sehari-hari dan landscape.'], ['Center-weighted &amp; spot metering', 'Center-weighted memprioritaskan bagian tengah frame, misalnya untuk portrait sederhana. Spot mengukur area kecil tertentu dan berguna pada kondisi kontras tinggi atau backlight.']]
           }
         };
 /* ===== Simulasi praktikum (skrip asli, kelas disesuaikan) ===== */
@@ -865,7 +896,7 @@ const CATS=[
   ['pan','Panning','Kamera mengikuti objek bergerak pada shutter lambat.','Objek relatif tajam, latar tampak menyapu.','Latar bergaris searah gerakan; kartu tetap lebih jelas.','Kendaraan 1/30 s.','Panning 1/30 s',{motion:'pan',speed:1.2,mode:'M',light:12,ap:18,t:24,iso:1,_focus:'card'}],
   ['long','Long exposure','Shutter detik atau lebih lama, kamera di tripod.','Merekam jejak gerak dan menambah cahaya pada gelap.','Bagian diam tetap tajam, bagian bergerak menjadi jejak.','Air terjun, jejak lampu.','Tripod 2 detik, malam',{motion:'objek',speed:0.5,hand:false,mode:'M',light:4,ap:15,t:42,iso:2,back:'night'}],
   ['shake','Camera shake','Guncangan kamera saat memotret tanpa penyangga.','Penyebab seluruh bingkai blur, bukan hanya objek.','Makin lama shutter dan makin tele, makin terlihat. Aturan kasar: 1/focal length.','Handheld 200 mm butuh ≥ 1/250 s.','Handheld 200 mm 1/30 s',{hand:true,stab:0,f:200,lock:true,mode:'M',light:12,ap:15,t:21,iso:1}],
-  ['stab','Image stabilization (OIS/IBIS)','Lensa atau sensor bergerak mengimbangi guncangan.','Mengurangi blur akibat tangan bergetar.','Mengurangi camera shake, tetapi tidak membekukan gerak objek.','Aktifkan saat handheld, matikan di tripod.','Aktifkan IBIS 4 stop',{hand:true,stab:4,f:200,lock:true,mode:'M',light:12,ap:15,t:21,iso:1}]
+  ['stab','Image stabilization (OIS/IBIS)','Lensa atau sensor bergerak mengimbangi guncangan.','Mengurangi blur akibat tangan bergetar.','Mengurangi meredam guncangan/getaran pada kamera, tetapi tidak membekukan gerak objek.','Aktifkan saat handheld, matikan di tripod.','Aktifkan IBIS 4 stop',{hand:true,stab:4,f:200,lock:true,mode:'M',light:12,ap:15,t:21,iso:1}]
  ]},
  {id:'E',icon:'memory',name:'Sensor & Image Quality',sum:'Noise, detail, clipping, difraksi, dan ukuran sensor.',topics:[
   ['noise','ISO noise (luminance & chroma)','Luminance noise: butiran terang-gelap. Chroma noise: bintik warna.','Menunjukkan batas kualitas sensor pada ISO tinggi.','ISO tinggi dan cahaya sedikit → noise naik, detail halus tertutup.','Kurangi noise dengan cahaya lebih banyak.','ISO 12800 + loupe',{iso:8,loupe:true,mode:'A',meter:'spot'}],

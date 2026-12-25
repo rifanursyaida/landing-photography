@@ -180,9 +180,10 @@ legend{padding:0 8px 0 0;font-weight:700}
 @media(min-width:768px){.gh h1{font-size:72px}}
 .gh .t3{margin:24px 0 0;max-width:32rem;color:rgba(255,255,255,.8);font-size:18px}
 .gb{display:inline-flex;margin-top:32px;border-radius:999px;background:var(--ha);color:var(--hon);padding:12px 24px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none}
-.c3{position:relative;height:390px}@media(min-width:768px){.c3{height:500px}}
-.c3 img{position:absolute;height:auto;border:6px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
-.c3 .i1{left:0;top:56px;width:62%}.c3 .i2{right:0;top:-12px;width:52%}.c3 .i3{right:-10px;bottom:-10px;width:47%}
+.c3{position:relative;height:440px}@media(min-width:768px){.c3{height:560px}}
+.c3 img{position:absolute;object-fit:contain;height:auto;border:6px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.c3 .i1{left:0;top:48px;width:62%;height:76%}.c3 .i2{right:0;top:0;width:52%;height:72%}.c3 .i3{right:-4px;bottom:0;width:48%;height:68%}
+.c3 .i1,.c3 .i2,.c3 .i3{height:auto}
 .rib{position:relative;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);background:rgba(var(--hr),.6);padding:20px 12px 60px;text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .rib span{margin:0 12px}
 @media(min-width:768px){.rib{padding-bottom:20px;font-size:14px}}
@@ -193,7 +194,7 @@ legend{padding:0 8px 0 0;font-weight:700}
  .pf{grid-template-columns:280px 1fr;gap:48px}
  .pf:before{content:"";position:absolute;left:304px;top:0;bottom:0;width:1px;background:var(--ln)}
 }
-.av{display:block;width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);background:var(--th);position:relative;z-index:2;margin-top:-52px}
+.av{display:block;width:104px;height:104px;border-radius:50%;object-fit:cover;border:1px solid var(--ac);background:var(--th);position:relative;z-index:2;margin-top:-52px}
 .prof h2{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:0;margin:16px 0 14px}
 @media(min-width:900px){.prof{position:sticky;top:calc(var(--h) + 36px);align-self:start}}
 @media(max-width:899px){.prof{position:relative}}
@@ -251,6 +252,7 @@ legend{padding:0 8px 0 0;font-weight:700}
 .lbx figcaption{width:100%;max-width:42rem;margin:0;font-style:normal;color:#fff}
 .lbx figcaption span{display:block}
 </style>
+<script src="protect.js" defer></script>
 </head>
 <body>
 <header class="top" id="hdr">
@@ -283,12 +285,12 @@ legend{padding:0 8px 0 0;font-weight:700}
  <div class="gin">
   <div>
    <div class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><g><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></g></svg><span>Belajar Fotografi dari Minus, bukan 0 lagi</span></div>
-   <h1>Gambar adalah segalanya.</h1>
-   <p class="t3">Jelajahi cerita di balik setiap bingkai. Pilih koleksi untuk melihat susunan karya, lalu buka foto untuk membaca detailnya.</p>
+   <h1>Foto itu tentang momen.</h1>
+   <p class="t3">Cringe bgt anj, nilai B.Ind doang bagus, disuruh keliatan bijak malah keliatan tolol. Taik lah.</p>
    <a class="gb" href="#koleksi">JELAJAHI KOLEKSI</a>
   </div>
   <div class="c3">
-   <img class="i1" src="assets/1.webp" alt="Pilihan karya fotografi">
+   <img class="i1" src="assets/af1.webp" alt="Pilihan karya fotografi">
    <img class="i2" src="assets/47.webp" alt="Potret pilihan dari galeri">
    <img class="i3" src="assets/39.webp" alt="Karya fotografi dalam koleksi">
   </div>
@@ -330,11 +332,11 @@ legend{padding:0 8px 0 0;font-weight:700}
    <label class="sw2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" class="sq" type="search" placeholder="Cari judul atau caption"></label>
   </div>
   <nav class="bar" aria-label="Filter susunan koleksi"><div id="chips" class="tabs" role="group">
-   <button type="button" class="tab" data-cat="1">Al Fatich <small>· 1–8</small></button>
-   <button type="button" class="tab" data-cat="2">Goes to Jogjakarta <small>· 9–14</small></button>
-   <button type="button" class="tab" data-cat="3">Naval Base Open Day, 2026 <small>· 15–29</small></button>
-   <button type="button" class="tab" data-cat="4">Hunting With AFo, 2024-2025 <small>· 30–41</small></button>
-   <button type="button" class="tab" data-cat="5">My Random Moment <small>· 42–49</small></button>
+  <button type="button" class="tab" data-cat="1">Al Fatich</button>
+  <button type="button" class="tab" data-cat="2">Goes to Jogjakarta</button>
+  <button type="button" class="tab" data-cat="3">Naval Base Open Day, 2026</button>
+  <button type="button" class="tab" data-cat="4">Hunting With AFo, 2024-2025</button>
+  <button type="button" class="tab" data-cat="5">My Random Moment</button>
   </div></nav>
   <div id="out" aria-live="polite"></div>
  </div>
@@ -399,6 +401,35 @@ legend{padding:0 8px 0 0;font-weight:700}
  </div>
 </div>
 
+<script>
+(()=>{
+ const reward='https://pixeldrain.com/u/fCUqg';
+ const calculate=(op,a,b)=>{
+  a=Number(a);b=Number(b);
+  const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?a/b:NaN;
+  return Number.isFinite(n)&&n===0?1:0;
+ };
+ const random=()=>Math.floor(Math.random()*2001)-1000;
+ const game={body:[[0,0],[-1,0],[-2,0]],direction:[1,0],food:[4,0],length:3,over:false,won:false};
+ const placeFood=()=>{game.food=[random(),random()]};
+ const input=key=>{
+  if(game.over)return;
+  if(key==='up')placeFood();
+  else if(key==='down')game.direction=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)];
+  else if(key==='left'||key==='right')game.over=true;
+ };
+ const tick=()=>{
+  if(game.over)return;
+  const head=[game.body[0][0]+game.direction[0],game.body[0][1]+game.direction[1]];
+  if(game.body.some(([x,y])=>x===head[0]&&y===head[1])){game.over=true;return}
+  game.body.unshift(head);
+  if(head[0]===game.food[0]&&head[1]===game.food[1]){game.length++;placeFood()}
+  else game.body.pop();
+  return game.body;
+ };
+ Object.defineProperty(window,'__muffTools',{value:Object.freeze({calculate,input,tick,game,claim:()=>game.won?reward:null}),configurable:false});
+})();
+</script>
 
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement;
@@ -519,7 +550,7 @@ const collectionFor = (n) => n <= 8 ? 1 : n <= 14 ? 2 : n <= 29 ? 3 : n <= 41 ||
     const n = i + 1;
     const collection = collectionFor(n);
     return {
-      src: `assets/${n}.webp`,
+      src: n <= 8 ? `assets/af${n}.webp` : `assets/${n}.webp`,
       title: PHOTO_TITLES[i],
       description: PHOTO_DESCRIPTIONS[i],
       caption: PHOTO_CAPTIONS[i],
@@ -539,6 +570,7 @@ const collectionFor = (n) => n <= 8 ? 1 : n <= 14 ? 2 : n <= 29 ? 3 : n <= 41 ||
     const adventureIndex = PHOTOS.findIndex((photo) => photo.title.toLowerCase() === 'jejak petualang');
     if (adventureIndex !== -1) PHOTOS.splice(adventureIndex + 1, 0, together);
   }
+  PHOTOS.push({ ...PHOTOS[0], src: 'assets/af9.webp', title: 'Potret Al Fatich 9', number: 56 });
   const CAT_LABEL = { 1: 'Al Fatich', 2: 'Goes to Jogjakarta', 3: 'Naval Base Open Day, 2026', 4: 'Hunting Foto', 5: 'My Random Moment' };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const out=$('out'),tabs=[].slice.call(document.querySelectorAll('.tab'));let activeCat='1',shown=[],lbIndex=0,tm,qt;
@@ -547,7 +579,7 @@ function tile(p){return `<button type="button" class="tl" data-i="${shown.indexO
 function renderGallery(){
  const q=$('q').value.trim().toLowerCase();
  shown=PHOTOS.filter(p=>String(p.collection)===activeCat&&(p.title+' '+p.caption).toLowerCase().includes(q));
- out.innerHTML=`<p class="cnt">${shown.length} foto</p>`+(shown.length?[1,2,3,4,5].filter(c=>String(c)===activeCat).map(c=>{const ph=shown.filter(p=>p.collection===c);return ph.length?`<section aria-label="${esc(CAT_LABEL[c])}"><div class="gh3"><h3>${esc(CAT_LABEL[c])}</h3><span>${ph.length} foto · koleksi ${c}</span></div><div class="gg">${ph.map(tile).join('')}</div></section>`:''}).join(''):'<p class="emp">Tidak ada foto yang cocok. Coba kata kunci lain.</p>')}
+ out.innerHTML=(shown.length?[1,2,3,4,5].filter(c=>String(c)===activeCat).map(c=>{const ph=shown.filter(p=>p.collection===c);return ph.length?`<section aria-label="${esc(CAT_LABEL[c])}"><div class="gh3"><h3>${esc(CAT_LABEL[c])}</h3></div><div class="gg">${ph.map(tile).join('')}</div></section>`:''}).join(''):'<p class="emp">Tidak ada foto yang cocok. Coba kata kunci lain.</p>')}
 function setCat(k){if(k===activeCat)return;activeCat=k;paintTabs();clearTimeout(tm);out.classList.add('o');
  tm=setTimeout(()=>{renderGallery();const top=out.getBoundingClientRect().top+scrollY-130;if(scrollY>top)scrollTo({top:top,behavior:'instant'});requestAnimationFrame(()=>out.classList.remove('o'))},500)}
 tabs.forEach(t=>t.onclick=()=>setCat(t.dataset.cat));

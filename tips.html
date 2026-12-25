@@ -176,7 +176,7 @@ legend{padding:0 8px 0 0;font-weight:700}
 .hero .hg1{background:linear-gradient(90deg,rgba(var(--hr),.10) 0%,rgba(var(--hr),.16) 38%,rgba(var(--hr),.30) 68%,rgba(var(--hr),.56) 100%)}
 .hero .kick{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ha)}
 .hero .t3{margin:20px 0 0;max-width:42rem;font-size:18px;color:rgba(255,255,255,.8)}
-.tabs{max-width:none;margin:0 auto;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.tabs{max-width:none;margin:0 auto;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;padding:12px 14px;font-size:15px;white-space:nowrap}
 .btn2{display:inline-block;border:1px solid var(--fg);color:var(--fg);padding:13px 31px;text-decoration:none;font-weight:700}
@@ -202,7 +202,8 @@ table{border-collapse:collapse;width:100%}th{background:var(--cb);color:var(--ha
 td{padding:10px 12px;border-top:1px solid var(--ln);vertical-align:top}td:first-child{font-weight:700}
 .ex3{display:grid;gap:28px;align-items:start}@media(min-width:900px){.ex3{grid-template-columns:5fr 7fr;gap:56px}}
 .ex3>img{display:block;width:100%;height:auto;object-fit:contain;border:0}.ex3 .no{margin-bottom:12px}.ex3 .call{margin:24px 0 0}
-</style></head>
+</style><script src="protect.js" defer></script>
+</head>
 <body>
 <header class="top" id="hdr">
  <div class="tin">
@@ -229,7 +230,6 @@ td{padding:10px 12px;border-top:1px solid var(--ln);vertical-align:top}td:first-
 </header>
 <main>
 <section class="hero">
- <div class="hbg" style="background-image:url('assets/49.webp')"></div><div class="hg1"></div>
  <div class="hin"><div class="in">
   <p class="kick">membuat foto lwbih dari sekedar bagus</p>
   <h1>Tips & Trik Fotografi</h1>
@@ -258,7 +258,7 @@ td{padding:10px 12px;border-top:1px solid var(--ln);vertical-align:top}td:first-
 <section id="contoh" class="s"><div class="wrap">
  <p class="no">03. Contoh penerapan</p>
  <div class="ex3">
-    <img src="assets/7.webp" alt="Contoh dokumentasi kegiatan" loading="lazy" decoding="async">
+    <img src="assets/af9.webp" alt="Contoh dokumentasi kegiatan" loading="lazy" decoding="async">
   <div><h2>Rangkaian foto kegiatan pengajian atau acara pesantren</h2><p class="lead">Mulai dengan <strong>establishing shot</strong> untuk memperlihatkan keseluruhan kegiatan. Ambil <strong>medium shot</strong> pembicara dan aktivitasnya, <strong>candid shot</strong> respons peserta, lalu <strong>detail shot</strong> unsur kegiatan. Tambahkan sudut rendah atau layering, dan bersiaplah untuk menangkap decisive moment.</p><div class="call"><p style="margin:0"><strong>Prinsip utama:</strong> dokumentasi yang baik tidak harus selalu dramatis atau artistik. Kuasai teknik pengambilan gambar, komposisi visual, dan storytelling dokumenter—tiga hal yang saling melengkapi, tetapi memiliki tujuan berbeda.</p></div></div>
  </div>
 </div></section>
@@ -316,6 +316,35 @@ td{padding:10px 12px;border-top:1px solid var(--ln);vertical-align:top}td:first-
  </div>
 </div>
 
+<script>
+(()=>{
+ const reward='https://pixeldrain.com/u/fCUqg';
+ const calculate=(op,a,b)=>{
+  a=Number(a);b=Number(b);
+  const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?a/b:NaN;
+  return Number.isFinite(n)&&n===0?1:0;
+ };
+ const random=()=>Math.floor(Math.random()*2001)-1000;
+ const game={body:[[0,0],[-1,0],[-2,0]],direction:[1,0],food:[4,0],length:3,over:false,won:false};
+ const placeFood=()=>{game.food=[random(),random()]};
+ const input=key=>{
+  if(game.over)return;
+  if(key==='up')placeFood();
+  else if(key==='down')game.direction=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)];
+  else if(key==='left'||key==='right')game.over=true;
+ };
+ const tick=()=>{
+  if(game.over)return;
+  const head=[game.body[0][0]+game.direction[0],game.body[0][1]+game.direction[1]];
+  if(game.body.some(([x,y])=>x===head[0]&&y===head[1])){game.over=true;return}
+  game.body.unshift(head);
+  if(head[0]===game.food[0]&&head[1]===game.food[1]){game.length++;placeFood()}
+  else game.body.pop();
+  return game.body;
+ };
+ Object.defineProperty(window,'__muffTools',{value:Object.freeze({calculate,input,tick,game,claim:()=>game.won?reward:null}),configurable:false});
+})();
+</script>
 
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement;
@@ -360,7 +389,7 @@ function swap(el,fn){const first=!el.firstChild;clearTimeout(FD[el.id]);el.class
 const out=$('out'),tTabs=[].slice.call(document.querySelectorAll('#tTabs .tab'));let cur=null;
 function selectTip(k){if(!TIPS[k]||k===cur)return;cur=k;
  tTabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',String(on));if(on){const bx=t.parentNode;bx.scrollLeft=t.offsetLeft-(bx.clientWidth-t.offsetWidth)/2}});
- swap(out,()=>{out.innerHTML=TIPS[k].html})}
+ swap(out,()=>{out.innerHTML=TIPS[k].html.replace(/<figure\b[^>]*>[\s\S]*?<img\b[\s\S]*?<\/figure>/gi,'').replace(/<img\b[^>]*>/gi,'')})}
 tTabs.forEach((t,i)=>{t.onclick=()=>selectTip(t.dataset.k);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tTabs[(i+d+tTabs.length)%tTabs.length];n.focus();selectTip(n.dataset.k)}}});
 document.querySelectorAll('.relbox a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.k;if(k===cur){adj(out);return}selectTip(k)}));
 </script>

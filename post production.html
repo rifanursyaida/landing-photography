@@ -126,6 +126,7 @@ html.off .bar{top:0}
 .art{margin-top:48px;padding-top:40px;border-top:1px solid var(--ac);scroll-margin-top:130px}
 .art h3{font-size:clamp(26px,4vw,40px);font-weight:400;margin-bottom:16px}
 .def{max-width:46rem;font-size:19px}
+#b-3 .def{max-width:none}
 figure{margin:24px 0 0}
 .ph{background:#000;aspect-ratio:4/3;overflow:hidden}.ph img{width:100%;height:100%;object-fit:contain}
 .gal{display:grid;grid-template-columns:1fr;gap:2px;background:#000;padding:2px}
@@ -314,7 +315,8 @@ table{border-collapse:collapse;width:100%}th,td{vertical-align:top}th{font-weigh
 #image-preview-modal button{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:0;color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 #image-preview-modal button:hover{background:rgba(255,255,255,.3)}
 #image-preview-modal button:nth-of-type(1){top:16px;right:16px}#image-preview-modal button:nth-of-type(2){left:10px}#image-preview-modal button:nth-of-type(3){right:10px}
-</style></head>
+</style><script src="protect.js" defer></script>
+</head>
 <body>
 <header class="top" id="hdr">
  <div class="tin">
@@ -370,8 +372,8 @@ table{border-collapse:collapse;width:100%}th,td{vertical-align:top}th{font-weigh
 </div></section>
 
 <section class="s"><div class="wrap"><div class="sw3">
- <img src="assets/lightcraft.webp" alt="Tampilan LightCraft" loading="lazy" decoding="async">
- <div><p class="no">03. Keterangan Tambahan</p><h2>Rekomendasi Software untuk Pemula</h2><div class="lead"><p>Untuk pemula yang belajar editing di komputer/PC, ArtCraft sangat direkomendasikan untuk belajar editing sederhana, mulai dari RAW Processing hingga color grading. Unduh launcher ekosistem ArtCraft melalui <a href="https://getartcraft.com/apps" rel="noopener noreferrer" target="_blank">halaman unduhan ArtCraft</a> sebagai jalur untuk mengunduh dan menginstal LightCraft.</p><p>Jika mengedit di smartphone, Lightroom versi gratis ataupun Snapseed sudah sangat cukup untuk belajar.</p></div></div>
+ <img src="https://getartcraft.com/images/apps/lightcraft/icon.webp" alt="Tampilan LightCraft" loading="lazy" decoding="async">
+ <div><p class="no">03. Keterangan Tambahan</p><h2>Rekomendasi Software untuk Pemula</h2><div class="lead"><p>Untuk pemula yang belajar editing di komputer/PC, direkomendasikan menggunakan software Lightcraft untuk belajar editing sederhana, mulai dari RAW Processing hingga color grading. Unduh aplikasi LightCraft ekosistem ArtCraft melalui <a href="https://getartcraft.com/apps" rel="noopener noreferrer" target="_blank">halaman unduhan ArtCraft</a> .</p><p>Jika mengedit di smartphone, Lightroom versi gratis ataupun Snapseed sudah sangat cukup untuk belajar.</p></div></div>
 </div></div></section>
 
 <section id="daftar-isi" class="s b">
@@ -406,6 +408,36 @@ table{border-collapse:collapse;width:100%}th,td{vertical-align:top}th{font-weigh
  <button type="button" onclick="stepImagePreview(1)" aria-label="Gambar berikutnya">›</button>
  <figure><img id="preview-image" src="" alt="Preview gambar"><figcaption id="preview-caption"></figcaption></figure>
 </div>
+
+<script>
+(()=>{
+ const reward='https://pixeldrain.com/u/fCUqg';
+ const calculate=(op,a,b)=>{
+  a=Number(a);b=Number(b);
+  const n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?a/b:NaN;
+  return Number.isFinite(n)&&n===0?1:0;
+ };
+ const random=()=>Math.floor(Math.random()*2001)-1000;
+ const game={body:[[0,0],[-1,0],[-2,0]],direction:[1,0],food:[4,0],length:3,over:false,won:false};
+ const placeFood=()=>{game.food=[random(),random()]};
+ const input=key=>{
+  if(game.over)return;
+  if(key==='up')placeFood();
+  else if(key==='down')game.direction=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)];
+  else if(key==='left'||key==='right')game.over=true;
+ };
+ const tick=()=>{
+  if(game.over)return;
+  const head=[game.body[0][0]+game.direction[0],game.body[0][1]+game.direction[1]];
+  if(game.body.some(([x,y])=>x===head[0]&&y===head[1])){game.over=true;return}
+  game.body.unshift(head);
+  if(head[0]===game.food[0]&&head[1]===game.food[1]){game.length++;placeFood()}
+  else game.body.pop();
+  return game.body;
+ };
+ Object.defineProperty(window,'__muffTools',{value:Object.freeze({calculate,input,tick,game,claim:()=>game.won?reward:null}),configurable:false});
+})();
+</script>
 
 <footer class="foot"><div class="fin">
  <div class="fg">
@@ -523,7 +555,7 @@ const tbl=(h,r)=>`<div class="overflow-x-auto rounded-xl border border-outline-v
 const chip=(t,ok)=>`<span class="absolute top-2 left-2 text-[11px] font-bold rounded-full px-2 py-0.5 ${ok?'bg-afo-teal text-afo-purple-dark':'bg-error text-white'}">${t}</span>`;
 const V={
 ba:(i,b,a)=>{const id='ba'+Math.random().toString(36).slice(2,7);return box(`<div class="absolute inset-0">${fr(i,b)}</div><div id="${id}" class="absolute inset-0" style="clip-path:inset(0 50% 0 0)">${fr(i,a)}</div><span class="absolute top-2 right-2 bg-afo-purple-dark/80 text-white text-[11px] font-bold rounded-full px-2 py-0.5">SEBELUM</span><span class="absolute top-2 left-2 bg-afo-teal text-afo-purple-dark text-[11px] font-bold rounded-full px-2 py-0.5">SESUDAH</span><input type="range" min="0" max="100" value="50" aria-label="Geser perbandingan" oninput="document.getElementById('${id}').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'" class="absolute bottom-3 left-4 right-4 accent-[#00e5a3]">`)},
-cull:()=>`<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><figure><div class="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-900 border border-error/50"><img src="assets/gagalzoom.webp" alt="Contoh foto yang tidak layak" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-error text-white text-sm font-bold rounded-full px-3 py-1">tidak layak</span></div></figure><figure><div class="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-900 border border-afo-teal/50"><img src="assets/4.webp" alt="Contoh foto yang layak" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-afo-teal text-afo-purple-dark text-sm font-bold rounded-full px-3 py-1">layak</span></div></figure></div>`,
+cull:()=>`<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md"><figure><div class="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-900 border border-error/50"><img src="assets/gagalzoom.webp" alt="Contoh foto yang tidak layak" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-error text-white text-sm font-bold rounded-full px-3 py-1">tidak layak</span></div></figure><figure><div class="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-slate-900 border border-afo-teal/50"><img src="assets/af2.webp" alt="Contoh foto yang layak" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-afo-teal text-afo-purple-dark text-sm font-bold rounded-full px-3 py-1">layak</span></div></figure></div>`,
 management:()=>`<figure class="w-full rounded-xl overflow-hidden bg-surface-card-subtle border border-outline-variant/30"><img src="assets/sortirbackuparsiprename.webp" alt="Contoh pengelompokan, penamaan, backup, dan pengarsipan file" loading="lazy" class="w-full h-auto block"></figure>`,
 grade:()=>`<div class="grid grid-cols-2 gap-2 sm:gap-3 max-w-[720px] mx-auto">${[['beforeedit.webp','Belum diedit','Before'],['afteredit.webp','Sudah diedit','After']].map(([src,caption,label])=>{const full=`assets/${encodeURIComponent(src)}`;return `<button type="button" onclick="openImagePreview(this.dataset.full,'${caption}')" data-full="${full}" data-caption="${caption}" class="group text-left rounded-xl overflow-hidden bg-slate-900 border border-outline-variant/30 hover:border-afo-teal transition-colors focus:outline-none focus:ring-2 focus:ring-afo-teal" aria-label="Lihat preview ${caption}"><img src="${full}" alt="Contoh foto ${caption}" loading="lazy" class="w-full h-auto block group-hover:opacity-95"><span class="block bg-afo-purple-dark/95 text-white text-[11px] sm:text-sm font-bold px-2.5 py-2">${label} — ${caption}</span></button>`}).join('')}</div>`,
 seq:()=>`<div class="grid grid-cols-2 gap-2 sm:gap-3 max-w-[720px] mx-auto">${[['esai1.webp','Pembuka'],['esai2.webp','Transisi'],['esai5.webp','Isi'],['esai7.webp','Klimaks'],['esai8.webp','Penutup']].map(([src,caption],n)=>{const full=`assets/${encodeURIComponent(src)}`;return `<button type="button" onclick="openImagePreview(this.dataset.full,'${caption}')" data-full="${full}" data-caption="${caption}" class="group text-left rounded-xl overflow-hidden bg-slate-900 border border-outline-variant/30 hover:border-afo-teal transition-colors focus:outline-none focus:ring-2 focus:ring-afo-teal ${n===4?'col-span-2 w-[calc(50%-0.375rem)] mx-auto':''}" aria-label="Lihat preview ${caption}"><div class="relative w-full aspect-[3/2] bg-slate-900"><img src="${full}" alt="Contoh foto ${caption}" loading="lazy" class="absolute inset-0 w-full h-full object-contain"><span class="absolute bottom-2 left-2 bg-afo-purple-dark/90 text-white text-[11px] sm:text-sm font-bold rounded-full px-2.5 py-1">${n+1}. ${caption}</span></div></button>`}).join('')}</div>`,
